@@ -10,7 +10,6 @@ import '../styles/theme.css';
 interface Props { title?: string }
 const { title } = Astro.props;
 const path = Astro.url.pathname;
-const walker = gifs.walker;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,15 +21,20 @@ const walker = gifs.walker;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="top__handle" href="/">@{site.handle}</a>
-      <nav class="top__nav" aria-label="Main">
-        {site.nav.slice(1).map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-      </nav>
-      <ThemeToggle />
-      <button type="button" class="top__turtle" aria-label={`Poke ${site.pet.name}`}>
-        <img src={walker.src} width={walker.width} height={walker.height} alt="" />
-        <span class="top__say" role="status"></span>
-      </button>
+      <div class="top__in">
+        <a class="top__handle" href="/">@{site.handle}</a>
+        <nav class="top__nav" aria-label="Main">
+          {site.nav.slice(1).map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <ThemeToggle />
+      </div>
+      <!-- the turtle (Blobmoji, same as the favicon) lives on the header line -->
+      <div class="walk">
+        <button type="button" class="walk__turtle" aria-label="Poke the turtle">
+          <span class="walk__body"><img src={site.mascot.src} width="26" height="26" alt="" /></span>
+          <span class="walk__say" role="status"></span>
+        </button>
+      </div>
     </header>
 
     <main id="main"><slot /></main>
@@ -47,9 +51,9 @@ const walker = gifs.walker;
     </footer>
 
     <script>
-      // the turtle on the header line: click it, or type "turtle" anywhere
-      const t = document.querySelector<HTMLButtonElement>('.top__turtle')!;
-      const say = t.querySelector<HTMLElement>('.top__say')!;
+      // poke the turtle, or type "turtle" anywhere for a parade
+      const t = document.querySelector<HTMLButtonElement>('.walk__turtle')!;
+      const say = t.querySelector<HTMLElement>('.walk__say')!;
       const lines = ['Hey!', 'I live on this line.', 'Slow is a lifestyle.', 'Rude.', '…', 'OK fine, hi.'];
       let i = 0, timer = 0;
       t.addEventListener('click', () => {
@@ -64,12 +68,13 @@ const walker = gifs.walker;
         if (e.target instanceof Element && e.target.matches('input, textarea, canvas, [contenteditable]')) return;
         typed = (typed + e.key.toLowerCase()).slice(-6);
         if (typed !== 'turtle') return;
-        const header = document.querySelector('.top')!;
+        const lane = document.querySelector('.walk')!;
         for (let k = 0; k < 7; k++) {
-          const img = Object.assign(document.createElement('img'), { src: '/gifs/turtle-walk-2x.gif', width: 40, height: 18, alt: '', className: 'parade' });
-          img.style.animationDelay = `${k * 0.45}s`;
-          header.append(img);
-          img.addEventListener('animationend', () => img.remove());
+          const s = Object.assign(document.createElement('span'), { className: 'parade' });
+          s.innerHTML = '<span class="walk__body"><img src="/mascot/turtle.svg" width="22" height="22" alt=""></span>';
+          s.style.animationDelay = `${k * 0.5}s`;
+          lane.append(s);
+          s.addEventListener('animationend', () => s.remove());
         }
       });
 

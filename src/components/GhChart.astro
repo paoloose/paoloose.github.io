@@ -1,0 +1,38 @@
+---
+/**
+ * The GitHub contribution chart from ghchart.rshah.org, like the old site.
+ * It is rendered by the service on every visit (cached ~1 day), so it stays current without redeploying.
+ * The colors are the classic GitHub greens (#c6e48b → #196127).
+ * (src/components/widgets/Activity.astro is a self-drawn version, kept for later; it only updates on deploy.)
+ */
+import { site } from '../lib/data';
+const src = `https://ghchart.rshah.org/${site.handle}`;
+---
+<figure class="ghc">
+  <div class="ghc__scroll">
+    <img class="ghc__img" src={src} width="663" height="104" alt={`${site.handle}'s GitHub contributions over the last year`} />
+  </div>
+  <figcaption class="ghc__cap">
+    <span>Contributions in the last year</span>
+    <a href={`https://github.com/${site.handle}`} rel="noopener">on GitHub</a>
+  </figcaption>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('.ghc')) {
+    const scroller = fig.querySelector<HTMLElement>('.ghc__scroll')!;
+    const img = fig.querySelector('img')!;
+    const toEnd = () => (scroller.scrollLeft = scroller.scrollWidth); // newest weeks first on small screens
+    img.complete ? toEnd() : img.addEventListener('load', toEnd);
+    img.addEventListener('error', () => fig.classList.add('is-broken'));
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { fig.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 }).observe(fig);
+  }
+</script>
+
+<style>
+  :where(.ghc) { margin: 0; }
+  :where(.ghc__scroll) { overflow-x: auto; scrollbar-width: thin; }
+  :where(.ghc__img) { display: block; width: 100%; min-width: 560px; height: auto; }
+  :where(.ghc__cap) { display: flex; justify-content: space-between; gap: 1em; margin-top: 0.4em; }
+  :where(.ghc.is-broken) { display: none; }
+</style>

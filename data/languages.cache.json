@@ -1,0 +1,436 @@
+{
+  "paoloose/202W0505": {
+    "pushed": "2024-05-25T15:50:59Z",
+    "langs": [
+      "MDX",
+      "TypeScript",
+      "Astro",
+      "Java",
+      "Rust",
+      "JavaScript"
+    ]
+  },
+  "paoloose/adding-without-add": {
+    "pushed": "2023-03-26T02:19:20Z",
+    "langs": [
+      "C++"
+    ]
+  },
+  "paoloose/advent-of-code": {
+    "pushed": "2025-12-18T22:23:30Z",
+    "langs": [
+      "Rust",
+      "SQL",
+      "Python",
+      "TypeScript"
+    ]
+  },
+  "paoloose/agenticall": {
+    "pushed": "2025-07-03T17:35:25Z",
+    "langs": [
+      "Python",
+      "HTML",
+      "TypeScript"
+    ]
+  },
+  "paoloose/asterisk-voip": {
+    "pushed": "2025-07-10T07:55:29Z",
+    "langs": [
+      "PHP",
+      "Shell",
+      "Makefile",
+      "Dockerfile"
+    ]
+  },
+  "paoloose/aulaquipu": {
+    "pushed": "2026-10-18T13:59:40Z",
+    "langs": [
+      "TypeScript",
+      "PLpgSQL",
+      "JavaScript",
+      "CSS",
+      "Dockerfile"
+    ]
+  },
+  "paoloose/buildroot": {
+    "pushed": "2026-05-24T16:24:58Z",
+    "langs": [
+      "Shell",
+      "Dockerfile",
+      "Makefile"
+    ]
+  },
+  "paoloose/bypass-copy-paste-blocking": {
+    "pushed": "2026-07-15T22:54:26Z",
+    "langs": [
+      "TypeScript",
+      "HTML",
+      "JavaScript"
+    ]
+  },
+  "paoloose/cavilltendo": {
+    "pushed": "2026-06-03T04:58:52Z",
+    "langs": [
+      "Python",
+      "Shell"
+    ]
+  },
+  "paoloose/chrome-extension-template": {
+    "pushed": "2026-01-02T08:10:52Z",
+    "langs": [
+      "TypeScript",
+      "JavaScript"
+    ]
+  },
+  "paoloose/closedmind": {
+    "pushed": "2022-04-12T07:24:16Z",
+    "langs": [
+      "JavaScript",
+      "SCSS",
+      "HTML"
+    ]
+  },
+  "paoloose/copy-type": {
+    "pushed": "2026-09-16T22:14:21Z",
+    "langs": [
+      "Rust",
+      "Shell",
+      "Swift"
+    ]
+  },
+  "paoloose/cs-courses": {
+    "pushed": "2023-08-22T00:03:10Z",
+    "langs": [
+      "C",
+      "C++"
+    ]
+  },
+  "paoloose/days-without-accidents": {
+    "pushed": "2022-04-28T11:35:53Z",
+    "langs": [
+      "PHP",
+      "JavaScript",
+      "CSS",
+      "Hack"
+    ]
+  },
+  "paoloose/deno-wordle": {
+    "pushed": "2023-01-02T08:05:57Z",
+    "langs": [
+      "TypeScript"
+    ]
+  },
+  "paoloose/devi": {
+    "pushed": "2026-05-28T05:59:16Z",
+    "langs": [
+      "Python"
+    ]
+  },
+  "paoloose/discmaths": {
+    "pushed": "2025-03-30T04:49:40Z",
+    "langs": [
+      "Rust",
+      "TypeScript",
+      "Python",
+      "Astro",
+      "HTML",
+      "Shell",
+      "JavaScript"
+    ]
+  },
+  "paoloose/django-management-app": {
+    "pushed": "2023-10-09T11:27:36Z",
+    "langs": [
+      "Python",
+      "Dockerfile"
+    ]
+  },
+  "paoloose/docky": {
+    "pushed": "2025-07-24T03:59:16Z",
+    "langs": [
+      "C",
+      "Makefile",
+      "Shell"
+    ]
+  },
+  "paoloose/dotfiles": {
+    "pushed": "2026-01-03T21:16:34Z",
+    "langs": [
+      "Shell",
+      "Python",
+      "Ruby",
+      "Rust",
+      "Perl",
+      "Makefile",
+      "Dockerfile"
+    ]
+  },
+  "paoloose/electric-field": {
+    "pushed": "2023-05-24T07:07:17Z",
+    "langs": [
+      "TypeScript",
+      "SCSS",
+      "HTML"
+    ]
+  },
+  "paoloose/ERT-laboratory": {
+    "pushed": "2023-10-06T20:36:04Z",
+    "langs": [
+      "TypeScript",
+      "Typst",
+      "Python",
+      "SCSS",
+      "Shell",
+      "HTML",
+      "TeX"
+    ]
+  },
+  "paoloose/finances": {
+    "pushed": "2023-12-15T02:06:07Z",
+    "langs": [
+      "Rust"
+    ]
+  },
+  "paoloose/fisijam-raycaster": {
+    "pushed": "2022-12-02T06:08:19Z",
+    "langs": [
+      "C++",
+      "Makefile"
+    ]
+  },
+  "paoloose/ghost-inspector": {
+    "pushed": "2026-05-30T21:37:16Z",
+    "langs": [
+      "JavaScript",
+      "Python",
+      "CSS",
+      "HTML"
+    ]
+  },
+  "paoloose/google-classroom-cli": {
+    "pushed": "2026-09-14T01:45:03Z",
+    "langs": [
+      "TypeScript",
+      "Shell",
+      "PowerShell"
+    ]
+  },
+  "paoloose/homelab": {
+    "pushed": "2025-03-05T08:38:58Z",
+    "langs": []
+  },
+  "paoloose/lambdirs": {
+    "pushed": "2025-03-28T06:44:36Z",
+    "langs": [
+      "HCL",
+      "TypeScript",
+      "CSS",
+      "JavaScript",
+      "HTML"
+    ]
+  },
+  "paoloose/llm-text-evaluation": {
+    "pushed": "2026-07-13T00:13:53Z",
+    "langs": [
+      "Python",
+      "TypeScript",
+      "CSS",
+      "JavaScript",
+      "Haskell",
+      "Nix"
+    ]
+  },
+  "paoloose/local-share": {
+    "pushed": "2026-10-23T17:14:19Z",
+    "langs": [
+      "Rust",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "HTML"
+    ]
+  },
+  "paoloose/lorenz-attractor": {
+    "pushed": "2022-09-11T05:34:42Z",
+    "langs": [
+      "Jupyter Notebook"
+    ]
+  },
+  "paoloose/maridbel": {
+    "pushed": "2025-08-21T01:04:51Z",
+    "langs": [
+      "Rust"
+    ]
+  },
+  "paoloose/nand2tetris": {
+    "pushed": "2023-08-25T03:24:06Z",
+    "langs": [
+      "Assembly",
+      "Shell",
+      "Hack"
+    ]
+  },
+  "paoloose/neko-counter": {
+    "pushed": "2023-06-15T06:29:20Z",
+    "langs": [
+      "TypeScript"
+    ]
+  },
+  "paoloose/nombrais": {
+    "pushed": "2022-02-20T08:16:26Z",
+    "langs": [
+      "C++",
+      "Python",
+      "JavaScript"
+    ]
+  },
+  "paoloose/pelauncher": {
+    "pushed": "2023-09-15T01:21:34Z",
+    "langs": [
+      "Java"
+    ]
+  },
+  "paoloose/ppc-search-engine-frontend": {
+    "pushed": "2025-12-04T23:33:30Z",
+    "langs": [
+      "TypeScript",
+      "CSS",
+      "JavaScript",
+      "HTML"
+    ]
+  },
+  "paoloose/salinascode": {
+    "pushed": "2023-09-17T18:51:07Z",
+    "langs": [
+      "TypeScript"
+    ]
+  },
+  "paoloose/shallenge": {
+    "pushed": "2025-10-24T07:39:53Z",
+    "langs": [
+      "Rust"
+    ]
+  },
+  "paoloose/small-projects": {
+    "pushed": "2026-03-26T09:41:09Z",
+    "langs": [
+      "C",
+      "Java",
+      "TypeScript",
+      "Shell",
+      "JavaScript",
+      "Haskell",
+      "Rust",
+      "GLSL"
+    ]
+  },
+  "paoloose/softarch": {
+    "pushed": "2025-01-29T03:04:07Z",
+    "langs": [
+      "JavaScript",
+      "TypeScript",
+      "Astro",
+      "Rust",
+      "Python",
+      "Dockerfile"
+    ]
+  },
+  "paoloose/sorthem": {
+    "pushed": "2024-04-29T12:34:38Z",
+    "langs": [
+      "C++",
+      "Ruby",
+      "C",
+      "Python",
+      "JavaScript",
+      "Shell"
+    ]
+  },
+  "paoloose/squeeze": {
+    "pushed": "2026-11-08T05:43:40Z",
+    "langs": [
+      "TypeScript"
+    ]
+  },
+  "paoloose/tank-trouble": {
+    "pushed": "2022-10-19T01:13:19Z",
+    "langs": [
+      "C++",
+      "Makefile"
+    ]
+  },
+  "paoloose/tigerlings": {
+    "pushed": "2024-12-31T06:28:05Z",
+    "langs": [
+      "Shell"
+    ]
+  },
+  "paoloose/transformagob-2026": {
+    "pushed": "2026-06-15T08:21:14Z",
+    "langs": [
+      "TypeScript",
+      "CSS",
+      "JavaScript",
+      "HTML",
+      "Shell"
+    ]
+  },
+  "paoloose/unam-compilers": {
+    "pushed": "2026-06-16T17:42:07Z",
+    "langs": [
+      "C",
+      "Typst",
+      "Jupyter Notebook",
+      "HTML",
+      "Yacc",
+      "TypeScript",
+      "Rust",
+      "Lex",
+      "Makefile",
+      "JavaScript",
+      "CSS",
+      "Shell",
+      "CMake",
+      "Dockerfile"
+    ]
+  },
+  "paoloose/uri-parse-action": {
+    "pushed": "2025-02-12T16:31:42Z",
+    "langs": [
+      "TypeScript"
+    ]
+  },
+  "paoloose/usb-trigger": {
+    "pushed": "2023-05-02T06:04:46Z",
+    "langs": [
+      "Rust"
+    ]
+  },
+  "paoloose/variational-algorithm-design": {
+    "pushed": "2026-09-15T07:39:46Z",
+    "langs": [
+      "Jupyter Notebook"
+    ]
+  },
+  "paoloose/vennbase": {
+    "pushed": "2025-02-16T01:14:39Z",
+    "langs": [
+      "Rust",
+      "HCL"
+    ]
+  },
+  "paoloose/wsockets": {
+    "pushed": "2023-08-14T09:41:55Z",
+    "langs": [
+      "TypeScript"
+    ]
+  },
+  "paoloose/xpointerbarrier": {
+    "pushed": "2024-01-15T00:55:43Z",
+    "langs": [
+      "C",
+      "Roff",
+      "Makefile"
+    ]
+  }
+}

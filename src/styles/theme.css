@@ -12,8 +12,9 @@
   --soft: #f4f1ec;
   --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --measure: 100ch;
-  --act-0: #ebedf0; --act-1: #9be9a8; --act-2: #40c463; --act-3: #30a14e; --act-4: #216e39;
+  --measure: 76rem;
+  --green: #239a3b;     /* from the classic GitHub chart: #c6e48b #7bc96f #239a3b #196127 */
+  --green-2: #196127;
 }
 :root.dark {
   color-scheme: dark;
@@ -24,7 +25,8 @@
   --chip: #2d2d2d;
   --chip-fg: #e5e3e0;
   --soft: #1b1b1b;
-  --act-0: #222324; --act-1: #0e4429; --act-2: #006d32; --act-3: #26a641; --act-4: #39d353;
+  --green: #7bc96f;
+  --green-2: #c6e48b;
 }
 
 * { box-sizing: border-box; }
@@ -35,28 +37,35 @@ h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.2s, text-underline-offset 0.2s; }
 a:hover { text-decoration-color: currentColor; text-underline-offset: 0.26em; }
-:focus-visible { outline: 2px solid var(--act-3); outline-offset: 3px; border-radius: 2px; }
-::selection { background: var(--act-2); color: #fff; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--green); color: #fff; }
 img { max-width: 100%; }
 button { font: inherit; color: inherit; }
 code, kbd, .mono { font-family: var(--mono); }
 .skip { position: absolute; left: -999px; top: 0.5rem; padding: 0.3rem 0.6rem; background: var(--fg); color: var(--bg); z-index: 10; }
 .skip:focus { left: 0.5rem; }
 
-/* header: handle, nav, toggle, and a turtle living on the rule */
-.top { position: relative; display: flex; align-items: center; gap: 1.4rem; height: 3rem; padding: 0 2.5rem; border-bottom: 1px solid var(--rule); container-type: inline-size; }
+/* header: sticky; handle, nav, toggle, and a turtle living on the rule */
+.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); background: var(--bg); }
+.top__in { display: flex; align-items: center; gap: 1.4rem; height: 3rem; padding: 0 2.5rem; }
 .top__handle { font-size: 1.2rem; font-weight: 300; text-decoration: none; letter-spacing: 0.005em; }
 .top__nav { display: flex; gap: 1.1rem; margin-left: auto; font-size: 0.98rem; }
 .top__nav a { text-decoration: none; color: var(--muted); }
 .top__nav a:hover, .top__nav a[aria-current='page'] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; }
 .top .theme-toggle { margin-right: -6px; }
-.dark .theme-toggle { color: #e5e3e0; }
-.top__turtle { position: absolute; left: 0; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; animation: crawl 95s linear infinite; z-index: 1; }
-.top__turtle img { display: block; width: 30px; height: auto; image-rendering: pixelated; }
-.top__turtle.is-stopped { animation-play-state: paused; }
-.top__say { position: absolute; left: 36px; bottom: 2px; white-space: nowrap; font: italic 0.85rem var(--serif); color: var(--muted); }
-.parade { position: absolute; left: 0; bottom: 0; width: 30px; height: auto; image-rendering: pixelated; pointer-events: none; animation: crawl 7s linear forwards; }
-@keyframes crawl { from { transform: translateX(-40px); } to { transform: translateX(calc(100cqw + 10px)); } }
+
+.walk { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; overflow: hidden; pointer-events: none; container-type: inline-size; }
+.walk__turtle, .parade { position: absolute; left: 0; bottom: 0; padding: 0; border: 0; background: none; animation: walk 110s linear infinite; }
+.walk__turtle { pointer-events: auto; cursor: pointer; animation-delay: -38s; }
+.walk__turtle.is-stopped, .walk__turtle.is-stopped .walk__body { animation-play-state: paused; }
+.walk__body { display: block; transform-origin: 50% 100%; animation: waddle 0.55s ease-in-out infinite alternate; }
+.walk__body img { display: block; width: 26px; height: 26px; }
+.parade .walk__body img { width: 22px; height: 22px; }
+.walk__say { position: absolute; left: 32px; bottom: 6px; white-space: nowrap; font: italic 0.85rem var(--serif); color: var(--muted); }
+.parade { pointer-events: none; animation: walk 9s linear forwards; }
+/* the turtle faces left, so it walks right to left */
+@keyframes walk { from { transform: translateX(calc(100cqw + 10px)); } to { transform: translateX(-40px); } }
+@keyframes waddle { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(3deg) translateY(-1.5px); } }
 
 /* footer: the pixel cat, like before */
 .foot { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 2rem 0 4rem; padding: 0 1.5rem; }
@@ -70,15 +79,16 @@ code, kbd, .mono { font-family: var(--mono); }
 .uc h1 { font-size: 2.2rem; margin: 1rem 0 0.4rem; }
 .uc p { color: var(--muted); }
 
-@media (max-width: 840px) { .top { padding: 0 1.5rem; } }
+@media (max-width: 840px) { .top__in { padding: 0 1.5rem; } }
 @media (max-width: 560px) {
-  .top { gap: 0.8rem; padding: 0 1rem; }
+  .top__in { gap: 0.8rem; padding: 0 1rem; }
   .top__nav { gap: 0.75rem; font-size: 0.92rem; }
   .top__handle { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  .top__turtle { animation: none; left: 40%; }
+  .walk__turtle { animation: none; left: 60%; }
+  .walk__body { animation: none; }
   .parade { display: none; }
   a { transition: none; }
 }
