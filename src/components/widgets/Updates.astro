@@ -13,9 +13,9 @@ const n = gifs.new;
   ))}
 </ol>
 <style>
-  .w-up { margin: 0; padding: 0; list-style: none; }
-  .w-up li { display: grid; grid-template-columns: auto 1fr; gap: 0.6em; }
-  .w-up li + li { margin-top: 0.35em; }
-  .w-up__date { font-variant-numeric: tabular-nums; opacity: 0.8; }
-  .w-up__new { vertical-align: middle; margin-left: 0.4em; image-rendering: pixelated; }
+  :where(.w-up) { margin: 0; padding: 0; list-style: none; }
+  :where(.w-up li) { display: grid; grid-template-columns: auto 1fr; gap: 0.6em; }
+  :where(.w-up li + li) { margin-top: 0.35em; }
+  :where(.w-up__date) { font-variant-numeric: tabular-nums; opacity: 0.8; }
+  :where(.w-up__new) { vertical-align: middle; margin-left: 0.4em; image-rendering: pixelated; }
 </style>

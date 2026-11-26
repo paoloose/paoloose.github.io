@@ -8,7 +8,7 @@ import { status, ago } from '../../lib/data';
   <p class="w-mood__when">updated <time datetime={status.updated}>{ago(status.updated)}</time></p>
 </div>
 <style>
-  .w-mood p { margin: 0 0 0.3em; }
-  .w-mood__emoji { font-size: 1.4em; vertical-align: -0.15em; }
-  .w-mood__when { opacity: 0.75; font-size: 0.85em; }
+  :where(.w-mood p) { margin: 0 0 0.3em; }
+  :where(.w-mood__emoji) { font-size: 1.4em; vertical-align: -0.15em; }
+  :where(.w-mood__when) { opacity: 0.75; font-size: 0.85em; }
 </style>

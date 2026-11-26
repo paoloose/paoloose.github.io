@@ -23,12 +23,12 @@ const w = gifs.walker;
   }
 </script>
 <style>
-  .w-walk { position: relative; height: 26px; overflow: hidden; }
-  .w-walk__turtle { position: absolute; bottom: 2px; left: 0; padding: 0; border: 0; background: none; cursor: pointer; animation: w-walk 70s linear infinite; }
-  .w-walk__turtle img { display: block; image-rendering: pixelated; }
-  .w-walk__turtle.is-stopped { animation-play-state: paused; }
-  .w-walk__say { position: absolute; left: 44px; bottom: 4px; white-space: nowrap; font-size: 11px; }
+  :where(.w-walk) { position: relative; height: 26px; overflow: hidden; }
+  :where(.w-walk__turtle) { position: absolute; bottom: 2px; left: 0; padding: 0; border: 0; background: none; cursor: pointer; animation: w-walk 70s linear infinite; }
+  :where(.w-walk__turtle img) { display: block; image-rendering: pixelated; }
+  :where(.w-walk__turtle.is-stopped) { animation-play-state: paused; }
+  :where(.w-walk__say) { position: absolute; left: 44px; bottom: 4px; white-space: nowrap; font-size: 11px; }
   @keyframes w-walk { from { transform: translateX(-50px); } to { transform: translateX(calc(100cqw + 10px)); } }
-  .w-walk { container-type: inline-size; }
-  @media (prefers-reduced-motion: reduce) { .w-walk__turtle { animation: none; left: 12px; } }
+  :where(.w-walk) { container-type: inline-size; }
+  @media (prefers-reduced-motion: reduce) { :where(.w-walk__turtle) { animation: none; left: 12px; } }
 </style>

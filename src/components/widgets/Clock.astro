@@ -32,7 +32,7 @@ import { site } from '../../lib/data';
   }
 </script>
 <style>
-  .w-clock p { margin: 0; }
-  .w-clock__digits { font-variant-numeric: tabular-nums; font-weight: 700; }
-  .w-clock__guess { opacity: 0.8; font-size: 0.9em; margin-top: 0.2em !important; }
+  :where(.w-clock p) { margin: 0; }
+  :where(.w-clock__digits) { font-variant-numeric: tabular-nums; font-weight: 700; }
+  :where(.w-clock__guess) { opacity: 0.8; font-size: 0.9em; margin-top: 0.2em !important; }
 </style>

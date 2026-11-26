@@ -24,10 +24,10 @@ const entries = guestbook.entries.slice(0, 3);
   )}
 </div>
 <style>
-  .w-gb__list { margin: 0 0 0.6em; padding: 0; list-style: none; }
-  .w-gb__entry + .w-gb__entry { margin-top: 0.6em; }
-  .w-gb__msg, .w-gb__who, .w-gb__empty, .w-gb__closed { margin: 0 0 0.3em; }
-  .w-gb__who { font-size: 0.85em; opacity: 0.8; }
-  .w-gb__sign.is-disabled { opacity: 0.55; cursor: not-allowed; text-decoration: line-through; }
-  .w-gb__closed small { display: block; font-size: 0.8em; opacity: 0.8; }
+  :where(.w-gb__list) { margin: 0 0 0.6em; padding: 0; list-style: none; }
+  :where(.w-gb__entry + .w-gb__entry) { margin-top: 0.6em; }
+  :where(.w-gb__msg), :where(.w-gb__who), :where(.w-gb__empty), :where(.w-gb__closed) { margin: 0 0 0.3em; }
+  :where(.w-gb__who) { font-size: 0.85em; opacity: 0.8; }
+  :where(.w-gb__sign.is-disabled) { opacity: 0.55; cursor: not-allowed; text-decoration: line-through; }
+  :where(.w-gb__closed small) { display: block; font-size: 0.8em; opacity: 0.8; }
 </style>

@@ -25,9 +25,9 @@ const days = Math.floor((Date.now() - new Date(site.online_since).getTime()) / 8
   }
 </script>
 <style>
-  .w-count__row { display: flex; gap: 0.6em; align-items: center; margin: 0 0 0.5em; }
-  .w-count__digits { display: inline-flex; gap: 2px; font-variant-numeric: tabular-nums; font-weight: 700; }
-  .w-count__digits span { padding: 0.1em 0.3em; border: 1px solid currentColor; }
-  .w-count__label small { display: block; opacity: 0.75; font-size: 0.8em; }
-  .w-count__list { margin: 0; padding: 0; list-style: none; }
+  :where(.w-count__row) { display: flex; gap: 0.6em; align-items: center; margin: 0 0 0.5em; }
+  :where(.w-count__digits) { display: inline-flex; gap: 2px; font-variant-numeric: tabular-nums; font-weight: 700; }
+  :where(.w-count__digits span) { padding: 0.1em 0.3em; border: 1px solid currentColor; }
+  :where(.w-count__label small) { display: block; opacity: 0.75; font-size: 0.8em; }
+  :where(.w-count__list) { margin: 0; padding: 0; list-style: none; }
 </style>

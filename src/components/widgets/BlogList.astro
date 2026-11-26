@@ -17,7 +17,7 @@ const posts = (await getPosts()).slice(0, limit);
   <a class="w-blog__all" href="/blog/">all posts →</a>
 </div>
 <style>
-  .w-blog__list { margin: 0 0 0.5em; padding: 0; list-style: none; }
-  .w-blog__empty { margin: 0 0 0.5em; }
-  .w-blog time { opacity: 0.75; font-size: 0.85em; }
+  :where(.w-blog__list) { margin: 0 0 0.5em; padding: 0; list-style: none; }
+  :where(.w-blog__empty) { margin: 0 0 0.5em; }
+  :where(.w-blog time) { opacity: 0.75; font-size: 0.85em; }
 </style>

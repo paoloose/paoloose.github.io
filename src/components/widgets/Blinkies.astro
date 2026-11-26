@@ -8,6 +8,6 @@ import { gifs } from '../../lib/data';
   ))}
 </ul>
 <style>
-  .w-blinkies { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-  .w-blinkies img { display: block; image-rendering: pixelated; }
+  :where(.w-blinkies) { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  :where(.w-blinkies img) { display: block; image-rendering: pixelated; }
 </style>

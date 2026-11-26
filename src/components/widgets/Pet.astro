@@ -142,12 +142,12 @@ const { name } = site.pet;
 </script>
 
 <style>
-  .w-pet__canvas { display: block; width: 100%; max-width: 192px; height: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; margin: 0 auto; cursor: pointer; }
-  .w-pet__say { min-height: 2.6em; margin: 0.5em 0; }
-  .w-pet__stats { display: grid; grid-template-columns: auto 1fr; gap: 0.25em 0.6em; align-items: center; margin: 0 0 0.6em; }
-  .w-pet__stats dt, .w-pet__stats dd { margin: 0; }
-  .w-pet__bar { height: 8px; border: 1px solid currentColor; }
-  .w-pet__bar span { display: block; height: 100%; background: currentColor; transition: width 0.4s; }
-  .w-pet__actions { display: flex; gap: 0.4em; flex-wrap: wrap; }
-  @media (prefers-reduced-motion: reduce) { .w-pet__bar span { transition: none; } }
+  :where(.w-pet__canvas) { display: block; width: 100%; max-width: 192px; height: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; margin: 0 auto; cursor: pointer; }
+  :where(.w-pet__say) { min-height: 2.6em; margin: 0.5em 0; }
+  :where(.w-pet__stats) { display: grid; grid-template-columns: auto 1fr; gap: 0.25em 0.6em; align-items: center; margin: 0 0 0.6em; }
+  :where(.w-pet__stats dt), :where(.w-pet__stats dd) { margin: 0; }
+  :where(.w-pet__bar) { height: 8px; border: 1px solid currentColor; }
+  :where(.w-pet__bar span) { display: block; height: 100%; background: currentColor; transition: width 0.4s; }
+  :where(.w-pet__actions) { display: flex; gap: 0.4em; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: reduce) { :where(.w-pet__bar span) { transition: none; } }
 </style>

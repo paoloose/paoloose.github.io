@@ -18,9 +18,9 @@ const pinned = (await getPinned()).slice(0, limit);
   <a class="w-pin__all" href="/projects/">all projects →</a>
 </div>
 <style>
-  .w-pin__list { margin: 0 0 0.6em; padding: 0; list-style: none; }
-  .w-pin__item + .w-pin__item { margin-top: 0.7em; }
-  .w-pin__name { font-weight: 700; }
-  .w-pin__lang, .w-pin__badge { font-size: 0.8em; margin-left: 0.5em; opacity: 0.8; }
-  .w-pin__blurb { margin: 0.15em 0 0; }
+  :where(.w-pin__list) { margin: 0 0 0.6em; padding: 0; list-style: none; }
+  :where(.w-pin__item + .w-pin__item) { margin-top: 0.7em; }
+  :where(.w-pin__name) { font-weight: 700; }
+  :where(.w-pin__lang), :where(.w-pin__badge) { font-size: 0.8em; margin-left: 0.5em; opacity: 0.8; }
+  :where(.w-pin__blurb) { margin: 0.15em 0 0; }
 </style>
