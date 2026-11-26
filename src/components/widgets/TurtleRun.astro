@@ -22,7 +22,7 @@
 <script>
   import { drawTurtle, drawPixels, TURTLE_COLORS, type TurtleFrame } from '../../lib/turtle';
 
-  const W = 480, H = 130, GROUND = 112, PX = 2;
+  const H = 130, GROUND = 112, PX = 2;
   const HI_KEY = 'paoloose:turtle-run:hi';
 
   // obstacles, pixel art. b = body, d = dark, w = wing
@@ -36,6 +36,10 @@
 
   for (const root of document.querySelectorAll<HTMLElement>('.w-run')) {
     const canvas = root.querySelector('canvas')!;
+    // logical width follows the box so the pixels don't shrink to dust on phones
+    const W = Math.round(Math.min(480, Math.max(300, root.clientWidth || 480)));
+    canvas.width = W;
+    canvas.style.aspectRatio = `${W} / ${H}`;
     const ctx = canvas.getContext('2d')!;
     ctx.imageSmoothingEnabled = false;
 
