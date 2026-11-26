@@ -74,7 +74,12 @@ export function getContributions(): Promise<Calendar> {
       const parsed = parse(await res.text());
       if (parsed.days.length < 300) throw new Error(`only ${parsed.days.length} days parsed`);
       const cal = shape(parsed, new Date().toISOString());
-      await writeFile(CACHE, JSON.stringify({ total: cal.total, fetched: cal.fetched, days: cal.days.map((d) => [d.date, d.level, d.count]) }) + '\n').catch(() => {});
+      // only touch the cache when the data changed, so builds don't leave the repo dirty
+      const days = cal.days.map((d) => [d.date, d.level, d.count]);
+      const prev = await readFile(CACHE, 'utf8').then((t) => JSON.parse(t)).catch(() => null);
+      if (!prev || prev.total !== cal.total || JSON.stringify(prev.days) !== JSON.stringify(days)) {
+        await writeFile(CACHE, JSON.stringify({ total: cal.total, fetched: cal.fetched, days }) + '\n').catch(() => {});
+      }
       return cal;
     } catch (err) {
       console.warn(`[contributions] using data/contributions.cache.json (${(err as Error).message})`);
