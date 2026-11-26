@@ -13,10 +13,10 @@ const empty = Math.max(0, friends.empty_slots - friends.friends.length);
       </li>
     ))}
     {Array.from({ length: empty }, () => (
-      <li class="w-friends__slot" aria-hidden="true"><span>your button here</span></li>
+      <li class="w-friends__slot" aria-hidden="true"><span>Your button here</span></li>
     ))}
   </ul>
-  {friends.friends.length === 0 && <p class="w-friends__note">no friends listed yet. want to be the first? trade buttons with me.</p>}
+  {friends.friends.length === 0 && <p class="w-friends__note">No friends listed yet. Want to be the first? Let's trade buttons.</p>}
 </div>
 <style>
   :where(.w-friends__grid) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, 88px); gap: 6px; justify-content: start; }

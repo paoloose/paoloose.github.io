@@ -14,7 +14,7 @@
     aria-label="Turtle runner game. Click or focus it, then press space or up to jump, and down to hide in your shell."
   ></canvas>
   <p class="w-run__help">
-    <kbd>space</kbd> jump · <kbd>↓</kbd> hide in shell · tap works too
+    <kbd>Space</kbd> to jump · <kbd>↓</kbd> to hide in the shell · tapping works too
   </p>
   <noscript><p class="w-run__help">the turtle needs javascript to run. it's a slow turtle anyway.</p></noscript>
 </div>
@@ -171,10 +171,10 @@
       // hud
       const pad = (n: number) => String(n).padStart(5, '0');
       text(`HI ${pad(hi)}  ${pad(score)}`, W - 10, 18, 'right');
-      if (state === 'idle') { text('press space or tap to play', W / 2, 56, 'center', 13); }
+      if (state === 'idle') { text('Press space or tap to play', W / 2, 56, 'center', 13); }
       if (state === 'over') {
-        text('segfault (core dumped)', W / 2, 50, 'center', 14);
-        text('space / tap to try again', W / 2, 70, 'center', 11);
+        text('Game over', W / 2, 50, 'center', 14);
+        text('Space or tap to try again', W / 2, 70, 'center', 11);
       }
     }
 

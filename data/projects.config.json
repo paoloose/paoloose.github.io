@@ -2,22 +2,92 @@
   "_comment": "projects are fetched from the GitHub API at build time. use this file to curate them.",
   "user": "paoloose",
   "include_forks": false,
-  "exclude": ["paoloose", "paoloose.github.io", "pr-tests", "sonarqube-test", "personal-blog", "unam-mobile-exercise1", "unam-mobile-exercise2", "platanus-build-night-26-mx-paoloose", "skills", "cabezudo-dataset"],
-  "extra": ["fisirc/elenadb"],
-  "pinned": ["maridbel", "fisirc/elenadb", "docky", "squeeze", "local-share", "sorthem"],
+  "exclude": [
+    "paoloose",
+    "paoloose.github.io",
+    "pr-tests",
+    "sonarqube-test",
+    "personal-blog",
+    "unam-mobile-exercise1",
+    "unam-mobile-exercise2",
+    "platanus-build-night-26-mx-paoloose",
+    "skills",
+    "cabezudo-dataset"
+  ],
+  "extra": [
+    "fisirc/elenadb"
+  ],
+  "pinned": [
+    "maridbel",
+    "fisirc/elenadb",
+    "docky",
+    "squeeze",
+    "local-share",
+    "sorthem"
+  ],
   "categories": {
-    "databases": ["maridbel", "fisirc/elenadb", "vennbase"],
-    "low-level": ["docky", "nand2tetris", "wsockets", "shallenge", "buildroot", "cavilltendo", "copy-type"],
-    "compilers": ["unam-compilers", "salinascode"],
-    "ai agents": ["llm-text-evaluation", "agenticall", "ghost-inspector", "aulaquipu"],
-    "cloud & infra": ["homelab", "lambdirs", "local-share", "asterisk-voip"],
-    "tools": ["squeeze", "google-classroom-cli", "devi", "dotfiles", "usb-trigger", "uri-parse-action", "chrome-extension-template", "bypass-copy-paste-blocking"],
-    "graphics & fun": ["sorthem", "fisijam-raycaster", "tank-trouble", "lorenz-attractor", "electric-field", "ERT-laboratory", "deno-wordle", "neko-counter", "adding-without-add"]
+    "databases": [
+      "maridbel",
+      "fisirc/elenadb",
+      "vennbase"
+    ],
+    "low-level": [
+      "docky",
+      "nand2tetris",
+      "wsockets",
+      "shallenge",
+      "buildroot",
+      "cavilltendo",
+      "copy-type"
+    ],
+    "compilers": [
+      "unam-compilers",
+      "salinascode"
+    ],
+    "ai agents": [
+      "llm-text-evaluation",
+      "agenticall",
+      "ghost-inspector",
+      "aulaquipu"
+    ],
+    "cloud & infra": [
+      "homelab",
+      "lambdirs",
+      "local-share",
+      "asterisk-voip"
+    ],
+    "tools": [
+      "squeeze",
+      "google-classroom-cli",
+      "devi",
+      "dotfiles",
+      "usb-trigger",
+      "uri-parse-action",
+      "chrome-extension-template",
+      "bypass-copy-paste-blocking"
+    ],
+    "graphics & fun": [
+      "sorthem",
+      "fisijam-raycaster",
+      "tank-trouble",
+      "lorenz-attractor",
+      "electric-field",
+      "ERT-laboratory",
+      "deno-wordle",
+      "neko-counter",
+      "adding-without-add"
+    ]
   },
   "default_category": "misc",
   "overrides": {
-    "maridbel": { "blurb": "a toy database in rust. named after my mom, maribel." },
-    "fisijam-raycaster": { "badge": "game jam winner" },
-    "shallenge": { "badge": "#99 on the leaderboard" }
+    "maridbel": {
+      "blurb": "A toy database in Rust. Named after my mom, Maribel."
+    },
+    "fisijam-raycaster": {
+      "badge": "Game jam winner"
+    },
+    "shallenge": {
+      "badge": "#99 on the leaderboard"
+    }
   }
 }

@@ -1,0 +1,50 @@
+---
+/**
+ * Projects in the style of the old homepage: name, description, language tags.
+ * Props: limit (default all), pinnedOnly, offset.
+ * Hooks: .w-plist, .w-plist__item, .w-plist__name, .w-plist__year, .w-plist__blurb, .w-plist__tags, .w-plist__tag, .w-plist__stars, .w-plist__badge, .w-plist__home
+ */
+import { getProjects, type Project } from '../../lib/projects';
+import Icon from '../Icon.astro';
+const { limit = Infinity, pinnedOnly = false, offset = 0, maxTags = 5, items } = Astro.props as {
+  limit?: number; pinnedOnly?: boolean; offset?: number; maxTags?: number; items?: Project[];
+};
+const all = items ?? (await getProjects()).filter((p) => !pinnedOnly || p.pinned);
+const list = all.slice(offset, offset + limit);
+---
+<ul class="w-plist">
+  {list.map((p) => (
+    <li class="w-plist__item" data-category={p.category} data-pinned={p.pinned ? '' : undefined}>
+      <div class="w-plist__head">
+        <a class="w-plist__name" href={p.url} rel="noopener">{p.owner.toLowerCase() !== 'paoloose' && <span class="w-plist__owner">{p.owner}/</span>}{p.name}</a>
+        {p.badge && <span class="w-plist__badge">{p.badge}</span>}
+        <span class="w-plist__meta">
+          {p.stars > 0 && <span class="w-plist__stars" title={`${p.stars} stars`}><Icon name="star" size={11} /> {p.stars}</span>}
+          <time class="w-plist__year" datetime={p.created}>{p.created.slice(0, 4)}</time>
+        </span>
+      </div>
+      {p.blurb && <p class="w-plist__blurb">{p.blurb}</p>}
+      {p.languages.length > 0 && (
+        <ul class="w-plist__tags" aria-label="Languages">
+          {p.languages.slice(0, maxTags).map((l) => <li class="w-plist__tag">{l}</li>)}
+          {p.languages.length > maxTags && <li class="w-plist__tag is-more" title={p.languages.slice(maxTags).join(', ')}>+{p.languages.length - maxTags}</li>}
+        </ul>
+      )}
+      {p.homepage && <a class="w-plist__home" href={p.homepage} rel="noopener">{p.homepage.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>}
+    </li>
+  ))}
+</ul>
+<style>
+  :where(.w-plist) { margin: 0; padding: 0; list-style: none; }
+  :where(.w-plist__item + .w-plist__item) { margin-top: 1.5rem; }
+  :where(.w-plist__head) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2em 0.6em; }
+  :where(.w-plist__name) { font-size: 1.1rem; }
+  :where(.w-plist__owner) { opacity: 0.6; }
+  :where(.w-plist__meta) { margin-left: auto; display: inline-flex; gap: 0.8em; font-size: 0.8rem; opacity: 0.7; }
+  :where(.w-plist__stars) { display: inline-flex; align-items: center; gap: 0.2em; }
+  :where(.w-plist__badge) { font-size: 0.75rem; }
+  :where(.w-plist__blurb) { margin: 0.4rem 0 0.5rem; }
+  :where(.w-plist__tags) { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  :where(.w-plist__tag) { padding: 2px 7px; font-size: 0.8rem; border-radius: 4px; background: color-mix(in srgb, currentColor 14%, transparent); }
+  :where(.w-plist__home) { display: inline-block; margin-top: 0.4rem; font-size: 0.85rem; }
+</style>

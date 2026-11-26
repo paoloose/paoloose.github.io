@@ -17,11 +17,17 @@ import BlogList from '../components/widgets/BlogList.astro';
 import Blinkies from '../components/widgets/Blinkies.astro';
 import Pinned from '../components/widgets/Pinned.astro';
 import Walker from '../components/widgets/Walker.astro';
+import Activity from '../components/widgets/Activity.astro';
+import ProjectList from '../components/widgets/ProjectList.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 ---
 <Layout>
   <h1>{site.name}</h1>
   <p>{site.tagline}</p>
   {site.bio.map((p) => <p>{p}</p>)}
+  <ThemeToggle />
+  <h2>activity</h2><Activity />
+  <h2>projects</h2><ProjectList limit={8} />
   <h2>run</h2><TurtleRun />
   <h2>pet</h2><Pet />
   <h2>now playing</h2><NowPlaying />

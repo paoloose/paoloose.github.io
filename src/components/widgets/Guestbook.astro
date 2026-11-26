@@ -10,17 +10,17 @@ const entries = guestbook.entries.slice(0, 3);
       {entries.map((e) => (
         <li class="w-gb__entry">
           <p class="w-gb__msg">“{e.message}”</p>
-          <p class="w-gb__who">— {e.url ? <a href={e.url} rel="noopener nofollow">{e.name}</a> : e.name}, <time datetime={e.date}>{fmtDate(e.date).toLowerCase()}</time></p>
+          <p class="w-gb__who">— {e.url ? <a href={e.url} rel="noopener nofollow">{e.name}</a> : e.name}, <time datetime={e.date}>{fmtDate(e.date)}</time></p>
         </li>
       ))}
     </ol>
   ) : (
-    <p class="w-gb__empty">no signatures yet. the pages are very clean. too clean.</p>
+    <p class="w-gb__empty">No signatures yet. The pages are very clean. Too clean.</p>
   )}
   {open ? (
-    <a class="w-gb__sign" href={guestbook.provider_url} rel="noopener">sign the guestbook ✎</a>
+    <a class="w-gb__sign" href={guestbook.provider_url} rel="noopener">Sign the guestbook ✎</a>
   ) : (
-    <p class="w-gb__closed"><span class="w-gb__sign is-disabled" aria-disabled="true">sign the guestbook ✎</span> <small>the pen is out of ink. opening soon.</small></p>
+    <p class="w-gb__closed"><span class="w-gb__sign is-disabled" aria-disabled="true">Sign the guestbook ✎</span> <small>The pen is out of ink. Opening soon.</small></p>
   )}
 </div>
 <style>

@@ -5,12 +5,12 @@ const days = Math.floor((Date.now() - new Date(site.online_since).getTime()) / 8
 ---
 <div class="w-count">
   <p class="w-count__row">
-    <span class="w-count__digits" aria-label="your visit number"><span>0</span><span>0</span><span>0</span><span>1</span></span>
-    <span class="w-count__label">your visits here <small>(counted in your browser, i can't see it)</small></span>
+    <span class="w-count__digits" aria-label="Your visit number"><span>0</span><span>0</span><span>0</span><span>1</span></span>
+    <span class="w-count__label">Your visits here <small>(counted in your browser; I can't see it)</small></span>
   </p>
   <ul class="w-count__list">
-    <li><b>{days.toLocaleString('en-US')}</b> days since i joined github</li>
-    <li>last updated <time datetime={status.updated}>{fmtDate(status.updated).toLowerCase()}</time></li>
+    <li><b>{days.toLocaleString('en-US')}</b> days since I joined GitHub</li>
+    <li>Last updated <time datetime={status.updated}>{fmtDate(status.updated)}</time></li>
   </ul>
 </div>
 <script>
@@ -21,7 +21,7 @@ const days = Math.floor((Date.now() - new Date(site.online_since).getTime()) / 8
   for (const el of document.querySelectorAll<HTMLElement>('.w-count__digits')) {
     const digits = String(Math.max(n, 1)).padStart(4, '0').split('');
     el.replaceChildren(...digits.map((d) => Object.assign(document.createElement('span'), { textContent: d })));
-    el.setAttribute('aria-label', `your visit number ${n}`);
+    el.setAttribute('aria-label', `Your visit number ${n}`);
   }
 </script>
 <style>

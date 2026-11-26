@@ -1,7 +1,10 @@
 {
   "updated": "2026-11-26",
-  "mood": { "emoji": "🐢", "text": "slow but steady" },
-  "currently": "rebuilding this website (again)",
+  "mood": {
+    "emoji": "🐢",
+    "text": "Slow but steady"
+  },
+  "currently": "Rebuilding this website (again)",
   "now_playing": {
     "title": "",
     "artist": "",

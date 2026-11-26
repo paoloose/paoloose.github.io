@@ -4,13 +4,13 @@ import { gifs, site } from '../../lib/data';
 const w = gifs.walker;
 ---
 <div class="w-walk">
-  <button type="button" class="w-walk__turtle" aria-label={`poke ${site.pet.name}`}>
+  <button type="button" class="w-walk__turtle" aria-label={`Poke ${site.pet.name}`}>
     <img src={w.src} width={w.width} height={w.height} alt="" />
     <span class="w-walk__say" role="status"></span>
   </button>
 </div>
 <script>
-  const lines = ['hey!', 'i was walking here', 'rude.', 'slow is a lifestyle', 'segfault? not my problem', '...', 'ok fine, hi'];
+  const lines = ['Hey!', 'I was walking here.', 'Rude.', 'Slow is a lifestyle.', '…', 'OK fine, hi.'];
   let i = 0;
   for (const b of document.querySelectorAll<HTMLButtonElement>('.w-walk__turtle')) {
     const say = b.querySelector<HTMLElement>('.w-walk__say')!;

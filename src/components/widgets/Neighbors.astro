@@ -7,7 +7,7 @@ import { neighbors } from '../../lib/data';
     {neighbors.map((n) => <li><a href={n.url} rel="noopener">{n.name}</a></li>)}
   </ul>
   <p class="w-nb__ring">
-    <a class="w-nb__hop" href={neighbors[0]?.url} data-urls={JSON.stringify(neighbors.map((n) => n.url))}>take me somewhere random →</a>
+    <a class="w-nb__hop" href={neighbors[0]?.url} data-urls={JSON.stringify(neighbors.map((n) => n.url))}>Take me somewhere random →</a>
   </p>
 </div>
 <script>

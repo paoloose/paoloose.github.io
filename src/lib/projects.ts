@@ -1,6 +1,7 @@
 // Projects come from the GitHub API at build time, curated by data/projects.config.json.
 // If the API is unreachable (offline, rate limit), data/repos.cache.json is used instead.
 import { readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import config from '../../data/projects.config.json';
 
 export interface Project {
@@ -11,6 +12,7 @@ export interface Project {
   homepage: string | null;
   blurb: string;
   language: string | null;
+  languages: string[]; // all languages GitHub detected, biggest first (cached in data/languages.cache.json)
   stars: number;
   pushed: string;      // YYYY-MM-DD
   created: string;
@@ -25,7 +27,35 @@ interface RawRepo {
 }
 type Cfg = typeof config & { overrides: Record<string, { blurb?: string; name?: string; badge?: string }> };
 const cfg = config as Cfg;
-const CACHE = new URL('../../data/repos.cache.json', import.meta.url);
+const CACHE = new URL('data/repos.cache.json', pathToFileURL(process.cwd() + '/'));
+const LANG_CACHE = new URL('data/languages.cache.json', pathToFileURL(process.cwd() + '/'));
+type LangCache = Record<string, { pushed: string; langs: string[] }>;
+
+/** Languages per repo. Only re-fetched when a repo was pushed since the last build, and never more than the API budget allows. */
+async function fetchLanguages(repos: RawRepo[]): Promise<LangCache> {
+  let cache: LangCache = {};
+  try { cache = JSON.parse(await readFile(LANG_CACHE, 'utf8')); } catch {}
+  const stale = repos.filter((r) => cache[r.full_name]?.pushed !== r.pushed_at);
+  let budget = stale.length;
+  try {
+    const rl = await gh<{ resources: { core: { remaining: number } } }>('/rate_limit');
+    budget = Math.min(stale.length, Math.max(0, rl.resources.core.remaining - 5));
+  } catch { budget = 0; }
+  let changed = false;
+  await Promise.all(stale.slice(0, budget).map(async (r) => {
+    try {
+      const langs = await gh<Record<string, number>>(`/repos/${r.full_name}/languages`);
+      cache[r.full_name] = { pushed: r.pushed_at, langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([l]) => l) };
+      changed = true;
+    } catch {}
+  }));
+  if (stale.length > budget) console.warn(`[projects] ${stale.length - budget} repos still need languages (rate limit). set GH_TOKEN to fetch them all.`);
+  if (changed) {
+    const sorted = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a.localeCompare(b)));
+    await writeFile(LANG_CACHE, JSON.stringify(sorted, null, 2) + '\n').catch(() => {});
+  }
+  return cache;
+}
 
 async function gh<T>(path: string): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'paoloose-site' };
@@ -62,18 +92,20 @@ let memo: Promise<Project[]> | undefined;
 /** All curated projects, pinned first (in config order), then most recently pushed. */
 export function getProjects(): Promise<Project[]> {
   return (memo ??= (async () => {
-    const raw = await fetchRaw();
+    const raw = (await fetchRaw())
+      .filter((r) => cfg.include_forks || !r.fork)
+      .filter((r) => !cfg.exclude.includes(idOf(r)));
+    const langs = await fetchLanguages(raw);
     const categoryOf = new Map<string, string>();
     for (const [cat, ids] of Object.entries(cfg.categories)) for (const id of ids) categoryOf.set(id, cat);
     const projects = raw
-      .filter((r) => cfg.include_forks || !r.fork)
-      .filter((r) => !cfg.exclude.includes(idOf(r)))
       .map((r): Project => {
         const id = idOf(r);
         const o = cfg.overrides[id] ?? {};
         return {
           id, name: o.name ?? r.name, owner: r.owner.login, url: r.html_url, homepage: r.homepage || null,
-          blurb: o.blurb ?? r.description ?? '', language: r.language, stars: r.stargazers_count,
+          blurb: o.blurb ?? r.description ?? '', language: r.language,
+          languages: langs[r.full_name]?.langs ?? (r.language ? [r.language] : []), stars: r.stargazers_count,
           pushed: r.pushed_at.slice(0, 10), created: r.created_at.slice(0, 10),
           category: categoryOf.get(id) ?? cfg.default_category, pinned: cfg.pinned.includes(id),
           ...(o.badge ? { badge: o.badge } : {}),

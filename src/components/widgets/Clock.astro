@@ -3,18 +3,18 @@
 import { site } from '../../lib/data';
 ---
 <div class="w-clock" data-tz={site.timezone}>
-  <p class="w-clock__time"><span class="w-clock__label">in {site.location.toLowerCase()} it's</span> <time class="w-clock__digits">--:--</time></p>
+  <p class="w-clock__time"><span class="w-clock__label">In {site.location} it's</span> <time class="w-clock__digits">--:--</time></p>
   <p class="w-clock__guess">&nbsp;</p>
 </div>
 <script>
   const guesses: [number, string][] = [
-    [6, 'probably asleep. or debugging.'],
-    [9, 'booting up. coffee loading.'],
-    [13, 'probably working.'],
-    [14, 'lunch break, hopefully.'],
-    [18, 'probably working.'],
-    [22, 'side-project hours.'],
-    [24, 'should be asleep. isn\'t.'],
+    [6, 'Probably asleep. Or debugging.'],
+    [9, 'Waking up, slowly.'],
+    [13, 'Probably working.'],
+    [14, 'Lunch break, hopefully.'],
+    [18, 'Probably working.'],
+    [22, 'Side-project hours.'],
+    [24, 'Should be asleep. Isn\'t.'],
   ];
   for (const root of document.querySelectorAll<HTMLElement>('.w-clock')) {
     const tz = root.dataset.tz!;

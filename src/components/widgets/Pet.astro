@@ -11,17 +11,17 @@ const { name } = site.pet;
   <div class="w-pet__stage">
     <canvas class="w-pet__canvas" width="96" height="48" role="img" aria-label={`${name}, a pixel turtle`}></canvas>
   </div>
-  <p class="w-pet__say" aria-live="polite">{name} is waiting for javascript. it's patient.</p>
+  <p class="w-pet__say" aria-live="polite">{name} is waiting for JavaScript. It's patient.</p>
   <dl class="w-pet__stats">
-    <dt>food</dt>
+    <dt>Food</dt>
     <dd><div class="w-pet__bar" role="meter" aria-label="food" aria-valuemin="0" aria-valuemax="100" data-stat="food"><span></span></div></dd>
-    <dt>joy</dt>
+    <dt>Joy</dt>
     <dd><div class="w-pet__bar" role="meter" aria-label="joy" aria-valuemin="0" aria-valuemax="100" data-stat="joy"><span></span></div></dd>
   </dl>
   <div class="w-pet__actions">
-    <button type="button" data-act="feed">feed</button>
-    <button type="button" data-act="pet">pet</button>
-    <button type="button" data-act="play">play</button>
+    <button type="button" data-act="feed">Feed</button>
+    <button type="button" data-act="pet">Pet</button>
+    <button type="button" data-act="play">Play</button>
   </div>
 </div>
 
@@ -62,11 +62,11 @@ const { name } = site.pet;
     const asleep = () => hour() < 6;
 
     function mood(): string {
-      if (asleep()) return `${name} is asleep. it's night in peru. shh.`;
+      if (asleep()) return `${name} is asleep. It's night in Peru. Shh.`;
       if (s.food < 15) return `${name} is starving and staring at you.`;
       if (s.food < 40) return `${name} could go for a leaf right now.`;
-      if (s.joy < 20) return `${name} feels ignored. a pat would help.`;
-      if (s.joy > 85 && s.food > 70) return `${name} is thriving. look at that shell.`;
+      if (s.joy < 20) return `${name} feels ignored. A pat would help.`;
+      if (s.joy > 85 && s.food > 70) return `${name} is thriving. Look at that shell.`;
       return `${name} is doing turtle things.`;
     }
 
@@ -107,17 +107,17 @@ const { name } = site.pet;
 
     function act(kind: string) {
       decay();
-      if (asleep()) { say.textContent = `${name} is sleeping. come back after 6am (lima time).`; return; }
+      if (asleep()) { say.textContent = `${name} is sleeping. Come back after 6 a.m. Lima time.`; return; }
       if (kind === 'feed') {
-        if (s.food > 92) { say.textContent = `${name} is full. it gives you a look.`; tuck = true; setTimeout(() => (tuck = false), 900); }
-        else { s.food = clamp(s.food + 28); s.fed++; effect = { kind: 'leaf', until: performance.now() + 1100 }; say.textContent = s.fed === 1 ? `${name} ate its first leaf from you. friends now.` : `crunch. (${s.fed} leaves so far)`; }
+        if (s.food > 92) { say.textContent = `${name} is full. It gives you a look.`; tuck = true; setTimeout(() => (tuck = false), 900); }
+        else { s.food = clamp(s.food + 28); s.fed++; effect = { kind: 'leaf', until: performance.now() + 1100 }; say.textContent = s.fed === 1 ? `${name} ate its first leaf from you. Friends now.` : `Crunch. (${s.fed} leaves so far)`; }
       } else if (kind === 'pet') {
         s.joy = clamp(s.joy + 15); effect = { kind: 'heart', until: performance.now() + 1200 };
-        say.textContent = s.joy > 95 ? `${name} is maximally happy. this is the peak.` : `${name} leans into it.`;
+        say.textContent = s.joy > 95 ? `${name} is maximally happy. This is the peak.` : `${name} leans into it.`;
       } else if (kind === 'play') {
         if (s.food < 20) { say.textContent = `${name} is too hungry to play.`; return; }
         s.joy = clamp(s.joy + 22); s.food = clamp(s.food - 8); effect = { kind: 'play', until: performance.now() + 1800 };
-        say.textContent = `${name} chases a leaf. slowly. very slowly.`;
+        say.textContent = `${name} chases a leaf. Slowly. Very slowly.`;
       }
       save(); render(); animate();
     }
@@ -130,7 +130,7 @@ const { name } = site.pet;
     }
 
     root.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) => b.addEventListener('click', () => act(b.dataset.act!)));
-    canvas.addEventListener('click', () => { tuck = true; draw(); say.textContent = `${name} hid in its shell. you startled it.`; setTimeout(() => { tuck = false; draw(); }, 1200); });
+    canvas.addEventListener('click', () => { tuck = true; draw(); say.textContent = `${name} hid in its shell. You startled it.`; setTimeout(() => { tuck = false; draw(); }, 1200); });
 
     decay(); save();
     const days = Math.floor((Date.now() - s.born) / 86400000);

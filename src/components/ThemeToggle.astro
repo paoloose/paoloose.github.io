@@ -1,0 +1,52 @@
+---
+/**
+ * Light/dark toggle with the same half-circle icon (and the same localStorage key, "theme") as the old site.
+ * Where supported, the new theme spreads out in a circle from the button (View Transitions API).
+ * Put <ThemeScript /> in <head> so the right theme is applied before first paint.
+ * Hooks: .theme-toggle
+ */
+import Icon from './Icon.astro';
+const { size = 20 } = Astro.props as { size?: number };
+---
+<button type="button" class="theme-toggle" aria-label="Switch between light and dark" title="Light / dark">
+  <Icon name="contrast" size={size} />
+</button>
+
+<script>
+  const KEY = 'theme';
+  const root = document.documentElement;
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.theme-toggle')) {
+    btn.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+    btn.addEventListener('click', () => {
+      const flip = () => {
+        const dark = root.classList.toggle('dark');
+        root.classList.toggle('light', !dark);
+        localStorage.setItem(KEY, dark ? 'dark' : 'light');
+        document.querySelectorAll('.theme-toggle').forEach((b) => b.setAttribute('aria-pressed', String(dark)));
+        document.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
+      };
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('startViewTransition' in document) || reduced) return flip();
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('theme-swapping');
+      const t = document.startViewTransition(flip);
+      t.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 520, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+        );
+      });
+      t.finished.finally(() => root.classList.remove('theme-swapping'));
+    });
+  }
+</script>
+
+<style is:global>
+  .theme-swapping::view-transition-old(root), .theme-swapping::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  :where(.theme-toggle) { display: inline-grid; place-items: center; padding: 6px; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+  :where(.theme-toggle svg) { transition: rotate 0.5s cubic-bezier(.6,0,.2,1); }
+  :where(.dark .theme-toggle svg) { rotate: 180deg; }
+  @media (prefers-reduced-motion: reduce) { :where(.theme-toggle svg) { transition: none; } }
+</style>

@@ -62,5 +62,11 @@
     "width": 30,
     "height": 13,
     "alt": "new!"
+  },
+  "loading": {
+    "src": "/gifs/ghloading.gif",
+    "width": 384,
+    "height": 384,
+    "alt": "A pixel cat waiting patiently. This page is a work in progress."
   }
 }

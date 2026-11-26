@@ -1,11 +1,12 @@
 ---
 /** Base layout. Each theme branch replaces this file with its own. */
 import Head from '../components/Head.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 interface Props { title?: string }
 const { title } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
-  <head><Head title={title} /></head>
+  <head><ThemeScript /><Head title={title} /></head>
   <body><main><slot /></main></body>
 </html>

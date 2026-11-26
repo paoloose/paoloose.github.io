@@ -7,10 +7,10 @@ const code = `<a href="${site.url}"><img src="${site.url}${b.src}" width="${b.wi
 <div class="w-btn">
   <a href="/"><img class="w-btn__img" src={b.src} width={b.width} height={b.height} alt={b.alt} /></a>
   <label class="w-btn__label">
-    <span>link back to me:</span>
+    <span>Link back to me:</span>
     <textarea class="w-btn__code" readonly rows="3" spellcheck="false">{code}</textarea>
   </label>
-  <button type="button" class="w-btn__copy">copy code</button>
+  <button type="button" class="w-btn__copy">Copy code</button>
 </div>
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('.w-btn')) {
@@ -18,9 +18,9 @@ const code = `<a href="${site.url}"><img src="${site.url}${b.src}" width="${b.wi
     const btn = root.querySelector<HTMLButtonElement>('.w-btn__copy')!;
     ta.addEventListener('focus', () => ta.select());
     btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(ta.value); btn.textContent = 'copied!'; }
-      catch { ta.select(); btn.textContent = 'press ctrl+c'; }
-      setTimeout(() => (btn.textContent = 'copy code'), 1600);
+      try { await navigator.clipboard.writeText(ta.value); btn.textContent = 'Copied!'; }
+      catch { ta.select(); btn.textContent = 'Press Ctrl+C'; }
+      setTimeout(() => (btn.textContent = 'Copy code'), 1600);
     });
   }
 </script>

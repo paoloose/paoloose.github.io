@@ -14,7 +14,7 @@ export interface Img { src: string; alt: string; width?: number; height?: number
 export interface Site {
   name: string; fullName: string; handle: string; url: string; tagline: string;
   bio: string[]; location: string; timezone: string; online_since: string;
-  avatar: Img; mascot: Img & { name: string };
+  avatar: Img; photo: Img; mascot: Img & { name: string };
   links: Link[]; nav: Link[]; interests: string[];
 }
 export interface Status {
@@ -37,7 +37,7 @@ export const neighbors = (neighborsJson as { neighbors: Neighbor[] }).neighbors;
 export const guestbook = guestbookJson as { provider_url: string; entries: GuestEntry[] };
 export const updates = (updatesJson as { updates: Update[] }).updates;
 export const gallery = (galleryJson as { photos: Photo[] }).photos;
-export const gifs = gifsJson as { button: Gif; blinkies: Gif[]; stamps: Gif[] };
+export const gifs = gifsJson as { button: Gif; blinkies: Gif[]; walker: Gif; construction: Gif; new: Gif; loading: Gif };
 
 /** "3 days ago" style, relative to build time. */
 export function ago(date: string, now = new Date()): string {

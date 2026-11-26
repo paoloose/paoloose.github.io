@@ -3,17 +3,19 @@
   "fullName": "Paolo Flores",
   "handle": "paoloose",
   "url": "https://paoloose.site",
-  "tagline": "average programming enjoyer",
+  "tagline": "Average programming enjoyer",
   "bio": [
-    "i'm a software engineer from peru.",
-    "i like poking at the layers underneath: databases, compilers, containers, clusters. sometimes i make things just to see how they work."
+    "I'm a software engineer from Peru.",
+    "I like poking at the layers underneath: databases, compilers, containers, clusters. Sometimes I build things just to see how they work."
   ],
   "location": "Peru",
   "timezone": "America/Lima",
   "online_since": "2022-01-20",
   "avatar": {
-    "src": "/images/photo.jpeg",
-    "alt": "Paolo smiling at the camera, wearing big over-ear headphones."
+    "src": "/images/avatar-art.jpg",
+    "alt": "A drawing over a night photo: Paolo in a hoodie, sitting on the grass next to a small white dog.",
+    "width": 736,
+    "height": 552
   },
   "mascot": {
     "src": "/mascot/turtle.svg",
@@ -34,23 +36,23 @@
   ],
   "nav": [
     {
-      "label": "home",
+      "label": "Home",
       "href": "/"
     },
     {
-      "label": "about",
+      "label": "About",
       "href": "/about/"
     },
     {
-      "label": "projects",
+      "label": "Projects",
       "href": "/projects/"
     },
     {
-      "label": "gallery",
+      "label": "Gallery",
       "href": "/gallery/"
     },
     {
-      "label": "blog",
+      "label": "Blog",
       "href": "/blog/"
     }
   ],
@@ -58,13 +60,19 @@
     "low-level stuff",
     "databases",
     "compilers",
-    "ai agents",
+    "AI agents",
     "orchestration",
     "cloud",
     "hackathons"
   ],
   "pet": {
-    "name": "tortu",
+    "name": "Tortu",
     "species": "turtle"
+  },
+  "photo": {
+    "src": "/images/photo.jpeg",
+    "alt": "Paolo smiling at the camera, wearing big over-ear headphones.",
+    "width": 400,
+    "height": 400
   }
 }
