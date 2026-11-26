@@ -1,0 +1,84 @@
+/* serif/same-house: same palette and bones as the old paoloose.site, set in Newsreader. */
+@view-transition { navigation: auto; }
+
+:root {
+  color-scheme: light;
+  --bg: #fdfcf9;
+  --fg: #141414;
+  --muted: #635d5d;
+  --rule: #d6d6d6;
+  --chip: #ebe8e3;
+  --chip-fg: #2b2724;
+  --soft: #f4f1ec;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --measure: 100ch;
+  --act-0: #ebedf0; --act-1: #9be9a8; --act-2: #40c463; --act-3: #30a14e; --act-4: #216e39;
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #141414;
+  --fg: #e5e3e0;
+  --muted: #a9a196;
+  --rule: #3a3f41;
+  --chip: #2d2d2d;
+  --chip-fg: #e5e3e0;
+  --soft: #1b1b1b;
+  --act-0: #222324; --act-1: #0e4429; --act-2: #006d32; --act-3: #26a641; --act-4: #39d353;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.55 var(--serif); font-optical-sizing: auto; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.2s, text-underline-offset 0.2s; }
+a:hover { text-decoration-color: currentColor; text-underline-offset: 0.26em; }
+:focus-visible { outline: 2px solid var(--act-3); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--act-2); color: #fff; }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; }
+code, kbd, .mono { font-family: var(--mono); }
+.skip { position: absolute; left: -999px; top: 0.5rem; padding: 0.3rem 0.6rem; background: var(--fg); color: var(--bg); z-index: 10; }
+.skip:focus { left: 0.5rem; }
+
+/* header: handle, nav, toggle, and a turtle living on the rule */
+.top { position: relative; display: flex; align-items: center; gap: 1.4rem; height: 3rem; padding: 0 2.5rem; border-bottom: 1px solid var(--rule); container-type: inline-size; }
+.top__handle { font-size: 1.2rem; font-weight: 300; text-decoration: none; letter-spacing: 0.005em; }
+.top__nav { display: flex; gap: 1.1rem; margin-left: auto; font-size: 0.98rem; }
+.top__nav a { text-decoration: none; color: var(--muted); }
+.top__nav a:hover, .top__nav a[aria-current='page'] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; }
+.top .theme-toggle { margin-right: -6px; }
+.dark .theme-toggle { color: #e5e3e0; }
+.top__turtle { position: absolute; left: 0; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; animation: crawl 95s linear infinite; z-index: 1; }
+.top__turtle img { display: block; width: 30px; height: auto; image-rendering: pixelated; }
+.top__turtle.is-stopped { animation-play-state: paused; }
+.top__say { position: absolute; left: 36px; bottom: 2px; white-space: nowrap; font: italic 0.85rem var(--serif); color: var(--muted); }
+.parade { position: absolute; left: 0; bottom: 0; width: 30px; height: auto; image-rendering: pixelated; pointer-events: none; animation: crawl 7s linear forwards; }
+@keyframes crawl { from { transform: translateX(-40px); } to { transform: translateX(calc(100cqw + 10px)); } }
+
+/* footer: the pixel cat, like before */
+.foot { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 2rem 0 4rem; padding: 0 1.5rem; }
+.foot__cat { width: 90px; height: 90px; image-rendering: pixelated; }
+.foot p { margin: 0 0 4px; }
+.foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.8rem; font-size: 0.86rem; color: var(--muted); }
+.foot__links a { display: inline-flex; align-items: center; gap: 0.35em; color: var(--fg); }
+
+/* stub pages */
+.uc { padding: 4rem 0; }
+.uc h1 { font-size: 2.2rem; margin: 1rem 0 0.4rem; }
+.uc p { color: var(--muted); }
+
+@media (max-width: 840px) { .top { padding: 0 1.5rem; } }
+@media (max-width: 560px) {
+  .top { gap: 0.8rem; padding: 0 1rem; }
+  .top__nav { gap: 0.75rem; font-size: 0.92rem; }
+  .top__handle { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .top__turtle { animation: none; left: 40%; }
+  .parade { display: none; }
+  a { transition: none; }
+}
