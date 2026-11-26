@@ -87,7 +87,7 @@ const { name } = site.pet;
       else if (s.food < 15) frame = 'shell';
       else if (Math.floor(now / 3000) % 7 === 0) frame = 'sleep'; // blink
       drawTurtle(ctx, frame, Math.round(x), y, 2, false, colors);
-      if (asleep()) drawPixels(ctx, ZZZ, 66, 6 + (Math.floor(now / 700) % 2) * 2, { Z: outline }, 2);
+      if (asleep()) drawPixels(ctx, ZZZ, 66, 6 + (Math.floor(now / 700) % 2) * 2, { Z: getComputedStyle(root).color }, 2);
       if (active && effect!.kind === 'heart') {
         const k = 1 - (effect!.until - now) / 1200;
         drawPixels(ctx, HEART, 48, Math.round(16 - k * 14), { R: '#e8475f' }, 2);
