@@ -1,0 +1,23 @@
+---
+/** Latest blog posts (src/content/blog). Hooks: .w-blog, .w-blog__empty */
+import { getPosts } from '../../lib/blog';
+const { limit = 4 } = Astro.props as { limit?: number };
+const posts = (await getPosts()).slice(0, limit);
+---
+<div class="w-blog">
+  {posts.length ? (
+    <ul class="w-blog__list">
+      {posts.map((p) => (
+        <li><a href={`/blog/${p.id}/`}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase()}</time></li>
+      ))}
+    </ul>
+  ) : (
+    <p class="w-blog__empty">no posts yet. the turtle is still typing.</p>
+  )}
+  <a class="w-blog__all" href="/blog/">all posts →</a>
+</div>
+<style>
+  .w-blog__list { margin: 0 0 0.5em; padding: 0; list-style: none; }
+  .w-blog__empty { margin: 0 0 0.5em; }
+  .w-blog time { opacity: 0.75; font-size: 0.85em; }
+</style>

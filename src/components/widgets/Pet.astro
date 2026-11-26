@@ -1,0 +1,153 @@
+---
+/**
+ * A tiny virtual pet turtle. State lives in the visitor's localStorage.
+ * Theme hooks: .w-pet, .w-pet__stage, .w-pet__bar > span, .w-pet__actions button, .w-pet__say
+ * CSS vars: --pet-outline (turtle outline color on dark themes)
+ */
+import { site } from '../../lib/data';
+const { name } = site.pet;
+---
+<div class="w-pet" data-name={name} data-tz={site.timezone}>
+  <div class="w-pet__stage">
+    <canvas class="w-pet__canvas" width="96" height="48" role="img" aria-label={`${name}, a pixel turtle`}></canvas>
+  </div>
+  <p class="w-pet__say" aria-live="polite">{name} is waiting for javascript. it's patient.</p>
+  <dl class="w-pet__stats">
+    <dt>food</dt>
+    <dd><div class="w-pet__bar" role="meter" aria-label="food" aria-valuemin="0" aria-valuemax="100" data-stat="food"><span></span></div></dd>
+    <dt>joy</dt>
+    <dd><div class="w-pet__bar" role="meter" aria-label="joy" aria-valuemin="0" aria-valuemax="100" data-stat="joy"><span></span></div></dd>
+  </dl>
+  <div class="w-pet__actions">
+    <button type="button" data-act="feed">feed</button>
+    <button type="button" data-act="pet">pet</button>
+    <button type="button" data-act="play">play</button>
+  </div>
+</div>
+
+<script>
+  import { drawTurtle, drawPixels, TURTLE_COLORS, type TurtleFrame } from '../../lib/turtle';
+
+  const KEY = 'paoloose:pet';
+  const HEART = ['.R.R.', 'RRRRR', 'RRRRR', '.RRR.', '..R..'];
+  const LEAF = ['..GG', '.GGg', 'GGg.', 'Gg..'];
+  const ZZZ = ['ZZZ', '..Z', '.Z.', 'ZZZ'];
+
+  interface S { food: number; joy: number; t: number; born: number; fed: number }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.w-pet')) {
+    const name = root.dataset.name!;
+    const tz = root.dataset.tz!;
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const say = root.querySelector<HTMLElement>('.w-pet__say')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const load = (): S => {
+      try { const s = JSON.parse(localStorage.getItem(KEY) || ''); if (typeof s.food === 'number') return s; } catch {}
+      return { food: 70, joy: 70, t: Date.now(), born: Date.now(), fed: 0 };
+    };
+    let s = load();
+    const save = () => localStorage.setItem(KEY, JSON.stringify(s));
+    const clamp = (n: number) => Math.max(0, Math.min(100, n));
+
+    function decay() {
+      const mins = (Date.now() - s.t) / 60000;
+      s.food = clamp(s.food - mins / 12);   // ~5 per hour
+      s.joy = clamp(s.joy - mins / 18);     // ~3 per hour
+      s.t = Date.now();
+    }
+
+    const hour = () => Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false, timeZone: tz }).format(new Date())) % 24;
+    const asleep = () => hour() < 6;
+
+    function mood(): string {
+      if (asleep()) return `${name} is asleep. it's night in peru. shh.`;
+      if (s.food < 15) return `${name} is starving and staring at you.`;
+      if (s.food < 40) return `${name} could go for a leaf right now.`;
+      if (s.joy < 20) return `${name} feels ignored. a pat would help.`;
+      if (s.joy > 85 && s.food > 70) return `${name} is thriving. look at that shell.`;
+      return `${name} is doing turtle things.`;
+    }
+
+    let effect: { kind: 'heart' | 'leaf' | 'play'; until: number } | null = null;
+    let tuck = false;
+
+    function draw() {
+      ctx.clearRect(0, 0, 96, 48);
+      const outline = getComputedStyle(root).getPropertyValue('--pet-outline').trim() || TURTLE_COLORS.K!;
+      const colors = { ...TURTLE_COLORS, K: outline };
+      const now = performance.now();
+      const active = effect && now < effect.until;
+      let frame: TurtleFrame = 'walkA';
+      let x = 18, y = 20;
+      if (asleep()) frame = 'sleep';
+      else if (tuck) frame = 'shell';
+      else if (active && effect!.kind === 'play') { frame = Math.floor(now / 140) % 2 ? 'walkA' : 'walkB'; x = 18 + Math.sin(now / 300) * 14; }
+      else if (s.food < 15) frame = 'shell';
+      else if (Math.floor(now / 3000) % 7 === 0) frame = 'sleep'; // blink
+      drawTurtle(ctx, frame, Math.round(x), y, 2, false, colors);
+      if (asleep()) drawPixels(ctx, ZZZ, 66, 6 + (Math.floor(now / 700) % 2) * 2, { Z: outline }, 2);
+      if (active && effect!.kind === 'heart') {
+        const k = 1 - (effect!.until - now) / 1200;
+        drawPixels(ctx, HEART, 48, Math.round(16 - k * 14), { R: '#e8475f' }, 2);
+      }
+      if (active && effect!.kind === 'leaf') drawPixels(ctx, LEAF, 62, 32, { G: '#8abf56', g: '#4f7d2c' }, 2);
+    }
+
+    function render() {
+      for (const bar of root.querySelectorAll<HTMLElement>('.w-pet__bar')) {
+        const v = Math.round(s[bar.dataset.stat as 'food' | 'joy']);
+        bar.setAttribute('aria-valuenow', String(v));
+        bar.querySelector('span')!.style.width = v + '%';
+        bar.classList.toggle('is-low', v < 25);
+      }
+      draw();
+    }
+
+    function act(kind: string) {
+      decay();
+      if (asleep()) { say.textContent = `${name} is sleeping. come back after 6am (lima time).`; return; }
+      if (kind === 'feed') {
+        if (s.food > 92) { say.textContent = `${name} is full. it gives you a look.`; tuck = true; setTimeout(() => (tuck = false), 900); }
+        else { s.food = clamp(s.food + 28); s.fed++; effect = { kind: 'leaf', until: performance.now() + 1100 }; say.textContent = s.fed === 1 ? `${name} ate its first leaf from you. friends now.` : `crunch. (${s.fed} leaves so far)`; }
+      } else if (kind === 'pet') {
+        s.joy = clamp(s.joy + 15); effect = { kind: 'heart', until: performance.now() + 1200 };
+        say.textContent = s.joy > 95 ? `${name} is maximally happy. this is the peak.` : `${name} leans into it.`;
+      } else if (kind === 'play') {
+        if (s.food < 20) { say.textContent = `${name} is too hungry to play.`; return; }
+        s.joy = clamp(s.joy + 22); s.food = clamp(s.food - 8); effect = { kind: 'play', until: performance.now() + 1800 };
+        say.textContent = `${name} chases a leaf. slowly. very slowly.`;
+      }
+      save(); render(); animate();
+    }
+
+    let raf = 0;
+    function animate() {
+      cancelAnimationFrame(raf);
+      const tick = () => { draw(); if (effect && performance.now() < effect.until && !reduced) raf = requestAnimationFrame(tick); else draw(); };
+      tick();
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((b) => b.addEventListener('click', () => act(b.dataset.act!)));
+    canvas.addEventListener('click', () => { tuck = true; draw(); say.textContent = `${name} hid in its shell. you startled it.`; setTimeout(() => { tuck = false; draw(); }, 1200); });
+
+    decay(); save();
+    const days = Math.floor((Date.now() - s.born) / 86400000);
+    say.textContent = days > 0 ? `${mood()} (${name} has known you for ${days} day${days > 1 ? 's' : ''})` : mood();
+    render();
+    setInterval(() => { decay(); save(); render(); }, 60000);
+    setInterval(() => { if (!document.hidden) draw(); }, 700); // blinks + zzz
+  }
+</script>
+
+<style>
+  .w-pet__canvas { display: block; width: 100%; max-width: 192px; height: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; margin: 0 auto; cursor: pointer; }
+  .w-pet__say { min-height: 2.6em; margin: 0.5em 0; }
+  .w-pet__stats { display: grid; grid-template-columns: auto 1fr; gap: 0.25em 0.6em; align-items: center; margin: 0 0 0.6em; }
+  .w-pet__stats dt, .w-pet__stats dd { margin: 0; }
+  .w-pet__bar { height: 8px; border: 1px solid currentColor; }
+  .w-pet__bar span { display: block; height: 100%; background: currentColor; transition: width 0.4s; }
+  .w-pet__actions { display: flex; gap: 0.4em; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: reduce) { .w-pet__bar span { transition: none; } }
+</style>

@@ -1,0 +1,5 @@
+{
+  "_comment": "set provider_url to an Atabook / guestbooks.meadow.cafe page to enable signing. entries can be pasted here to show a preview.",
+  "provider_url": "",
+  "entries": []
+}

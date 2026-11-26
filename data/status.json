@@ -1,0 +1,11 @@
+{
+  "updated": "2026-11-26",
+  "mood": { "emoji": "🐢", "text": "slow but steady" },
+  "currently": "rebuilding this website (again)",
+  "now_playing": {
+    "title": "",
+    "artist": "",
+    "url": "",
+    "note": "edit data/status.json to set what you're listening to"
+  }
+}

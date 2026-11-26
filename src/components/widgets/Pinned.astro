@@ -1,0 +1,26 @@
+---
+/** Pinned projects (GitHub API + data/projects.config.json). Hooks: .w-pin, .w-pin__item, .w-pin__lang, .w-pin__badge */
+import { getPinned } from '../../lib/projects';
+const { limit = 6 } = Astro.props as { limit?: number };
+const pinned = (await getPinned()).slice(0, limit);
+---
+<div class="w-pin">
+  <ul class="w-pin__list">
+    {pinned.map((p) => (
+      <li class="w-pin__item">
+        <a class="w-pin__name" href={p.url} rel="noopener">{p.name}</a>
+        {p.language && <span class="w-pin__lang">{p.language}</span>}
+        {p.badge && <span class="w-pin__badge">{p.badge}</span>}
+        {p.blurb && <p class="w-pin__blurb">{p.blurb}</p>}
+      </li>
+    ))}
+  </ul>
+  <a class="w-pin__all" href="/projects/">all projects →</a>
+</div>
+<style>
+  .w-pin__list { margin: 0 0 0.6em; padding: 0; list-style: none; }
+  .w-pin__item + .w-pin__item { margin-top: 0.7em; }
+  .w-pin__name { font-weight: 700; }
+  .w-pin__lang, .w-pin__badge { font-size: 0.8em; margin-left: 0.5em; opacity: 0.8; }
+  .w-pin__blurb { margin: 0.15em 0 0; }
+</style>

@@ -1,0 +1,34 @@
+---
+/** A pixel turtle that slowly walks along the bottom of its container. Click it. Hooks: .w-walk, .w-walk__say */
+import { gifs, site } from '../../lib/data';
+const w = gifs.walker;
+---
+<div class="w-walk">
+  <button type="button" class="w-walk__turtle" aria-label={`poke ${site.pet.name}`}>
+    <img src={w.src} width={w.width} height={w.height} alt="" />
+    <span class="w-walk__say" role="status"></span>
+  </button>
+</div>
+<script>
+  const lines = ['hey!', 'i was walking here', 'rude.', 'slow is a lifestyle', 'segfault? not my problem', '...', 'ok fine, hi'];
+  let i = 0;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.w-walk__turtle')) {
+    const say = b.querySelector<HTMLElement>('.w-walk__say')!;
+    b.addEventListener('click', () => {
+      b.classList.add('is-stopped');
+      say.textContent = lines[i++ % lines.length]!;
+      clearTimeout(Number(b.dataset.t));
+      b.dataset.t = String(setTimeout(() => { b.classList.remove('is-stopped'); say.textContent = ''; }, 2200));
+    });
+  }
+</script>
+<style>
+  .w-walk { position: relative; height: 26px; overflow: hidden; }
+  .w-walk__turtle { position: absolute; bottom: 2px; left: 0; padding: 0; border: 0; background: none; cursor: pointer; animation: w-walk 70s linear infinite; }
+  .w-walk__turtle img { display: block; image-rendering: pixelated; }
+  .w-walk__turtle.is-stopped { animation-play-state: paused; }
+  .w-walk__say { position: absolute; left: 44px; bottom: 4px; white-space: nowrap; font-size: 11px; }
+  @keyframes w-walk { from { transform: translateX(-50px); } to { transform: translateX(calc(100cqw + 10px)); } }
+  .w-walk { container-type: inline-size; }
+  @media (prefers-reduced-motion: reduce) { .w-walk__turtle { animation: none; left: 12px; } }
+</style>

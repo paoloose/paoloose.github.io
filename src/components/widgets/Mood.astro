@@ -1,0 +1,14 @@
+---
+/** Mood + "currently", from data/status.json. Hooks: .w-mood, .w-mood__emoji, .w-mood__text, .w-mood__now, .w-mood__when */
+import { status, ago } from '../../lib/data';
+---
+<div class="w-mood">
+  <p class="w-mood__line"><span class="w-mood__emoji" aria-hidden="true">{status.mood.emoji}</span> <span class="w-mood__text">{status.mood.text}</span></p>
+  {status.currently && <p class="w-mood__now"><span class="w-mood__label">currently:</span> {status.currently}</p>}
+  <p class="w-mood__when">updated <time datetime={status.updated}>{ago(status.updated)}</time></p>
+</div>
+<style>
+  .w-mood p { margin: 0 0 0.3em; }
+  .w-mood__emoji { font-size: 1.4em; vertical-align: -0.15em; }
+  .w-mood__when { opacity: 0.75; font-size: 0.85em; }
+</style>

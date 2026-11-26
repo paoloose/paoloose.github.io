@@ -1,0 +1,1382 @@
+[
+  {
+    "name": "platanus-hack-26-chile-arcade",
+    "full_name": "paoloose/platanus-hack-26-chile-arcade",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/platanus-hack-26-chile-arcade",
+    "homepage": null,
+    "description": "Platanus Hack 26: Santiago Arcade Challenge starter - November 20–22, 2026",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-19T02:19:41Z",
+    "created_at": "2026-11-14T01:21:34Z",
+    "fork": true
+  },
+  {
+    "name": "platanus-hack-25-arcade",
+    "full_name": "paoloose/platanus-hack-25-arcade",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/platanus-hack-25-arcade",
+    "homepage": "https://hack.platan.us/arcade",
+    "description": "The arcade challange for Platanus Hack. Vibecode the arcade game that will be used in the hack and win $ and a spot in the hackathon",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "pushed_at": "2026-11-13T20:45:38Z",
+    "created_at": "2025-11-10T04:52:40Z",
+    "fork": true
+  },
+  {
+    "name": "platanus-hack-26-colombia-arcade",
+    "full_name": "paoloose/platanus-hack-26-colombia-arcade",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/platanus-hack-26-colombia-arcade",
+    "homepage": null,
+    "description": "starter repo for Platanus Hack 26: Arcade Challenge, Bogotá. Submit until August 19th. Fork & cook 🧑‍🍳",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "pushed_at": "2026-11-13T17:09:15Z",
+    "created_at": "2026-08-17T12:04:38Z",
+    "fork": true
+  },
+  {
+    "name": "squeeze",
+    "full_name": "paoloose/squeeze",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/squeeze",
+    "homepage": null,
+    "description": "CLI utility for lossless media compression (image+video)",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-08T05:43:40Z",
+    "created_at": "2026-11-08T05:13:02Z",
+    "fork": false
+  },
+  {
+    "name": "local-share",
+    "full_name": "paoloose/local-share",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/local-share",
+    "homepage": null,
+    "description": "Self hosted local cloud for file sharing and hosting",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2026-10-23T17:14:19Z",
+    "created_at": "2026-10-23T16:27:29Z",
+    "fork": false
+  },
+  {
+    "name": "paoloose.github.io",
+    "full_name": "paoloose/paoloose.github.io",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/paoloose.github.io",
+    "homepage": "https://paoloose.site",
+    "description": "Personal website",
+    "language": "Astro",
+    "stargazers_count": 0,
+    "pushed_at": "2026-10-22T20:05:51Z",
+    "created_at": "2023-08-27T02:50:29Z",
+    "fork": false
+  },
+  {
+    "name": "aulaquipu",
+    "full_name": "paoloose/aulaquipu",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/aulaquipu",
+    "homepage": null,
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-10-18T13:59:40Z",
+    "created_at": "2026-10-18T13:57:48Z",
+    "fork": false
+  },
+  {
+    "name": "copy-type",
+    "full_name": "paoloose/copy-type",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/copy-type",
+    "homepage": null,
+    "description": "Instead of copy-paste, this copy-and-type the text from your clipboard. Bypass applications that do not support or restrict pasting text.",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2026-09-16T22:14:21Z",
+    "created_at": "2026-08-08T16:22:57Z",
+    "fork": false
+  },
+  {
+    "name": "variational-algorithm-design",
+    "full_name": "paoloose/variational-algorithm-design",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/variational-algorithm-design",
+    "homepage": null,
+    "description": "Coursework for IBM Quantum Variational Algorithm Design course",
+    "language": "Jupyter Notebook",
+    "stargazers_count": 0,
+    "pushed_at": "2026-09-15T07:39:46Z",
+    "created_at": "2026-09-15T07:38:59Z",
+    "fork": false
+  },
+  {
+    "name": "google-classroom-cli",
+    "full_name": "paoloose/google-classroom-cli",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/google-classroom-cli",
+    "homepage": "",
+    "description": "Fully-featured CLI for interacting with Google Classroom",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-09-14T01:45:03Z",
+    "created_at": "2026-09-01T21:22:25Z",
+    "fork": false
+  },
+  {
+    "name": "skills",
+    "full_name": "paoloose/skills",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/skills",
+    "homepage": null,
+    "description": "Personal skillset",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2026-09-14T01:40:00Z",
+    "created_at": "2026-09-14T01:39:59Z",
+    "fork": false
+  },
+  {
+    "name": "bypass-copy-paste-blocking",
+    "full_name": "paoloose/bypass-copy-paste-blocking",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/bypass-copy-paste-blocking",
+    "homepage": null,
+    "description": "Browser extension to bypass that copy-paste blocking used in enterprise devices",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-07-15T22:54:26Z",
+    "created_at": "2026-07-15T21:38:26Z",
+    "fork": false
+  },
+  {
+    "name": "llm-text-evaluation",
+    "full_name": "paoloose/llm-text-evaluation",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/llm-text-evaluation",
+    "homepage": null,
+    "description": "Evaluation framework to test LLM performance for text reasoning tasks",
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2026-07-13T00:13:53Z",
+    "created_at": "2026-05-19T11:41:37Z",
+    "fork": false
+  },
+  {
+    "name": "platanus-hack-26-mx-team-32",
+    "full_name": "paoloose/platanus-hack-26-mx-team-32",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/platanus-hack-26-mx-team-32",
+    "homepage": "https://team32.vercel.app",
+    "description": "Project Repository for team-32 at Platanus Hack 26: CDMX",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-06-21T08:57:11Z",
+    "created_at": "2026-06-21T07:05:22Z",
+    "fork": true
+  },
+  {
+    "name": "unam-compilers",
+    "full_name": "paoloose/unam-compilers",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/unam-compilers",
+    "homepage": "https://paoloose.site/unam-compilers/",
+    "description": "Repository for the Compilers class at the National Autonomous University of Mexico (Computer Science)",
+    "language": "C",
+    "stargazers_count": 0,
+    "pushed_at": "2026-06-16T17:42:07Z",
+    "created_at": "2026-02-13T07:17:56Z",
+    "fork": false
+  },
+  {
+    "name": "platanus-hack-26-mexico-arcade",
+    "full_name": "paoloose/platanus-hack-26-mexico-arcade",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/platanus-hack-26-mexico-arcade",
+    "homepage": null,
+    "description": "starter repo for Platanus Hack 26: Arcade Challenge, CDMX.  Submit until June 16th. Fork & cook 🧑‍🍳",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-06-15T22:24:47Z",
+    "created_at": "2026-06-07T04:29:25Z",
+    "fork": true
+  },
+  {
+    "name": "transformagob-2026",
+    "full_name": "paoloose/transformagob-2026",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/transformagob-2026",
+    "homepage": null,
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-06-15T08:21:14Z",
+    "created_at": "2026-06-14T22:19:22Z",
+    "fork": false
+  },
+  {
+    "name": "platanus-build-night-26-mx-paoloose",
+    "full_name": "paoloose/platanus-build-night-26-mx-paoloose",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/platanus-build-night-26-mx-paoloose",
+    "homepage": null,
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-06-08T02:44:25Z",
+    "created_at": "2026-05-30T02:13:00Z",
+    "fork": false
+  },
+  {
+    "name": "cavilltendo",
+    "full_name": "paoloose/cavilltendo",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/cavilltendo",
+    "homepage": null,
+    "description": "Mednafen based retro console emulator for the Raspberry Pi 4",
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2026-06-03T04:58:52Z",
+    "created_at": "2026-05-23T12:13:48Z",
+    "fork": false
+  },
+  {
+    "name": "ghost-inspector",
+    "full_name": "paoloose/ghost-inspector",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/ghost-inspector",
+    "homepage": null,
+    "description": "Web pages inspector based on browser-use",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-05-30T21:37:16Z",
+    "created_at": "2026-05-24T19:24:42Z",
+    "fork": false
+  },
+  {
+    "name": "devi",
+    "full_name": "paoloose/devi",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/devi",
+    "homepage": null,
+    "description": "devi is a cli tool for managing your project templates",
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2026-05-28T05:59:16Z",
+    "created_at": "2023-03-16T09:48:02Z",
+    "fork": false
+  },
+  {
+    "name": "buildroot",
+    "full_name": "paoloose/buildroot",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/buildroot",
+    "homepage": "",
+    "description": "Script for building a custom Linux image for the Raspberry Pi 4 (x64)",
+    "language": "Shell",
+    "stargazers_count": 0,
+    "pushed_at": "2026-05-24T16:24:58Z",
+    "created_at": "2026-04-27T17:53:31Z",
+    "fork": false
+  },
+  {
+    "name": "unam-mobile-exercise2",
+    "full_name": "paoloose/unam-mobile-exercise2",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/unam-mobile-exercise2",
+    "homepage": null,
+    "description": "Kotlin exercise for the mobile computing course at UNAM",
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "pushed_at": "2026-05-10T06:55:50Z",
+    "created_at": "2026-05-09T08:03:04Z",
+    "fork": false
+  },
+  {
+    "name": "platanus-hack-26-argentina-arcade",
+    "full_name": "paoloose/platanus-hack-26-argentina-arcade",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/platanus-hack-26-argentina-arcade",
+    "homepage": "https://hack.platan.us/26/arcade/ar",
+    "description": "starter repo for Platanus Hack 26: Arcade Challenge, Buenos Aires.  Submit until April 26th. Fork & cook 🧑‍🍳",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2026-04-14T19:28:51Z",
+    "created_at": "2026-04-25T08:41:19Z",
+    "fork": true
+  },
+  {
+    "name": "cabezudo-dataset",
+    "full_name": "paoloose/cabezudo-dataset",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/cabezudo-dataset",
+    "homepage": null,
+    "description": null,
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2026-04-14T07:19:14Z",
+    "created_at": "2026-04-14T07:17:12Z",
+    "fork": false
+  },
+  {
+    "name": "unam-mobile-exercise1",
+    "full_name": "paoloose/unam-mobile-exercise1",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/unam-mobile-exercise1",
+    "homepage": null,
+    "description": "Kotlin exercise for the mobile computing course at UNAM",
+    "language": "Kotlin",
+    "stargazers_count": 0,
+    "pushed_at": "2026-04-11T08:10:08Z",
+    "created_at": "2026-04-09T06:57:52Z",
+    "fork": false
+  },
+  {
+    "name": "trx",
+    "full_name": "paoloose/trx",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/trx",
+    "homepage": "https://trx.crafter.run",
+    "description": "Agent-first CLI for audio/video transcription via Whisper",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2026-04-07T02:57:46Z",
+    "created_at": "2026-05-05T01:29:13Z",
+    "fork": true
+  },
+  {
+    "name": "small-projects",
+    "full_name": "paoloose/small-projects",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/small-projects",
+    "homepage": "",
+    "description": "Repo for educational/fun projects",
+    "language": "C",
+    "stargazers_count": 2,
+    "pushed_at": "2026-03-26T09:41:09Z",
+    "created_at": "2023-01-14T01:11:29Z",
+    "fork": false
+  },
+  {
+    "name": "glad",
+    "full_name": "paoloose/glad",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/glad",
+    "homepage": "https://glad.dav1d.de/",
+    "description": "Multi-Language Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official specs.",
+    "language": "C",
+    "stargazers_count": 3,
+    "pushed_at": "2026-02-08T07:38:33Z",
+    "created_at": "2024-05-11T16:18:49Z",
+    "fork": true
+  },
+  {
+    "name": "urn",
+    "full_name": "paoloose/urn",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/urn",
+    "homepage": "",
+    "description": "Split tracker / timer with GTK+ frontend. *nix alternative to LiveSplit. This is teh urn. Also check https://libresplit.org/",
+    "language": "C",
+    "stargazers_count": 57,
+    "pushed_at": "2026-01-18T22:57:04Z",
+    "created_at": "2022-09-09T06:09:32Z",
+    "fork": true
+  },
+  {
+    "name": "dotfiles",
+    "full_name": "paoloose/dotfiles",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/dotfiles",
+    "homepage": "",
+    "description": "Personal dotfiles for posterity",
+    "language": "Shell",
+    "stargazers_count": 6,
+    "pushed_at": "2026-01-03T21:16:34Z",
+    "created_at": "2023-01-20T08:19:48Z",
+    "fork": false
+  },
+  {
+    "name": "chrome-extension-template",
+    "full_name": "paoloose/chrome-extension-template",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/chrome-extension-template",
+    "homepage": null,
+    "description": "My modern setup for creating chrome extensions",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-01-02T08:10:52Z",
+    "created_at": "2026-01-02T08:04:41Z",
+    "fork": false
+  },
+  {
+    "name": "advent-of-code",
+    "full_name": "paoloose/advent-of-code",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/advent-of-code",
+    "homepage": "",
+    "description": "Questionable-grade Advent of Code solutions",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2025-12-18T22:23:30Z",
+    "created_at": "2023-12-01T16:20:23Z",
+    "fork": false
+  },
+  {
+    "name": "ppc-search-engine-frontend",
+    "full_name": "paoloose/ppc-search-engine-frontend",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/ppc-search-engine-frontend",
+    "homepage": "https://ppc-search-engine-frontend.vercel.app",
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2025-12-04T23:33:30Z",
+    "created_at": "2025-12-04T23:30:41Z",
+    "fork": false
+  },
+  {
+    "name": "sonarqube-test",
+    "full_name": "paoloose/sonarqube-test",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/sonarqube-test",
+    "homepage": null,
+    "description": "Sonarqube integration tests",
+    "language": "C",
+    "stargazers_count": 0,
+    "pushed_at": "2025-11-15T20:16:13Z",
+    "created_at": "2025-10-11T00:35:09Z",
+    "fork": false
+  },
+  {
+    "name": "shallenge",
+    "full_name": "paoloose/shallenge",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/shallenge",
+    "homepage": null,
+    "description": "A SHA256 miner for the shallenge by quirino",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2025-10-24T07:39:53Z",
+    "created_at": "2025-10-16T15:16:24Z",
+    "fork": false
+  },
+  {
+    "name": "maridbel",
+    "full_name": "paoloose/maridbel",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/maridbel",
+    "homepage": "",
+    "description": "Educational OLTP database",
+    "language": "Rust",
+    "stargazers_count": 1,
+    "pushed_at": "2025-08-21T01:04:51Z",
+    "created_at": "2025-04-19T04:40:26Z",
+    "fork": false
+  },
+  {
+    "name": "docky",
+    "full_name": "paoloose/docky",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/docky",
+    "homepage": "",
+    "description": "Minimal docker-like Linux process isolation (aka containers)",
+    "language": "C",
+    "stargazers_count": 1,
+    "pushed_at": "2025-07-24T03:59:16Z",
+    "created_at": "2024-04-07T23:30:32Z",
+    "fork": false
+  },
+  {
+    "name": "asterisk-voip",
+    "full_name": "paoloose/asterisk-voip",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/asterisk-voip",
+    "homepage": null,
+    "description": "Self-hosted Asterisk configuration for VoIP services",
+    "language": "PHP",
+    "stargazers_count": 1,
+    "pushed_at": "2025-07-10T07:55:29Z",
+    "created_at": "2025-06-29T02:01:30Z",
+    "fork": false
+  },
+  {
+    "name": "agenticall",
+    "full_name": "paoloose/agenticall",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/agenticall",
+    "homepage": null,
+    "description": "Agentic real-time call for customer service support in call centers PoC",
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2025-07-03T17:35:25Z",
+    "created_at": "2025-07-01T21:28:09Z",
+    "fork": false
+  },
+  {
+    "name": "nur",
+    "full_name": "paoloose/nur",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/nur",
+    "homepage": "https://nur-lac.vercel.app",
+    "description": "Nur is a serverless runner deployment platform optimized for lightspeed cold starts and high adaptability",
+    "language": "HTML",
+    "stargazers_count": 0,
+    "pushed_at": "2025-05-15T18:15:49Z",
+    "created_at": "2025-05-15T17:38:55Z",
+    "fork": true
+  },
+  {
+    "name": "discmaths",
+    "full_name": "paoloose/discmaths",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/discmaths",
+    "homepage": "https://paoloose.site/discmaths",
+    "description": "Interactive class portfolio for the Discrete Mathematics UNMSM course",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2025-03-30T04:49:40Z",
+    "created_at": "2023-08-27T01:03:12Z",
+    "fork": false
+  },
+  {
+    "name": "lambdirs",
+    "full_name": "paoloose/lambdirs",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/lambdirs",
+    "homepage": "",
+    "description": "Fully serverless cloud storage AWS solution deployed w/ OpenTofu",
+    "language": "HCL",
+    "stargazers_count": 0,
+    "pushed_at": "2025-03-28T06:44:36Z",
+    "created_at": "2025-03-16T03:57:37Z",
+    "fork": false
+  },
+  {
+    "name": "homelab",
+    "full_name": "paoloose/homelab",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/homelab",
+    "homepage": null,
+    "description": "Personal, self-hosted, Kubernetes cluster",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2025-03-05T08:38:58Z",
+    "created_at": "2025-03-05T05:36:34Z",
+    "fork": false
+  },
+  {
+    "name": "vennbase",
+    "full_name": "paoloose/vennbase",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/vennbase",
+    "homepage": "",
+    "description": "A disk-efficient, easy to query, blob database that partitions records by content type",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2025-02-16T01:14:39Z",
+    "created_at": "2023-09-30T08:21:24Z",
+    "fork": false
+  },
+  {
+    "name": "uri-parse-action",
+    "full_name": "paoloose/uri-parse-action",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/uri-parse-action",
+    "homepage": null,
+    "description": "Parse a Uniform Resource Identifier string in your GitHub Actions",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2025-02-12T16:31:42Z",
+    "created_at": "2025-02-10T21:30:20Z",
+    "fork": false
+  },
+  {
+    "name": "softarch",
+    "full_name": "paoloose/softarch",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/softarch",
+    "homepage": "https://paoloose.site/softarch",
+    "description": "Interactive class portfolio for the Software Architecture UNMSM course",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2025-01-29T03:04:07Z",
+    "created_at": "2025-01-27T19:00:04Z",
+    "fork": false
+  },
+  {
+    "name": "camset",
+    "full_name": "paoloose/camset",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/camset",
+    "homepage": null,
+    "description": "GUI for v4l2-ctl",
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2025-01-07T04:49:41Z",
+    "created_at": "2025-01-07T02:47:49Z",
+    "fork": true
+  },
+  {
+    "name": "tigerlings",
+    "full_name": "paoloose/tigerlings",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/tigerlings",
+    "homepage": "https://github.com/tigerbeetle/tigerlings",
+    "description": "Exercise solutions for tigerbeetle/tigerlings",
+    "language": "Shell",
+    "stargazers_count": 0,
+    "pushed_at": "2024-12-31T06:28:05Z",
+    "created_at": "2024-12-29T00:26:41Z",
+    "fork": false
+  },
+  {
+    "name": "OSKD",
+    "full_name": "paoloose/OSKD",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/OSKD",
+    "homepage": null,
+    "description": "on-screen keyboard display for your coding streams.",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2024-11-16T19:47:18Z",
+    "created_at": "2024-11-16T19:45:05Z",
+    "fork": true
+  },
+  {
+    "name": "sowon",
+    "full_name": "paoloose/sowon",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/sowon",
+    "homepage": "",
+    "description": "Starting Soon Timer for Tsoding Streams",
+    "language": "C++",
+    "stargazers_count": 0,
+    "pushed_at": "2024-10-16T22:42:54Z",
+    "created_at": "2023-02-17T19:43:29Z",
+    "fork": true
+  },
+  {
+    "name": "odooly",
+    "full_name": "paoloose/odooly",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/odooly",
+    "homepage": "https://odooly.rtfd.io/",
+    "description": "Python library and CLI to interact with Odoo and OpenERP.",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2024-08-23T16:21:47Z",
+    "created_at": "2024-08-23T16:18:55Z",
+    "fork": true
+  },
+  {
+    "name": "202W0505",
+    "full_name": "paoloose/202W0505",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/202W0505",
+    "homepage": "https://paoloose.site/202W0505",
+    "description": "Data structure class notes and projects",
+    "language": "MDX",
+    "stargazers_count": 0,
+    "pushed_at": "2024-05-25T15:50:59Z",
+    "created_at": "2024-04-15T22:08:50Z",
+    "fork": false
+  },
+  {
+    "name": "koala-app",
+    "full_name": "paoloose/koala-app",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/koala-app",
+    "homepage": null,
+    "description": "GPT-3 based Chatbot tool focused on english learning",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "pushed_at": "2024-05-22T06:16:35Z",
+    "created_at": "2022-12-05T17:45:07Z",
+    "fork": true
+  },
+  {
+    "name": "rocket_server",
+    "full_name": "paoloose/rocket_server",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/rocket_server",
+    "homepage": null,
+    "description": null,
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2024-05-21T07:22:31Z",
+    "created_at": "2024-05-21T06:52:02Z",
+    "fork": true
+  },
+  {
+    "name": "sorthem",
+    "full_name": "paoloose/sorthem",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/sorthem",
+    "homepage": "",
+    "description": "A language agnostic tool to visualize your sorting algorithms easily",
+    "language": "C++",
+    "stargazers_count": 1,
+    "pushed_at": "2024-04-29T12:34:38Z",
+    "created_at": "2023-03-31T22:40:41Z",
+    "fork": false
+  },
+  {
+    "name": "js-linked-list",
+    "full_name": "paoloose/js-linked-list",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/js-linked-list",
+    "homepage": null,
+    "description": null,
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "pushed_at": "2024-04-17T03:57:54Z",
+    "created_at": "2024-04-17T01:43:37Z",
+    "fork": true
+  },
+  {
+    "name": "koala-bot",
+    "full_name": "paoloose/koala-bot",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/koala-bot",
+    "homepage": "",
+    "description": "silly discord bot template for music and stuff \"sussus amogus forkus\"",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "pushed_at": "2024-02-06T02:53:46Z",
+    "created_at": "2022-11-04T02:00:55Z",
+    "fork": true
+  },
+  {
+    "name": "xpointerbarrier",
+    "full_name": "paoloose/xpointerbarrier",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/xpointerbarrier",
+    "homepage": null,
+    "description": "[Forked] Pointer barriers for dual monitor support",
+    "language": "C",
+    "stargazers_count": 0,
+    "pushed_at": "2024-01-15T00:55:43Z",
+    "created_at": "2024-01-15T00:55:26Z",
+    "fork": false
+  },
+  {
+    "name": "drf-haystack",
+    "full_name": "paoloose/drf-haystack",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/drf-haystack",
+    "homepage": null,
+    "description": "Haystack for Django REST Framework",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2023-12-29T17:26:30Z",
+    "created_at": "2023-12-29T17:24:43Z",
+    "fork": true
+  },
+  {
+    "name": "finances",
+    "full_name": "paoloose/finances",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/finances",
+    "homepage": "",
+    "description": "Pretty much WIP personal solution for managing finances and budgets",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2023-12-15T02:06:07Z",
+    "created_at": "2023-12-14T21:24:46Z",
+    "fork": false
+  },
+  {
+    "name": "midu.dev",
+    "full_name": "paoloose/midu.dev",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/midu.dev",
+    "homepage": "https://midu.dev",
+    "description": "midu.dev blog 📝",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2023-10-12T23:04:16Z",
+    "created_at": "2023-10-12T22:59:35Z",
+    "fork": true
+  },
+  {
+    "name": "live-houses",
+    "full_name": "paoloose/live-houses",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/live-houses",
+    "homepage": "",
+    "description": "Live-houses management software",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2023-10-12T06:49:51Z",
+    "created_at": "2023-10-12T20:47:19Z",
+    "fork": true
+  },
+  {
+    "name": "django-management-app",
+    "full_name": "paoloose/django-management-app",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/django-management-app",
+    "homepage": "http://django.paoloose.site/",
+    "description": "A management app made with the Django REST Framework.",
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2023-10-09T11:27:36Z",
+    "created_at": "2023-10-06T22:03:05Z",
+    "fork": false
+  },
+  {
+    "name": "ERT-laboratory",
+    "full_name": "paoloose/ERT-laboratory",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/ERT-laboratory",
+    "homepage": "https://ert-lab.vercel.app/",
+    "description": "A proof of concept for interactive Electrical Resistivity Tomography (ERT) teaching and research. (Deploy backend is currently off)",
+    "language": "TypeScript",
+    "stargazers_count": 1,
+    "pushed_at": "2023-10-06T20:36:04Z",
+    "created_at": "2023-06-17T21:20:58Z",
+    "fork": false
+  },
+  {
+    "name": "documed-backend-express",
+    "full_name": "paoloose/documed-backend-express",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/documed-backend-express",
+    "homepage": "",
+    "description": "Express backend module for the Documed Medical History application",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2023-09-22T04:23:04Z",
+    "created_at": "2023-09-22T04:22:05Z",
+    "fork": true
+  },
+  {
+    "name": "salinascode",
+    "full_name": "paoloose/salinascode",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/salinascode",
+    "homepage": null,
+    "description": "The salinascode Compiler Project 🫂",
+    "language": "TypeScript",
+    "stargazers_count": 2,
+    "pushed_at": "2023-09-17T18:51:07Z",
+    "created_at": "2022-07-06T05:18:31Z",
+    "fork": false
+  },
+  {
+    "name": "pelauncher",
+    "full_name": "paoloose/pelauncher",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/pelauncher",
+    "homepage": "",
+    "description": "A pretty much work in progress Minecraft launcher",
+    "language": "Java",
+    "stargazers_count": 3,
+    "pushed_at": "2023-09-15T01:21:34Z",
+    "created_at": "2023-09-10T07:58:04Z",
+    "fork": false
+  },
+  {
+    "name": "paoloose",
+    "full_name": "paoloose/paoloose",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/paoloose",
+    "homepage": "https://github.com/paoloose",
+    "description": null,
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2023-09-07T05:46:07Z",
+    "created_at": "2022-01-20T16:14:44Z",
+    "fork": false
+  },
+  {
+    "name": "nand2tetris",
+    "full_name": "paoloose/nand2tetris",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/nand2tetris",
+    "homepage": "",
+    "description": "Well documented project solutions for the https://nand2tetris.org course",
+    "language": "Assembly",
+    "stargazers_count": 1,
+    "pushed_at": "2023-08-25T03:24:06Z",
+    "created_at": "2023-08-19T03:39:35Z",
+    "fork": false
+  },
+  {
+    "name": "cs-courses",
+    "full_name": "paoloose/cs-courses",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/cs-courses",
+    "homepage": "",
+    "description": "Repo to keep track of the computer science courses I took and am currently taking",
+    "language": "C",
+    "stargazers_count": 0,
+    "pushed_at": "2023-08-22T00:03:10Z",
+    "created_at": "2023-08-21T23:42:28Z",
+    "fork": false
+  },
+  {
+    "name": "wsockets",
+    "full_name": "paoloose/wsockets",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/wsockets",
+    "homepage": "",
+    "description": "Web sockets server implementation following the https://www.rfc-editor.org/rfc/rfc6455",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2023-08-14T09:41:55Z",
+    "created_at": "2023-08-14T01:13:35Z",
+    "fork": false
+  },
+  {
+    "name": "neko-counter",
+    "full_name": "paoloose/neko-counter",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/neko-counter",
+    "homepage": "https://neko.up.railway.app/counter/neko_counter",
+    "description": "Profile views counter for Github. Welcome visitors to your profile with an SFW neko (︶ω︶ ) powered by https://nekos.best",
+    "language": "TypeScript",
+    "stargazers_count": 1,
+    "pushed_at": "2023-06-15T06:29:20Z",
+    "created_at": "2023-06-04T05:41:04Z",
+    "fork": false
+  },
+  {
+    "name": "keyd",
+    "full_name": "paoloose/keyd",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/keyd",
+    "homepage": "",
+    "description": "A key remapping daemon for linux.",
+    "language": null,
+    "stargazers_count": 0,
+    "pushed_at": "2023-06-11T18:13:46Z",
+    "created_at": "2023-06-11T17:26:52Z",
+    "fork": true
+  },
+  {
+    "name": "electric-field",
+    "full_name": "paoloose/electric-field",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/electric-field",
+    "homepage": "https://campo-electrico.vercel.app/",
+    "description": "Visualización de líneas de campo y acción de fuerzas de cargas puntuales. PC1 de Física Electrónica UNMSM",
+    "language": "TypeScript",
+    "stargazers_count": 1,
+    "pushed_at": "2023-05-24T07:07:17Z",
+    "created_at": "2023-05-08T11:26:20Z",
+    "fork": false
+  },
+  {
+    "name": "usb-trigger",
+    "full_name": "paoloose/usb-trigger",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/usb-trigger",
+    "homepage": "",
+    "description": "Trigger commands on USB connections for Linux and Windows",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2023-05-02T06:04:46Z",
+    "created_at": "2023-05-02T06:04:23Z",
+    "fork": false
+  },
+  {
+    "name": "fisibot",
+    "full_name": "paoloose/fisibot",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/fisibot",
+    "homepage": "",
+    "description": "Discord Bot for the FISI UNMSM server",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2023-04-28T23:14:02Z",
+    "created_at": "2022-11-17T21:32:22Z",
+    "fork": true
+  },
+  {
+    "name": "adding-without-add",
+    "full_name": "paoloose/adding-without-add",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/adding-without-add",
+    "homepage": "",
+    "description": "Adding numbers in C++ without the add operator? How??",
+    "language": "C++",
+    "stargazers_count": 0,
+    "pushed_at": "2023-03-26T02:19:20Z",
+    "created_at": "2022-05-18T06:58:24Z",
+    "fork": false
+  },
+  {
+    "name": "anticine-server",
+    "full_name": "paoloose/anticine-server",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/anticine-server",
+    "homepage": "",
+    "description": "Servidor intermediario, nube de datos y operaciones de CiNEXT",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2023-02-23T19:37:24Z",
+    "created_at": "2023-02-07T15:30:40Z",
+    "fork": true
+  },
+  {
+    "name": "pr-tests",
+    "full_name": "paoloose/pr-tests",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/pr-tests",
+    "homepage": null,
+    "description": "Just tests with GitHub pull requests",
+    "language": "Python",
+    "stargazers_count": 0,
+    "pushed_at": "2023-01-31T17:30:49Z",
+    "created_at": "2023-01-07T04:01:01Z",
+    "fork": false
+  },
+  {
+    "name": "insomnia",
+    "full_name": "paoloose/insomnia",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/insomnia",
+    "homepage": "https://insomnia.rest",
+    "description": "The open-source, cross-platform API client for GraphQL, REST, WebSockets and gRPC.",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2023-01-16T11:14:38Z",
+    "created_at": "2023-01-07T01:52:13Z",
+    "fork": true
+  },
+  {
+    "name": "deno-wordle",
+    "full_name": "paoloose/deno-wordle",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/deno-wordle",
+    "homepage": "",
+    "description": "Classic Wordle CLI 🟨 🟩 with Deno",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2023-01-02T08:05:57Z",
+    "created_at": "2022-07-04T02:29:00Z",
+    "fork": false
+  },
+  {
+    "name": "fisijam-raycaster",
+    "full_name": "paoloose/fisijam-raycaster",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/fisijam-raycaster",
+    "homepage": "",
+    "description": "Winner game for the FISI Gamejam 2022",
+    "language": "C++",
+    "stargazers_count": 0,
+    "pushed_at": "2022-12-02T06:08:19Z",
+    "created_at": "2022-12-02T06:08:04Z",
+    "fork": false
+  },
+  {
+    "name": "tank-trouble",
+    "full_name": "paoloose/tank-trouble",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/tank-trouble",
+    "homepage": null,
+    "description": "SFML version of the Tank Trouble minigame",
+    "language": "C++",
+    "stargazers_count": 1,
+    "pushed_at": "2022-10-19T01:13:19Z",
+    "created_at": "2022-09-25T05:51:18Z",
+    "fork": false
+  },
+  {
+    "name": "personal-blog",
+    "full_name": "paoloose/personal-blog",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/personal-blog",
+    "homepage": null,
+    "description": null,
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2022-09-23T04:41:10Z",
+    "created_at": "2022-09-12T22:40:26Z",
+    "fork": false
+  },
+  {
+    "name": "lorenz-attractor",
+    "full_name": "paoloose/lorenz-attractor",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/lorenz-attractor",
+    "homepage": "",
+    "description": "The Lorenz Attractor System implemented with numpy + matplotlib + scipy. Final project for the Scientific Computing in Python course taught by http://pec3.org/events/python2022/",
+    "language": "Jupyter Notebook",
+    "stargazers_count": 3,
+    "pushed_at": "2022-09-11T05:34:42Z",
+    "created_at": "2022-07-31T08:30:31Z",
+    "fork": false
+  },
+  {
+    "name": "days-without-accidents",
+    "full_name": "paoloose/days-without-accidents",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/days-without-accidents",
+    "homepage": "",
+    "description": "Days-without-accidents counter - XAMPP CRUD",
+    "language": "PHP",
+    "stargazers_count": 0,
+    "pushed_at": "2022-04-28T11:35:53Z",
+    "created_at": "2022-04-21T07:48:47Z",
+    "fork": false
+  },
+  {
+    "name": "closedmind",
+    "full_name": "paoloose/closedmind",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/closedmind",
+    "homepage": "https://closedmind.vercel.app",
+    "description": "〰Minimalistic chat app〰 with Express, MongoDB, Socket.io, and React",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2022-04-12T07:24:16Z",
+    "created_at": "2022-03-02T01:55:52Z",
+    "fork": false
+  },
+  {
+    "name": "nombrais",
+    "full_name": "paoloose/nombrais",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/nombrais",
+    "homepage": "https://nombrais.herokuapp.com",
+    "description": "Simple customizable (really) random names generator ✨ REST API, created with Node.js",
+    "language": "C++",
+    "stargazers_count": 1,
+    "pushed_at": "2022-02-20T08:16:26Z",
+    "created_at": "2022-02-19T07:36:20Z",
+    "fork": false
+  },
+  {
+    "name": "productivigod",
+    "full_name": "paoloose/productivigod",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/productivigod",
+    "homepage": "",
+    "description": "Stay determinated while working-studing-living",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2022-02-17T06:26:02Z",
+    "created_at": "2022-01-31T04:03:16Z",
+    "fork": false
+  },
+  {
+    "name": "gifeed",
+    "full_name": "paoloose/gifeed",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/gifeed",
+    "homepage": null,
+    "description": "Search for gifs and admire them in a beautiful postsfeed",
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2022-01-31T03:22:27Z",
+    "created_at": "2022-01-26T20:38:25Z",
+    "fork": false
+  },
+  {
+    "name": "elenadb",
+    "full_name": "fisirc/elenadb",
+    "owner": {
+      "login": "fisirc"
+    },
+    "html_url": "https://github.com/fisirc/elenadb",
+    "homepage": "",
+    "description": "Database Management System designed and written from scratch in Go.",
+    "language": "Go",
+    "stargazers_count": 6,
+    "pushed_at": "2025-10-24T10:05:31Z",
+    "created_at": "2024-05-25T19:06:59Z",
+    "fork": false
+  }
+]

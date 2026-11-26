@@ -1,0 +1,29 @@
+---
+/** Now playing, from data/status.json. Hooks: .w-np, .w-np__eq, .w-np__title, .w-np__artist, .w-np--idle */
+import { status } from '../../lib/data';
+const np = status.now_playing;
+const playing = Boolean(np.title);
+---
+<div class:list={['w-np', { 'w-np--idle': !playing }]}>
+  <span class="w-np__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  {playing ? (
+    <p class="w-np__text">
+      {np.url ? <a class="w-np__title" href={np.url} rel="noopener">{np.title}</a> : <span class="w-np__title">{np.title}</span>}
+      {np.artist && <span class="w-np__artist">{np.artist}</span>}
+    </p>
+  ) : (
+    <p class="w-np__text"><span class="w-np__title">nothing right now</span><span class="w-np__artist">just the fan of my laptop</span></p>
+  )}
+</div>
+<style>
+  .w-np { display: flex; align-items: center; gap: 0.7em; }
+  .w-np__text { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+  .w-np__title { font-weight: 600; overflow-wrap: anywhere; }
+  .w-np__artist { opacity: 0.8; font-size: 0.9em; }
+  .w-np__eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; flex: none; }
+  .w-np__eq i { width: 3px; background: currentColor; animation: w-np-eq 0.9s ease-in-out infinite alternate; }
+  .w-np__eq i:nth-child(2) { animation-delay: -0.3s; } .w-np__eq i:nth-child(3) { animation-delay: -0.6s; } .w-np__eq i:nth-child(4) { animation-delay: -0.15s; }
+  .w-np--idle .w-np__eq i { animation: none; height: 3px; }
+  @keyframes w-np-eq { from { height: 3px; } to { height: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .w-np__eq i { animation: none; height: 8px; } }
+</style>

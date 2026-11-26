@@ -1,0 +1,70 @@
+{
+  "name": "Paolo",
+  "fullName": "Paolo Flores",
+  "handle": "paoloose",
+  "url": "https://paoloose.site",
+  "tagline": "average programming enjoyer",
+  "bio": [
+    "hi, i'm paolo. i'm a software engineer from peru.",
+    "i like poking at the layers underneath: databases, compilers, containers, clusters. sometimes i make things just to see how they work."
+  ],
+  "location": "Peru",
+  "timezone": "America/Lima",
+  "online_since": "2022-01-20",
+  "avatar": {
+    "src": "/images/photo.jpeg",
+    "alt": "Paolo smiling at the camera, wearing big over-ear headphones."
+  },
+  "mascot": {
+    "src": "/mascot/turtle.svg",
+    "name": "the turtle",
+    "alt": "a little turtle"
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/paoloose",
+      "handle": "@paoloose"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/paoloose/",
+      "handle": "in/paoloose"
+    }
+  ],
+  "nav": [
+    {
+      "label": "home",
+      "href": "/"
+    },
+    {
+      "label": "about",
+      "href": "/about/"
+    },
+    {
+      "label": "projects",
+      "href": "/projects/"
+    },
+    {
+      "label": "gallery",
+      "href": "/gallery/"
+    },
+    {
+      "label": "blog",
+      "href": "/blog/"
+    }
+  ],
+  "interests": [
+    "low-level stuff",
+    "databases",
+    "compilers",
+    "ai agents",
+    "orchestration",
+    "cloud",
+    "hackathons"
+  ],
+  "pet": {
+    "name": "tortu",
+    "species": "turtle"
+  }
+}

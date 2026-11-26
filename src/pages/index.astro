@@ -1,88 +1,40 @@
 ---
-import Layout from '@layouts/Layout.astro';
-import Loading from '@components/Loading.astro';
-import Header from '@components/Header.astro';
-import Profile from '@components/Profile.astro';
-import Repositories from '@components/Repositories.astro';
-import GitHubLink from "@components/GitHubLink.astro";
-import ActivityChart from '@components/ActivityChart.astro';
-// import BlogEntries from '@components/BlogEntries.astro';
+// Plain widget test bench. Theme branches replace this page.
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/data';
+import TurtleRun from '../components/widgets/TurtleRun.astro';
+import Pet from '../components/widgets/Pet.astro';
+import NowPlaying from '../components/widgets/NowPlaying.astro';
+import Mood from '../components/widgets/Mood.astro';
+import Clock from '../components/widgets/Clock.astro';
+import Counter from '../components/widgets/Counter.astro';
+import Friends from '../components/widgets/Friends.astro';
+import Neighbors from '../components/widgets/Neighbors.astro';
+import MyButton from '../components/widgets/MyButton.astro';
+import Guestbook from '../components/widgets/Guestbook.astro';
+import Updates from '../components/widgets/Updates.astro';
+import BlogList from '../components/widgets/BlogList.astro';
+import Blinkies from '../components/widgets/Blinkies.astro';
+import Pinned from '../components/widgets/Pinned.astro';
+import Walker from '../components/widgets/Walker.astro';
 ---
-
-<Layout title="Paolo's personal site">
-  <Header />
-  <main>
-    <Profile />
-    <ActivityChart />
-  </main>
-  <!-- <article class="blog-section">
-    <h2>Latest blogposts</h2>
-    <BlogEntries />
-  </article> -->
-  <article class="blog-section">
-    <h2>Some of my projects</h2>
-    <Repositories />
-  </article>
-  <footer>
-    <Loading width={90} />
-    <section>
-      <p>This page is pretty much work in progress!</p>
-      <span><GitHubLink />&nbsp;· Paolo Flores</span>
-    </section>
-  </footer>
+<Layout>
+  <h1>{site.name}</h1>
+  <p>{site.tagline}</p>
+  {site.bio.map((p) => <p>{p}</p>)}
+  <h2>run</h2><TurtleRun />
+  <h2>pet</h2><Pet />
+  <h2>now playing</h2><NowPlaying />
+  <h2>mood</h2><Mood />
+  <h2>clock</h2><Clock />
+  <h2>counter</h2><Counter />
+  <h2>friends</h2><Friends />
+  <h2>neighbors</h2><Neighbors />
+  <h2>button</h2><MyButton />
+  <h2>guestbook</h2><Guestbook />
+  <h2>updates</h2><Updates />
+  <h2>blog</h2><BlogList />
+  <h2>blinkies</h2><Blinkies />
+  <h2>projects</h2><Pinned />
+  <Walker />
 </Layout>
-
-<style lang="scss">
-  body {
-    margin: 0 auto;
-    background-color: var(--bg-color);
-  }
-
-  main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 0 auto;
-    max-width: 100ch;
-    padding: 2rem 1.5rem;
-  }
-
-  .blog-section {
-    border-top: 1px solid var(--divisor-color);
-    // border-bottom: 1px solid var(--divisor-color);
-    margin: 0 auto;
-    width: 100%;
-    max-width: 100ch;
-    margin-bottom: 4rem;
-    padding-bottom: 1rem;
-    padding: 0 1.5rem;
-
-    h2 {
-      font-size: 1.4rem;
-      margin: 1.5rem 0;
-    }
-  }
-
-  footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 6rem;
-
-    section {
-      display: flex;
-      flex-direction: column;
-      margin-left: 1rem;
-
-      p {
-        margin-bottom: 4px;
-      }
-
-      span {
-        display: flex;
-        align-items: center;
-        font-size: 0.84rem;
-      }
-    }
-  }
-</style>

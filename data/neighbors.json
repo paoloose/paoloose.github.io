@@ -1,0 +1,13 @@
+{
+  "_comment": "sites i like. shown as plain links (no hotlinked images).",
+  "neighbors": [
+    { "name": "dimden", "url": "https://dimden.dev/" },
+    { "name": "melankorin", "url": "https://melankorin.net/" },
+    { "name": "alpha centauri", "url": "https://alphacentauri.neocities.org/" },
+    { "name": "snewdraws", "url": "https://snewdraws.net/" },
+    { "name": "ralts", "url": "https://ralts.neocities.org/" },
+    { "name": "dylan martin", "url": "https://martindylan.github.io/" },
+    { "name": "snwy", "url": "https://snwy.me/" },
+    { "name": "hisham", "url": "https://hisham.hm/" }
+  ]
+}

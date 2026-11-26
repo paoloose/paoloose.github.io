@@ -1,0 +1,33 @@
+---
+/** Guestbook. Static site, so signing goes to data/guestbook.json provider_url (Atabook etc). Hooks: .w-gb, .w-gb__entry, .w-gb__sign */
+import { guestbook, fmtDate } from '../../lib/data';
+const open = Boolean(guestbook.provider_url);
+const entries = guestbook.entries.slice(0, 3);
+---
+<div class="w-gb">
+  {entries.length > 0 ? (
+    <ol class="w-gb__list">
+      {entries.map((e) => (
+        <li class="w-gb__entry">
+          <p class="w-gb__msg">“{e.message}”</p>
+          <p class="w-gb__who">— {e.url ? <a href={e.url} rel="noopener nofollow">{e.name}</a> : e.name}, <time datetime={e.date}>{fmtDate(e.date).toLowerCase()}</time></p>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="w-gb__empty">no signatures yet. the pages are very clean. too clean.</p>
+  )}
+  {open ? (
+    <a class="w-gb__sign" href={guestbook.provider_url} rel="noopener">sign the guestbook ✎</a>
+  ) : (
+    <p class="w-gb__closed"><span class="w-gb__sign is-disabled" aria-disabled="true">sign the guestbook ✎</span> <small>the pen is out of ink. opening soon.</small></p>
+  )}
+</div>
+<style>
+  .w-gb__list { margin: 0 0 0.6em; padding: 0; list-style: none; }
+  .w-gb__entry + .w-gb__entry { margin-top: 0.6em; }
+  .w-gb__msg, .w-gb__who, .w-gb__empty, .w-gb__closed { margin: 0 0 0.3em; }
+  .w-gb__who { font-size: 0.85em; opacity: 0.8; }
+  .w-gb__sign.is-disabled { opacity: 0.55; cursor: not-allowed; text-decoration: line-through; }
+  .w-gb__closed small { display: block; font-size: 0.8em; opacity: 0.8; }
+</style>

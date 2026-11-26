@@ -1,0 +1,6 @@
+{
+  "_comment": "photos live in /public/gallery. newest first.",
+  "photos": [
+    { "src": "/images/photo.jpeg", "width": 400, "height": 400, "alt": "Paolo smiling at the camera, wearing big over-ear headphones, on a brick plaza with jacaranda trees behind.", "caption": "jacaranda season", "date": "2026" }
+  ]
+}

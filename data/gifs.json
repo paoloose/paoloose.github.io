@@ -1,0 +1,66 @@
+{
+  "_comment": "files in /public/gifs. drop your own gifs there and list them here.",
+  "button": {
+    "src": "/buttons/paoloose.gif",
+    "width": 88,
+    "height": 31,
+    "alt": "paoloose.site button"
+  },
+  "blinkies": [
+    {
+      "src": "/gifs/blinkie-turtle-powered.gif",
+      "width": 150,
+      "height": 20,
+      "alt": "turtle powered"
+    },
+    {
+      "src": "/gifs/blinkie-i-love-databases.gif",
+      "width": 150,
+      "height": 20,
+      "alt": "i love databases"
+    },
+    {
+      "src": "/gifs/blinkie-linux-user.gif",
+      "width": 150,
+      "height": 20,
+      "alt": "linux user"
+    },
+    {
+      "src": "/gifs/blinkie-segfault-survivor.gif",
+      "width": 150,
+      "height": 20,
+      "alt": "segfault survivor"
+    },
+    {
+      "src": "/gifs/blinkie-it-works-on-my-machine.gif",
+      "width": 150,
+      "height": 20,
+      "alt": "it works on my machine"
+    },
+    {
+      "src": "/gifs/blinkie-hand-coded-html.gif",
+      "width": 150,
+      "height": 20,
+      "alt": "hand coded html"
+    }
+  ],
+  "stamps": [],
+  "walker": {
+    "src": "/gifs/turtle-walk-2x.gif",
+    "width": 40,
+    "height": 18,
+    "alt": "a pixel turtle walking"
+  },
+  "construction": {
+    "src": "/gifs/under-construction.gif",
+    "width": 120,
+    "height": 60,
+    "alt": "under construction sign with a turtle"
+  },
+  "new": {
+    "src": "/gifs/new.gif",
+    "width": 30,
+    "height": 13,
+    "alt": "new!"
+  }
+}

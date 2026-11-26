@@ -1,0 +1,17 @@
+---
+/** Placeholder for pages that aren't built yet. Hooks: .uc */
+import { gifs } from '../lib/data';
+interface Props { what: string }
+const { what } = Astro.props;
+const g = gifs.construction;
+---
+<section class="uc">
+  <img src={g.src} width={g.width} height={g.height} alt={g.alt} />
+  <h1>{what}</h1>
+  <p>this room is still under construction. the turtle is on it, at turtle speed.</p>
+  <p><a href="/">← back home</a></p>
+</section>
+<style>
+  .uc { text-align: center; padding: 3rem 1rem; }
+  .uc img { image-rendering: pixelated; }
+</style>

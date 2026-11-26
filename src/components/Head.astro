@@ -1,0 +1,21 @@
+---
+/** Shared <head> contents: meta, OG, favicon. Themes add their own fonts/styles after it. */
+import { site } from '../lib/data';
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = site.tagline, image = '/og.png' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.handle}` : `${site.handle} · ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(image, site.url).href} />
+<meta name="twitter:card" content="summary" />
+<meta name="generator" content={Astro.generator} />

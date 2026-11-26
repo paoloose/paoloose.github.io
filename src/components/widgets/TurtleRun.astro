@@ -1,0 +1,227 @@
+---
+/**
+ * Chrome-dino-style runner starring the turtle.
+ * Theme it with CSS vars on .w-run: --run-ink, --run-bg, --run-outline (turtle outline on dark bgs), --run-font.
+ */
+---
+<div class="w-run">
+  <canvas
+    class="w-run__canvas"
+    width="480"
+    height="130"
+    tabindex="0"
+    role="application"
+    aria-label="Turtle runner game. Click or focus it, then press space or up to jump, and down to hide in your shell."
+  ></canvas>
+  <p class="w-run__help">
+    <kbd>space</kbd> jump · <kbd>↓</kbd> hide in shell · tap works too
+  </p>
+  <noscript><p class="w-run__help">the turtle needs javascript to run. it's a slow turtle anyway.</p></noscript>
+</div>
+
+<script>
+  import { drawTurtle, drawPixels, TURTLE_COLORS, type TurtleFrame } from '../../lib/turtle';
+
+  const W = 480, H = 130, GROUND = 112, PX = 2;
+  const HI_KEY = 'paoloose:turtle-run:hi';
+
+  // obstacles, pixel art. b = body, d = dark, w = wing
+  const BUG = ['..d..d..', '...dd...', '.bbbbbb.', 'dbbbbbbd', '.bbbbbb.', 'd.d..d.d'];
+  const SEMI = ['.bb.', 'bbbb', 'bbbb', '.bb.', '....', '....', '.bb.', 'bbbb', 'bbbb', '.bbb', '..bb', '.bb.', 'bb..'];
+  const MOTH_A = ['w.....w', 'ww...ww', 'wwbbbww', '.wbbbw.', '..bdb..'];
+  const MOTH_B = ['.......', '..bbb..', 'wwbbbww', 'wwwbwww', 'w.bdb.w'];
+
+  type Kind = 'bug' | 'semi' | 'semi2' | 'moth';
+  interface Ob { kind: Kind; x: number; y: number; w: number; h: number }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.w-run')) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    ctx.imageSmoothingEnabled = false;
+
+    const css = () => {
+      const s = getComputedStyle(root);
+      const v = (n: string, d: string) => s.getPropertyValue(n).trim() || d;
+      return { ink: v('--run-ink', s.color), bg: v('--run-bg', 'transparent'), outline: v('--run-outline', TURTLE_COLORS.K!), font: v('--run-font', 'monospace') };
+    };
+    let theme = css();
+    let colors = { ...TURTLE_COLORS, K: theme.outline };
+    new MutationObserver(() => { theme = css(); colors = { ...TURTLE_COLORS, K: theme.outline }; if (state !== 'run') draw(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+
+    let state: 'idle' | 'run' | 'over' = 'idle';
+    let y = 0, vy = 0, ducking = false, holding = false;
+    let speed = 0, dist = 0, score = 0, frame = 0, spawnIn = 0, night = false;
+    let obs: Ob[] = [];
+    let pebbles = Array.from({ length: 14 }, (_, i) => ({ x: i * 37 + Math.random() * 20, w: Math.random() < 0.3 ? 4 : 2 }));
+    let hi = Number(localStorage.getItem(HI_KEY) || 0);
+    let visible = true, last = 0, raf = 0;
+
+    const turtleBox = () => ducking && y === 0
+      ? { x: 26, y: GROUND - 14, w: 30, h: 14 }
+      : { x: 28, y: GROUND - 18 - y, w: 36, h: 18 };
+
+    function reset() {
+      y = 0; vy = 0; speed = 260; dist = 0; score = 0; obs = []; spawnIn = 0.6; night = false;
+    }
+
+    function jump() {
+      if (state !== 'run') { start(); return; }
+      if (y === 0) { vy = 470; holding = true; }
+    }
+
+    function start() {
+      reset();
+      state = 'run';
+      last = performance.now();
+      loop(last);
+    }
+
+    function spawn() {
+      const r = Math.random();
+      let o: Ob;
+      if (score > 250 && r < 0.22) o = { kind: 'moth', x: W + 10, y: GROUND - 34 - (Math.random() < 0.5 ? 0 : 6), w: 14, h: 10 };
+      else if (r < 0.55) o = { kind: 'bug', x: W + 10, y: GROUND - 12, w: 16, h: 12 };
+      else if (r < 0.85 || score < 150) o = { kind: 'semi', x: W + 10, y: GROUND - 26, w: 8, h: 26 };
+      else o = { kind: 'semi2', x: W + 10, y: GROUND - 26, w: 20, h: 26 };
+      obs.push(o);
+      const gap = 0.75 + Math.random() * 0.9;
+      spawnIn = Math.max(0.55, gap * (300 / speed) * 1.4);
+    }
+
+    function update(dt: number) {
+      frame += dt;
+      speed = Math.min(620, speed + dt * 9);
+      dist += speed * dt;
+      score = Math.floor(dist / 12);
+      const wasNight = night;
+      night = Math.floor(score / 700) % 2 === 1;
+      if (night !== wasNight) root.classList.toggle('is-night', night);
+
+      // physics: hold for a higher jump
+      if (y > 0 || vy > 0) {
+        const g = holding && vy > 0 ? 1250 : 2300;
+        vy -= g * dt;
+        y = Math.max(0, y + vy * dt);
+        if (y === 0) vy = 0;
+      }
+
+      spawnIn -= dt;
+      if (spawnIn <= 0) spawn();
+      for (const o of obs) o.x -= speed * dt;
+      obs = obs.filter((o) => o.x + o.w > -10);
+      for (const p of pebbles) { p.x -= speed * dt; if (p.x < -5) p.x += W + 20; }
+
+      const t = turtleBox();
+      for (const o of obs) {
+        const inset = 3;
+        if (t.x + inset < o.x + o.w && t.x + t.w - inset > o.x && t.y + inset < o.y + o.h && t.y + t.h > o.y + 2) {
+          gameOver();
+          return;
+        }
+      }
+    }
+
+    function gameOver() {
+      state = 'over';
+      if (score > hi) { hi = score; localStorage.setItem(HI_KEY, String(hi)); }
+      root.classList.remove('is-night');
+      draw();
+    }
+
+    function text(s: string, x: number, yy: number, align: CanvasTextAlign = 'left', size = 12) {
+      ctx.font = `${size}px ${theme.font}`;
+      ctx.textAlign = align;
+      ctx.fillStyle = theme.ink;
+      ctx.fillText(s, x, yy);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      if (theme.bg !== 'transparent') { ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H); }
+      ctx.fillStyle = theme.ink;
+      // ground
+      ctx.fillRect(0, GROUND, W, 2);
+      for (const p of pebbles) ctx.fillRect(Math.round(p.x), GROUND + 6 + (p.w > 2 ? 2 : 0), p.w, 2);
+
+      // obstacles
+      const pal = { b: theme.ink, d: theme.ink, w: theme.ink };
+      for (const o of obs) {
+        const x = Math.round(o.x);
+        if (o.kind === 'bug') drawPixels(ctx, BUG, x, o.y, pal, PX);
+        else if (o.kind === 'semi') drawPixels(ctx, SEMI, x, o.y, pal, PX);
+        else if (o.kind === 'semi2') { drawPixels(ctx, SEMI, x, o.y, pal, PX); drawPixels(ctx, SEMI, x + 12, o.y, pal, PX); }
+        else drawPixels(ctx, Math.floor(frame * 8) % 2 ? MOTH_A : MOTH_B, x, o.y, pal, PX);
+      }
+
+      // the turtle
+      let f: TurtleFrame = 'walkA';
+      if (state === 'over') f = 'shell';
+      else if (ducking && y === 0) f = 'shell';
+      else if (state === 'run' && y === 0) f = Math.floor(frame * 10) % 2 ? 'walkA' : 'walkB';
+      else if (state === 'idle') f = Math.floor(performance.now() / 2400) % 6 === 0 ? 'sleep' : 'walkA';
+      const ty = GROUND - 18 - Math.round(y);
+      drawTurtle(ctx, f, 24, ty, PX, false, colors);
+      if (score >= 1000 && f !== 'shell') { ctx.fillStyle = '#111'; ctx.fillRect(24 + 15 * PX, ty + 4 * PX, 4 * PX, PX); ctx.fillRect(24 + 13 * PX, ty + 4 * PX, 2 * PX, 1); }
+
+      // hud
+      const pad = (n: number) => String(n).padStart(5, '0');
+      text(`HI ${pad(hi)}  ${pad(score)}`, W - 10, 18, 'right');
+      if (state === 'idle') { text('press space or tap to play', W / 2, 56, 'center', 13); }
+      if (state === 'over') {
+        text('segfault (core dumped)', W / 2, 50, 'center', 14);
+        text('space / tap to try again', W / 2, 70, 'center', 11);
+      }
+    }
+
+    function loop(now: number) {
+      cancelAnimationFrame(raf);
+      if (state !== 'run' || !visible || document.hidden) return;
+      const dt = Math.min(0.034, (now - last) / 1000);
+      last = now;
+      update(dt);
+      draw();
+      if (state === 'run') raf = requestAnimationFrame(loop);
+    }
+
+    // idle breathing (cheap: one frame every 400ms) so the sleeping blink shows
+    setInterval(() => { if (state === 'idle' && visible) draw(); }, 400);
+
+    const isJump = (k: string) => k === ' ' || k === 'ArrowUp' || k === 'w';
+    canvas.addEventListener('keydown', (e) => {
+      if (isJump(e.key)) { e.preventDefault(); if (!e.repeat) jump(); }
+      if (e.key === 'ArrowDown' || e.key === 's') { e.preventDefault(); ducking = true; if (y > 0) vy = Math.min(vy, -300); }
+    });
+    canvas.addEventListener('keyup', (e) => {
+      if (isJump(e.key)) holding = false;
+      if (e.key === 'ArrowDown' || e.key === 's') ducking = false;
+    });
+    canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); canvas.focus({ preventScroll: true }); jump(); });
+    canvas.addEventListener('pointerup', () => { holding = false; });
+    canvas.addEventListener('blur', () => { ducking = false; holding = false; });
+
+    new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      if (visible && state === 'run') { last = performance.now(); loop(last); }
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && state === 'run') { last = performance.now(); loop(last); }
+    });
+
+    draw();
+  }
+</script>
+
+<style>
+  .w-run__canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 130;
+    image-rendering: pixelated;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .w-run__help { margin: 0.4em 0 0; font-size: 0.8em; opacity: 0.8; }
+  .w-run__help kbd { font: inherit; padding: 0 0.3em; border: 1px solid currentColor; border-radius: 3px; }
+</style>

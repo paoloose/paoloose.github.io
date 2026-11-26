@@ -1,0 +1,38 @@
+---
+/** Paolo's local time + a guess at what he's doing. Hooks: .w-clock, .w-clock__time, .w-clock__guess */
+import { site } from '../../lib/data';
+---
+<div class="w-clock" data-tz={site.timezone}>
+  <p class="w-clock__time"><span class="w-clock__label">in {site.location.toLowerCase()} it's</span> <time class="w-clock__digits">--:--</time></p>
+  <p class="w-clock__guess">&nbsp;</p>
+</div>
+<script>
+  const guesses: [number, string][] = [
+    [6, 'probably asleep. or debugging.'],
+    [9, 'booting up. coffee loading.'],
+    [13, 'probably working.'],
+    [14, 'lunch break, hopefully.'],
+    [18, 'probably working.'],
+    [22, 'side-project hours.'],
+    [24, 'should be asleep. isn\'t.'],
+  ];
+  for (const root of document.querySelectorAll<HTMLElement>('.w-clock')) {
+    const tz = root.dataset.tz!;
+    const t = root.querySelector('time')!;
+    const g = root.querySelector<HTMLElement>('.w-clock__guess')!;
+    const fmt = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+    const tick = () => {
+      const s = fmt.format(new Date());
+      t.textContent = s;
+      const h = Number(s.slice(0, 2)) % 24;
+      g.textContent = guesses.find(([until]) => h < until)![1];
+    };
+    tick();
+    setInterval(tick, 15000);
+  }
+</script>
+<style>
+  .w-clock p { margin: 0; }
+  .w-clock__digits { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .w-clock__guess { opacity: 0.8; font-size: 0.9em; margin-top: 0.2em !important; }
+</style>
