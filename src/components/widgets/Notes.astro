@@ -1,0 +1,53 @@
+---
+/** Notes, a tiny microblog from the `notes` table (build time, then refreshed in the browser). body_html is trusted admin HTML.
+ * Hooks: .w-notes, .w-notes__date, .w-notes__body, .w-notes__empty */
+import { getNotes } from '../../lib/live';
+import { fmtShort } from '../../lib/format';
+const { limit = 5, more = false } = Astro.props as { limit?: number; more?: boolean };
+const all = await getNotes();
+const notes = all.slice(0, limit);
+---
+<div class="w-notes" data-notes={limit}>
+  <ol class="w-notes__list">
+    {notes.map((n) => (
+      <li>
+        <time class="w-notes__date" datetime={n.created_at}>{fmtShort(n.created_at)}</time>
+        <p class="w-notes__body" set:html={n.body_html} />
+      </li>
+    ))}
+  </ol>
+  <p class="w-notes__empty" hidden={notes.length > 0}>Nothing here yet. The turtle is thinking.</p>
+  {more && <a class="w-notes__more" href="/notes/" hidden={all.length <= limit}>Older notes →</a>}
+</div>
+<script>
+  import { fresh } from '../../lib/live-client';
+  import { fmtShort } from '../../lib/format';
+  type Note = { id: string; body_html: string; created_at: string };
+  for (const root of document.querySelectorAll<HTMLElement>('[data-notes]')) {
+    const limit = Number(root.dataset.notes) || 5;
+    fresh<Note[]>(`notes?select=id,body_html,created_at&published=eq.true&order=created_at.desc&limit=${limit + 1}`).then((all) => {
+      if (!all) return;
+      const notes = all.slice(0, limit);
+      const more = root.querySelector<HTMLElement>('.w-notes__more');
+      if (more) more.hidden = all.length <= limit;
+      root.querySelector('.w-notes__list')!.replaceChildren(...notes.map((n) => {
+        const li = document.createElement('li');
+        const t = Object.assign(document.createElement('time'), { className: 'w-notes__date', dateTime: n.created_at, textContent: fmtShort(n.created_at) });
+        const p = Object.assign(document.createElement('p'), { className: 'w-notes__body', innerHTML: n.body_html });
+        li.append(t, p);
+        return li;
+      }));
+      root.querySelector<HTMLElement>('.w-notes__empty')!.hidden = notes.length > 0;
+    });
+  }
+</script>
+<style>
+  :where(.w-notes__list) { margin: 0; padding: 0; list-style: none; }
+  :where(.w-notes__list li) { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5em; }
+  :where(.w-notes__list li + li) { margin-top: 0.55em; }
+  :where(.w-notes__date) { font-variant-numeric: tabular-nums; opacity: 0.8; white-space: nowrap; }
+  :where(.w-notes__body) { margin: 0; overflow-wrap: anywhere; }
+  :where(.w-notes__empty) { margin: 0; font-style: italic; }
+  :where(.w-notes__more) { display: inline-block; margin-top: 0.5em; font-size: 0.88rem; }
+  :where(.w-notes__more[hidden]) { display: none; }
+</style>

@@ -2,14 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import GhChart from '../components/GhChart.astro';
-import { site, status, ago } from '../lib/data';
+import { site } from '../lib/data';
 import { getProjects } from '../lib/projects';
 import ProjectList from '../components/widgets/ProjectList.astro';
 import TurtleRun from '../components/widgets/TurtleRun.astro';
 import NowPlaying from '../components/widgets/NowPlaying.astro';
 import Clock from '../components/widgets/Clock.astro';
 import Friends from '../components/widgets/Friends.astro';
-import Updates from '../components/widgets/Updates.astro';
+import Notes from '../components/widgets/Notes.astro';
 import BlogList from '../components/widgets/BlogList.astro';
 import Blinkies from '../components/widgets/Blinkies.astro';
 
@@ -19,7 +19,7 @@ const rest = projects.filter((p) => !p.pinned);
 ---
 <Layout>
   <div class="page">
-    <div class="main">
+    <div class="main n-heads">
       <section class="profile">
         <button type="button" class="profile__pic" aria-label="My picture (click it a few times)">
           <img class="is-art" src={site.avatar.src} width={site.avatar.width} height={site.avatar.height} alt={site.avatar.alt} />
@@ -38,7 +38,7 @@ const rest = projects.filter((p) => !p.pinned);
       <section class="chart" aria-label="GitHub activity"><GhChart /></section>
 
       <section class="block" id="projects">
-        <h2>Some of my projects</h2>
+        <h2 class="n-head">Some of my projects</h2>
         <ProjectList items={pinned} />
         {rest.length > 0 && (
           <details class="more">
@@ -50,37 +50,31 @@ const rest = projects.filter((p) => !p.pinned);
       </section>
 
       <section class="block game" id="game">
-        <h2>Turtle run</h2>
+        <h2 class="n-head">Turtle run</h2>
         <p class="game__intro">A small game for slow afternoons. Jump over the bugs.</p>
         <TurtleRun />
       </section>
     </div>
 
-    <aside class="side" aria-label="Lately">
+    <aside class="side n-heads" aria-label="Lately">
       <section class="side__sec">
-        <h2>Right now</h2>
-        <p class="side__mood"><span aria-hidden="true">{status.mood.emoji}</span> {status.mood.text}.</p>
-        <p>{status.currently}.</p>
-        <p class="side__small">Updated <time datetime={status.updated}>{ago(status.updated)}</time>.</p>
-      </section>
-      <section class="side__sec">
-        <h2>Listening to</h2>
+        <h2 class="n-head">Listening to</h2>
         <NowPlaying />
       </section>
       <section class="side__sec">
-        <h2>Local time</h2>
+        <h2 class="n-head">Local time</h2>
         <Clock />
       </section>
       <section class="side__sec">
-        <h2>Notes</h2>
-        <Updates limit={4} />
+        <h2 class="n-head">Notes</h2>
+        <Notes limit={4} more />
       </section>
       <section class="side__sec">
-        <h2>Writing</h2>
+        <h2 class="n-head">Writing</h2>
         <BlogList limit={4} />
       </section>
       <section class="side__sec">
-        <h2>Friends</h2>
+        <h2 class="n-head">Friends</h2>
         <Friends />
       </section>
       <section class="side__sec side__stickers"><Blinkies /></section>
@@ -98,17 +92,16 @@ const rest = projects.filter((p) => !p.pinned);
   .side__sec + .side__sec { margin-top: 1.5rem; }
   .side h2 { margin: 0 0 0.45rem; font-size: 0.95rem; font-style: italic; font-weight: 500; color: var(--muted); }
   .side p { margin: 0 0 0.25rem; }
-  .side__mood { font-size: 1.05rem; font-style: italic; }
-  .side__small { font-size: 0.85rem; color: var(--muted); }
   .side :global(.w-np__title) { font-weight: 500; }
   .side :global(.w-np__artist) { color: var(--muted); opacity: 1; font-style: italic; }
   .side :global(.w-np__eq) { color: var(--green); }
   .side :global(.w-clock__label) { color: var(--muted); }
   .side :global(.w-clock__digits) { font-family: var(--mono); font-weight: 500; }
   .side :global(.w-clock__guess) { color: var(--muted); opacity: 1; font-style: italic; }
-  .side :global(.w-up li) { grid-template-columns: 2.9rem 1fr; }
-  .side :global(.w-up__date) { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); opacity: 1; padding-top: 0.2em; }
-  .side :global(.w-up__new) { display: none; }
+  .side :global(.w-notes__list li) { grid-template-columns: 3.1rem 1fr; }
+  .side :global(.w-notes__date) { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); opacity: 1; padding-top: 0.2em; }
+  .side :global(.w-notes__empty) { color: var(--muted); }
+  .side :global(.w-blog time) { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); opacity: 1; }
   .side :global(.w-blog__empty) { margin: 0 0 0.3rem; font-style: italic; color: var(--muted); }
   .side :global(.w-blog__all) { font-size: 0.88rem; }
   .side :global(.w-friends__grid) { grid-template-columns: repeat(2, 88px); }

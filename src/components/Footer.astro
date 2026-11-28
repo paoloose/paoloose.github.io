@@ -1,0 +1,173 @@
+---
+/**
+ * Footer, home of Tortu: the Blobmoji turtle walking on the footer's top edge is a pet shared by everyone.
+ * Click = poke (shared count), "Feed Tortu" = feed (shared, once per 10 min per visitor).
+ * Hunger comes from kv.pet.last_fed (docs/LIVE.md): hungry walks slower and grumbles.
+ * The shared counts (pokes, visits: one hit per browser session) sit beside it as quiet numerals.
+ * Type "turtle" anywhere for a parade. Also: webring nav (data/site.json, hidden while empty) and the build date.
+ */
+import Icon from './Icon.astro';
+import { site, gifs } from '../lib/data';
+import { getPet, getCounters } from '../lib/live';
+import { hunger } from '../lib/supa';
+
+const pet = await getPet();
+const counters = await getCounters();
+const mood = pet.last_fed ? hunger(pet) : 'ok';
+const name = pet.name || 'Tortu';
+const MOOD = { full: `${name} just ate.`, ok: `${name} is doing fine.`, hungry: `${name} looks hungry.` };
+const num = (n?: number) => (n == null ? '–' : n.toLocaleString('en-US'));
+const ring = site.webring;
+const hasRing = Boolean(ring && (ring.prev || ring.random || ring.next));
+const built = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: site.timezone });
+---
+<footer class="foot" data-pet={name} data-last-fed={pet.last_fed} data-hunger={mood}>
+  <div class="foot__lane">
+    <button type="button" class="tortu" aria-label={`Poke ${name}, the turtle everyone shares`}>
+      <span class="tortu__body"><img src={site.mascot.src} width="26" height="26" alt="" /></span>
+    </button>
+    <p class="tortu__say" role="status" aria-live="polite"></p>
+  </div>
+  <div class="foot__in">
+    <img class="foot__cat" src={gifs.loading.src} width="90" height="90" alt={gifs.loading.alt} loading="lazy" />
+    <div class="foot__text">
+      <p>This page is pretty much work in progress!</p>
+      <p class="foot__links">
+        {site.links.map((l) => <a href={l.href} rel="me noopener"><Icon name={l.label === 'GitHub' ? 'github' : 'linkedin'} size={14} /> {l.handle}</a>)}
+        <span>· {site.fullName}</span>
+      </p>
+      <p class="foot__pet">
+        <span class="foot__mood">{MOOD[mood]}</span>
+        <button type="button" class="foot__feed" hidden>Feed {name}</button>
+      </p>
+      {hasRing && (
+        <nav class="foot__ring" aria-label={ring!.name ? `${ring!.name} webring` : 'Webring'}>
+          {ring!.name && <span>{ring!.name}:</span>}
+          {ring!.prev && <a href={ring!.prev}>← back</a>}
+          {ring!.random && <a href={ring!.random}>random</a>}
+          {ring!.next && <a href={ring!.next}>next →</a>}
+        </nav>
+      )}
+      <p class="foot__built">Site updated <time datetime={new Date().toISOString()}>{built}</time></p>
+    </div>
+    <dl class="foot__stats" aria-live="polite" hidden={counters.pokes == null && counters.visits == null}>
+      <div><dt>pokes</dt><dd data-stat="pokes">{num(counters.pokes)}</dd></div>
+      <div><dt>visits</dt><dd data-stat="visits">{num(counters.visits)}</dd></div>
+    </dl>
+  </div>
+</footer>
+
+<script>
+  import { act, kv, fresh, store, fmtNum } from '../lib/live-client';
+  import { hunger, type Pet } from '../lib/supa';
+
+  type Mood = 'full' | 'ok' | 'hungry';
+  const foot = document.querySelector<HTMLElement>('.foot')!;
+  const lane = foot.querySelector<HTMLElement>('.foot__lane')!;
+  const turtle = foot.querySelector<HTMLButtonElement>('.tortu')!;
+  const say = foot.querySelector<HTMLElement>('.tortu__say')!;
+  const feedBtn = foot.querySelector<HTMLButtonElement>('.foot__feed')!;
+  const moodEl = foot.querySelector<HTMLElement>('.foot__mood')!;
+  const stat = (k: 'pokes' | 'visits', n: number) => {
+    foot.querySelector<HTMLElement>(`[data-stat="${k}"]`)!.textContent = fmtNum(n);
+    foot.querySelector<HTMLElement>('.foot__stats')!.hidden = false;
+  };
+  const name = foot.dataset.pet || 'Tortu';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const LINES: Record<Mood, string[]> = {
+    full: ['Hi!', 'Life is good.', 'I just ate. Thank you.', 'Look at this shell.', 'Slow is a lifestyle.', 'OK fine, hi.'],
+    ok: ['Hey!', 'I live down here now.', 'Rude.', '…', 'Slow is a lifestyle.', 'OK fine, hi.'],
+    hungry: ['Is that food?', 'Feed me first.', 'So hungry.', 'Hmph.', 'Walking on an empty stomach here.', '…leaf?'],
+  };
+  const MOOD: Record<Mood, string> = { full: `${name} just ate.`, ok: `${name} is doing fine.`, hungry: `${name} looks hungry.` };
+  const SPEED: Record<Mood, number> = { full: 1.3, ok: 1, hungry: 0.55 };
+
+  let mood = (foot.dataset.hunger as Mood) || 'ok';
+  let pokes: number | null = null;
+  let line = 0;
+
+  function setMood(pet?: Pet | null) {
+    if (pet?.last_fed) mood = hunger(pet);
+    foot.dataset.hunger = mood;
+    moodEl.textContent = MOOD[mood];
+    for (const a of turtle.getAnimations()) a.updatePlaybackRate(SPEED[mood]); // keeps its place on the line
+  }
+  setMood({ name, last_fed: foot.dataset.lastFed || '' });
+
+  // the bubble sits next to the turtle, on whichever side has room
+  let hideTimer = 0;
+  function speak(text: string, small?: string) {
+    turtle.classList.add('is-stopped');
+    const l = lane.getBoundingClientRect(), t = turtle.getBoundingClientRect();
+    const x = t.left - l.left;
+    const right = x < l.width / 2;
+    say.classList.toggle('is-left', !right);
+    say.style.left = right ? `${x + t.width + 8}px` : '';
+    say.style.right = right ? '' : `${l.width - x + 8}px`;
+    say.replaceChildren(text, ...(small ? [Object.assign(document.createElement('small'), { textContent: small })] : []));
+    say.classList.add('is-on');
+    clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
+      say.classList.remove('is-on');
+      turtle.classList.remove('is-stopped');
+    }, 2800);
+  }
+
+  const times = (n: number, verb: string) => `${verb} ${fmtNum(n)} time${n === 1 ? '' : 's'}`;
+
+  turtle.addEventListener('click', async () => {
+    const text = LINES[mood][line++ % LINES[mood].length]!;
+    speak(text, pokes != null ? times(pokes + 1, 'Poked') : undefined);
+    const r = await act<{ pokes: number }>('poke');
+    if (r?.pokes != null) { pokes = r.pokes; stat('pokes', pokes); speak(text, times(pokes, 'Poked')); }
+  });
+
+  feedBtn.addEventListener('click', async () => {
+    feedBtn.disabled = true;
+    const r = await act<{ feeds: number; pet: Pet; already?: boolean }>('feed');
+    feedBtn.disabled = false;
+    if (!r) { speak('Nobody answered. Try again later.'); return; }
+    setMood(r.pet);
+    if (r.already) speak('I already ate, thanks. Come back later.', times(r.feeds, 'Fed'));
+    else speak('Crunch. Thank you!', times(r.feeds, 'Fed'));
+  });
+
+  // one counted visit per browser session; the stored total doubles as "the functions are up"
+  const KEY = 'paoloose:visits';
+  const showVisits = (n: number) => { stat('visits', n); feedBtn.hidden = false; };
+  const seen = Number(store.get('session', KEY));
+  if (seen) showVisits(seen);
+  else act<{ visits: number }>('hit').then((r) => {
+    if (r?.visits == null) return;
+    store.set('session', KEY, String(r.visits));
+    showVisits(r.visits);
+  });
+
+  // refresh hunger from the shared state
+  kv().then((v) => { if (v?.pet) setMood(v.pet as Pet); });
+  fresh<{ key: string; value: number }[]>('counters?select=key,value&key=in.(pokes,visits)').then((rows) => {
+    for (const r of rows ?? []) {
+      if (r.key === 'pokes' && pokes == null) { pokes = Number(r.value); stat('pokes', pokes); }
+      if (r.key === 'visits' && !store.get('session', KEY)) stat('visits', Number(r.value));
+    }
+  });
+
+  // type "turtle" anywhere for a parade along the footer
+  let typed = '';
+  addEventListener('keydown', (e) => {
+    if (reduced) return;
+    if (e.target instanceof Element && e.target.matches('input, textarea, select, canvas, [contenteditable]')) return;
+    typed = (typed + e.key.toLowerCase()).slice(-6);
+    if (typed !== 'turtle') return;
+    for (let k = 0; k < 7; k++) {
+      const s = Object.assign(document.createElement('span'), { className: 'parade' });
+      s.innerHTML = '<span class="tortu__body"><img src="/mascot/turtle.svg" width="22" height="22" alt=""></span>';
+      s.style.animationDelay = `${k * 0.5}s`;
+      lane.append(s);
+      s.addEventListener('animationend', () => s.remove());
+    }
+  });
+
+  console.log('%c🐢 hi! the source is on github: github.com/paoloose/paoloose.github.io', 'font: 14px Georgia, serif');
+</script>

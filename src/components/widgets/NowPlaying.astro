@@ -1,25 +1,44 @@
 ---
-/** Now playing, from data/status.json. Hooks: .w-np, .w-np__eq, .w-np__title, .w-np__artist, .w-np--idle */
-import { status } from '../../lib/data';
-const np = status.now_playing;
+/** Now playing, from kv.now_playing (build time, then refreshed in the browser). Hooks: .w-np, .w-np__eq, .w-np__title, .w-np__artist, .w-np--idle */
+import { getNowPlaying } from '../../lib/live';
+const np = await getNowPlaying();
 const playing = Boolean(np.title);
 ---
-<div class:list={['w-np', { 'w-np--idle': !playing }]}>
+<div class:list={['w-np', { 'w-np--idle': !playing }]} data-np>
   <span class="w-np__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  {playing ? (
-    <p class="w-np__text">
-      {np.url ? <a class="w-np__title" href={np.url} rel="noopener">{np.title}</a> : <span class="w-np__title">{np.title}</span>}
-      {np.artist && <span class="w-np__artist">{np.artist}</span>}
-    </p>
-  ) : (
-    <p class="w-np__text"><span class="w-np__title">Nothing right now</span><span class="w-np__artist">Just the hum of my laptop fan</span></p>
-  )}
+  <p class="w-np__text">
+    {playing ? (
+      np.url ? <a class="w-np__title" href={np.url} rel="noopener">{np.title}</a> : <span class="w-np__title">{np.title}</span>
+    ) : <span class="w-np__title">Nothing right now</span>}
+    <span class="w-np__artist">{playing ? np.artist : 'Just the hum of my laptop fan'}</span>
+  </p>
 </div>
+<script>
+  import { kv } from '../../lib/live-client';
+  kv().then((v) => {
+    const np = v?.now_playing as { title?: string; artist?: string; url?: string } | undefined;
+    if (!np) return;
+    for (const root of document.querySelectorAll<HTMLElement>('[data-np]')) {
+      const text = root.querySelector('.w-np__text')!;
+      const playing = Boolean(np.title);
+      let url = '';
+      try { if (np.url && /^https?:$/.test(new URL(np.url).protocol)) url = np.url; } catch {}
+      const title = document.createElement(playing && url ? 'a' : 'span');
+      title.className = 'w-np__title';
+      title.textContent = playing ? np.title! : 'Nothing right now';
+      if (title instanceof HTMLAnchorElement) { title.href = url; title.rel = 'noopener'; }
+      const artist = Object.assign(document.createElement('span'), { className: 'w-np__artist', textContent: playing ? np.artist ?? '' : 'Just the hum of my laptop fan' });
+      text.replaceChildren(title, artist);
+      root.classList.toggle('w-np--idle', !playing);
+    }
+  });
+</script>
 <style>
   :where(.w-np) { display: flex; align-items: center; gap: 0.7em; }
   :where(.w-np__text) { margin: 0; display: flex; flex-direction: column; min-width: 0; }
   :where(.w-np__title) { font-weight: 600; overflow-wrap: anywhere; }
   :where(.w-np__artist) { opacity: 0.8; font-size: 0.9em; }
+  :where(.w-np__artist:empty) { display: none; }
   :where(.w-np__eq) { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; flex: none; }
   :where(.w-np__eq i) { width: 3px; background: currentColor; animation: w-np-eq 0.9s ease-in-out infinite alternate; }
   :where(.w-np__eq i:nth-child(2)) { animation-delay: -0.3s; } :where(.w-np__eq i:nth-child(3)) { animation-delay: -0.6s; } :where(.w-np__eq i:nth-child(4)) { animation-delay: -0.15s; }
