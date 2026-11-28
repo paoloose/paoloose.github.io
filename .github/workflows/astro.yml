@@ -6,6 +6,11 @@ on:
 
   workflow_dispatch:
 
+  # daily rebuild so build-time data (posts, notes, gallery, GitHub caches) stays fresh;
+  # pages also refresh from Supabase in the browser between builds
+  schedule:
+    - cron: "17 9 * * *"
+
 permissions:
   contents: read
   pages: write
