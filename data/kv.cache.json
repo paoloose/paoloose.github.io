@@ -1,0 +1,11 @@
+{
+  "now_playing": {
+    "title": "",
+    "artist": "",
+    "url": ""
+  },
+  "pet": {
+    "name": "Tortu",
+    "last_fed": "2026-11-28T05:00:00.000Z"
+  }
+}
