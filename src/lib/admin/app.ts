@@ -111,7 +111,7 @@ $('.side__logout').addEventListener('click', async () => {
 addEventListener('admin:rehash', () => { currentHash = location.hash; });
 addEventListener('hashchange', () => { if (root.dataset.state === 'app') route(); });
 addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 's') {
     e.preventDefault();
     if (root.dataset.state === 'app' && !document.querySelector('dialog[open]')) current?.save?.();
   }
