@@ -52,6 +52,10 @@
       "href": "/gallery/"
     },
     {
+      "label": "Guestbook",
+      "href": "/guestbook/"
+    },
+    {
       "label": "Blog",
       "href": "/blog/"
     }
@@ -74,5 +78,11 @@
     "alt": "Paolo smiling at the camera, wearing big over-ear headphones.",
     "width": 400,
     "height": 400
+  },
+  "webring": {
+    "name": "",
+    "prev": "",
+    "random": "",
+    "next": ""
   }
 }

@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getGuestbook } from '../../lib/live';
+import { fmtDay } from '../../lib/format';
+const entries = await getGuestbook();
+const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new URL(u).protocol) ? u : null; } catch { return null; } };
+---
+<Layout title="Guestbook" description="Say hi. Leave a note for the next visitor.">
+  <section class="pg">
+    <header class="pg__head">
+      <h1>Guestbook</h1>
+      <p class="pg__lede">Say hi, leave a note for the next visitor. I read every one before it shows up.</p>
+    </header>
+
+    <form class="sign" novalidate>
+      <div class="sign__row">
+        <p class="sign__field">
+          <label for="gb-name">Name</label>
+          <input id="gb-name" name="name" required maxlength="40" autocomplete="nickname" />
+        </p>
+        <p class="sign__field">
+          <label for="gb-site">Website <span>(optional)</span></label>
+          <input id="gb-site" name="website" type="url" maxlength="200" inputmode="url" placeholder="https://" autocomplete="url" />
+        </p>
+      </div>
+      <p class="sign__field">
+        <label for="gb-msg">Message</label>
+        <textarea id="gb-msg" name="message" required maxlength="500" rows="4"></textarea>
+      </p>
+      <p class="sign__hp" aria-hidden="true">
+        <label for="gb-hp">Leave this empty</label>
+        <input id="gb-hp" name="hp" tabindex="-1" autocomplete="off" />
+      </p>
+      <p class="sign__foot">
+        <button type="submit">Sign the guestbook</button>
+        <span class="sign__count meta" aria-hidden="true">0/500</span>
+        <span class="sign__status" role="status" aria-live="polite"></span>
+      </p>
+      <noscript><p class="pg__empty">Signing needs JavaScript, sorry.</p></noscript>
+    </form>
+
+    <h2 class="gb__title">Signatures</h2>
+    <ol class="gb" data-gb>
+      {entries.map((e) => {
+        const url = safeUrl(e.website);
+        return (
+          <li>
+            <p class="gb__msg">{e.message}</p>
+            <p class="gb__who">{url ? <a href={url} rel="nofollow ugc noopener">{e.name}</a> : <span>{e.name}</span>} <time class="meta" datetime={e.created_at}>{fmtDay(e.created_at)}</time></p>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="pg__empty gb__empty" hidden={entries.length > 0}>No signatures yet. Be the first.</p>
+  </section>
+</Layout>
+
+<script>
+  import { fresh } from '../../lib/live-client';
+  import { fn } from '../../lib/supa';
+  import { fmtDay } from '../../lib/format';
+  type Entry = { id: string; name: string; website: string | null; message: string; created_at: string };
+
+  const list = document.querySelector<HTMLElement>('[data-gb]')!;
+  const empty = document.querySelector<HTMLElement>('.gb__empty')!;
+  const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new URL(u).protocol) ? u : null; } catch { return null; } };
+
+  function render(entries: Entry[]) {
+    list.replaceChildren(...entries.map((e) => {
+      const li = document.createElement('li');
+      const msg = Object.assign(document.createElement('p'), { className: 'gb__msg', textContent: e.message });
+      const who = Object.assign(document.createElement('p'), { className: 'gb__who' });
+      const url = safeUrl(e.website);
+      const name = document.createElement(url ? 'a' : 'span');
+      name.textContent = e.name;
+      if (name instanceof HTMLAnchorElement) { name.href = url!; name.rel = 'nofollow ugc noopener'; }
+      who.append(name, ' ', Object.assign(document.createElement('time'), { className: 'meta', dateTime: e.created_at, textContent: fmtDay(e.created_at) }));
+      li.append(msg, who);
+      return li;
+    }));
+    empty.hidden = entries.length > 0;
+  }
+  fresh<Entry[]>('guestbook_public?select=id,name,website,message,created_at&order=created_at.desc').then((e) => e && render(e));
+
+  const form = document.querySelector<HTMLFormElement>('.sign')!;
+  const status = form.querySelector<HTMLElement>('.sign__status')!;
+  const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const msg = form.querySelector<HTMLTextAreaElement>('#gb-msg')!;
+  const count = form.querySelector<HTMLElement>('.sign__count')!;
+  msg.addEventListener('input', () => { count.textContent = `${msg.value.length}/500`; });
+
+  const say = (text: string, bad = false) => { status.textContent = text; status.classList.toggle('is-bad', bad); };
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const name = data.name!.trim(), message = data.message!.trim();
+    let website = data.website!.trim();
+    if (website && !/^https?:\/\//i.test(website)) website = 'https://' + website;
+    const bad = !name ? '#gb-name' : !message ? '#gb-msg' : website && !safeUrl(website) ? '#gb-site' : '';
+    for (const el of form.querySelectorAll('input, textarea')) el.removeAttribute('aria-invalid');
+    if (bad) {
+      const el = form.querySelector<HTMLElement>(bad)!;
+      el.setAttribute('aria-invalid', 'true');
+      el.focus();
+      say(bad === '#gb-site' ? 'That website doesn’t look like a link.' : 'A name and a message, please.', true);
+      return;
+    }
+    btn.disabled = true;
+    say('Sending…');
+    try {
+      await fn('public', 'sign', { name, website: website || undefined, message, hp: data.hp ?? '' });
+      form.reset();
+      count.textContent = '0/500';
+      say('Thanks! It’ll show up once I’ve read it.');
+    } catch (err) {
+      const s = (err as { status?: number }).status;
+      say(s === 429 ? 'That’s a lot of signing. Try again in a while.' : s && s < 500 ? (err as Error).message : 'Couldn’t send it right now. Try again later?', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .sign { padding: 1.4rem 1.5rem 0.5rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--soft); margin-bottom: 3rem; }
+  .sign__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+  .sign__field { margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .sign label { font-size: 0.92rem; }
+  .sign label span { color: var(--muted); font-style: italic; }
+  .sign input, .sign textarea { font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 0.45rem 0.6rem; width: 100%; }
+  .sign textarea { resize: vertical; min-height: 6.5rem; line-height: 1.45; }
+  .sign input:focus-visible, .sign textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
+  .sign [aria-invalid='true'] { border-color: #c0392b; }
+  .sign__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sign__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0; }
+  .sign button { font: inherit; font-size: 0.95rem; padding: 0.4rem 1rem; border: 1px solid var(--fg); border-radius: 3px; background: var(--fg); color: var(--bg); cursor: pointer; }
+  .sign button:hover { background: color-mix(in srgb, var(--fg) 85%, var(--green)); }
+  .sign button:disabled { opacity: 0.6; cursor: progress; }
+  .sign__status { flex-basis: 100%; min-height: 1.5em; font-style: italic; color: var(--muted); }
+  .sign__status.is-bad { color: color-mix(in srgb, #c0392b 75%, var(--fg)); }
+
+  .gb__title { font-size: 1.35rem; margin: 0 0 1rem; }
+  .gb { margin: 0; padding: 0; list-style: none; }
+  .gb li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+  .gb li:last-child { border-bottom: 1px solid var(--rule); }
+  .gb__msg { margin: 0 0 0.35rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .gb__who { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; font-style: italic; }
+  @media (max-width: 560px) {
+    .sign { padding: 1.1rem 1rem 1rem; }
+    .sign__row { grid-template-columns: 1fr; }
+  }
+</style>
