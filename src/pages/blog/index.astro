@@ -1,7 +1,63 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import UnderConstruction from '../../components/UnderConstruction.astro';
+import { getPosts } from '../../lib/live';
+import { fmtDay } from '../../lib/format';
+const posts = await getPosts();
 ---
-<Layout title="Blog">
-  <UnderConstruction what="Blog" />
+<Layout title="Blog" description="Notes on databases, compilers, containers and clusters.">
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Paolo Flores, blog" href="/blog/rss.xml" />
+  <section class="pg">
+    <header class="pg__head">
+      <h1>Blog</h1>
+      <p class="pg__lede">Longer notes on the layers underneath. <a href="/blog/rss.xml">RSS</a></p>
+    </header>
+    <ol class="posts" data-posts data-built={JSON.stringify(posts.map((p) => p.slug))}>
+      {posts.map((p) => (
+        <li>
+          <time class="meta" datetime={p.published_at ?? p.created_at}>{fmtDay(p.published_at ?? p.created_at)}</time>
+          <h2><a href={`/blog/${p.slug}/`}>{p.title}</a></h2>
+          {p.summary && <p>{p.summary}</p>}
+          {p.tags.length > 0 && <ul class="posts__tags" aria-label="Tags">{p.tags.map((t) => <li class="chip">{t}</li>)}</ul>}
+        </li>
+      ))}
+    </ol>
+    <p class="pg__empty" hidden={posts.length > 0}>No posts yet. The turtle is still typing.</p>
+  </section>
 </Layout>
+<script>
+  import { fresh } from '../../lib/live-client';
+  import { fmtDay } from '../../lib/format';
+  type P = { slug: string; title: string; summary: string; tags: string[]; published_at: string | null; created_at: string };
+  const list = document.querySelector<HTMLElement>('[data-posts]')!;
+  const built = new Set<string>(JSON.parse(list.dataset.built || '[]'));
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}) => Object.assign(document.createElement(tag), props);
+  fresh<P[]>('posts?select=slug,title,summary,tags,published_at,created_at&published=eq.true&order=published_at.desc.nullslast,created_at.desc').then((posts) => {
+    if (!posts) return;
+    list.replaceChildren(...posts.map((p) => {
+      const d = p.published_at ?? p.created_at;
+      const li = el('li');
+      const h = el('h2');
+      h.append(el('a', { href: built.has(p.slug) ? `/blog/${p.slug}/` : `/blog/post/?s=${encodeURIComponent(p.slug)}`, textContent: p.title }));
+      li.append(el('time', { className: 'meta', dateTime: d, textContent: fmtDay(d) }), h);
+      if (p.summary) li.append(el('p', { textContent: p.summary }));
+      if (p.tags?.length) {
+        const ul = el('ul', { className: 'posts__tags' });
+        ul.setAttribute('aria-label', 'Tags');
+        ul.append(...p.tags.map((t) => el('li', { className: 'chip', textContent: t })));
+        li.append(ul);
+      }
+      return li;
+    }));
+    document.querySelector<HTMLElement>('.pg__empty')!.hidden = posts.length > 0;
+  });
+</script>
+<style>
+  .posts { margin: 0; padding: 0; list-style: none; }
+  .posts > li { padding: 1.4rem 0 1.5rem; border-top: 1px solid var(--rule); }
+  .posts > li:last-child { border-bottom: 1px solid var(--rule); }
+  .posts h2 { margin: 0.3rem 0 0.45rem; font-size: 1.4rem; font-weight: 600; }
+  .posts h2 a { text-decoration-color: transparent; }
+  .posts h2 a:hover { text-decoration-color: currentColor; }
+  .posts p { margin: 0 0 0.7rem; color: var(--muted); }
+  .posts__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+</style>
