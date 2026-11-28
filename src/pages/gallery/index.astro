@@ -1,7 +1,159 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import UnderConstruction from '../../components/UnderConstruction.astro';
+import { getGallery } from '../../lib/live';
+const photos = await getGallery();
 ---
-<Layout title="Gallery">
-  <UnderConstruction what="Gallery" />
+<Layout title="Gallery" description="Photos, now and then.">
+  <section class="pg pg--wide">
+    <header class="pg__head">
+      <h1>Gallery</h1>
+      <p class="pg__lede">Photos, now and then.</p>
+    </header>
+    <ul class="gal" data-gal>
+      {photos.map((p, i) => (
+        <li style={`--r: ${p.width / p.height}`}>
+          <figure>
+            <a href={p.url} data-i={i}>
+              <img src={p.url} width={p.width} height={p.height} alt={p.alt} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+            {(p.caption || p.taken_on) && (
+              <figcaption>{p.caption && <span>{p.caption}</span>}{p.taken_on && <span class="meta">{p.taken_on}</span>}</figcaption>
+            )}
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="pg__empty" hidden={photos.length > 0}>No photos yet.</p>
+    {photos.length > 6 && <a class="to-top" href="#main">Back to top ↑</a>}
+  </section>
+
+  <dialog class="lb" aria-label="Photo">
+    <figure class="lb__fig">
+      <img class="lb__img" alt="" />
+      <figcaption class="lb__cap"><span class="lb__text"></span> <span class="lb__date meta"></span> <span class="lb__pos meta"></span></figcaption>
+    </figure>
+    <button type="button" class="lb__btn lb__prev" aria-label="Previous photo">←</button>
+    <button type="button" class="lb__btn lb__next" aria-label="Next photo">→</button>
+    <button type="button" class="lb__btn lb__close" aria-label="Close">×</button>
+  </dialog>
 </Layout>
+
+<script>
+  import { fresh } from '../../lib/live-client';
+  type Photo = { id: string; url: string; width: number; height: number; alt: string; caption: string; taken_on: string };
+
+  const grid = document.querySelector<HTMLElement>('[data-gal]')!;
+  const dlg = document.querySelector<HTMLDialogElement>('.lb')!;
+  const img = dlg.querySelector<HTMLImageElement>('.lb__img')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // what the build rendered, until Supabase says otherwise
+  let photos: Photo[] = [...grid.querySelectorAll<HTMLAnchorElement>('a[data-i]')].map((a) => {
+    const im = a.querySelector('img')!;
+    const cap = a.parentElement!.querySelector('figcaption');
+    return {
+      id: String(a.dataset.i), url: a.getAttribute('href')!, width: im.width, height: im.height, alt: im.alt,
+      caption: cap?.querySelector('span:not(.meta)')?.textContent ?? '', taken_on: cap?.querySelector('.meta')?.textContent ?? '',
+    };
+  });
+
+  function render(list: Photo[]) {
+    grid.replaceChildren(...list.map((p, i) => {
+      const li = document.createElement('li');
+      li.style.setProperty('--r', String(p.width / p.height));
+      const fig = document.createElement('figure');
+      const a = Object.assign(document.createElement('a'), { href: p.url });
+      a.dataset.i = String(i);
+      a.append(Object.assign(document.createElement('img'), { src: p.url, width: p.width, height: p.height, alt: p.alt, loading: i < 4 ? 'eager' : 'lazy', decoding: 'async' }));
+      fig.append(a);
+      if (p.caption || p.taken_on) {
+        const cap = document.createElement('figcaption');
+        if (p.caption) cap.append(Object.assign(document.createElement('span'), { textContent: p.caption }));
+        if (p.taken_on) cap.append(Object.assign(document.createElement('span'), { className: 'meta', textContent: p.taken_on }));
+        fig.append(cap);
+      }
+      li.append(fig);
+      return li;
+    }));
+    document.querySelector<HTMLElement>('.pg__empty')!.hidden = list.length > 0;
+  }
+
+  fresh<Photo[]>('gallery?select=id,url,width,height,alt,caption,taken_on&published=eq.true&order=sort.asc,created_at.desc').then((list) => {
+    if (!list) return;
+    photos = list;
+    render(list);
+  });
+
+  let cur = 0;
+  function show(i: number) {
+    cur = (i + photos.length) % photos.length;
+    const p = photos[cur]!;
+    img.src = p.url; img.alt = p.alt; img.width = p.width; img.height = p.height;
+    dlg.style.setProperty('--r', String(p.width / p.height));
+    dlg.querySelector('.lb__text')!.textContent = p.caption;
+    dlg.querySelector('.lb__date')!.textContent = p.taken_on;
+    dlg.querySelector('.lb__pos')!.textContent = photos.length > 1 ? `${cur + 1} / ${photos.length}` : '';
+    for (const b of dlg.querySelectorAll<HTMLElement>('.lb__prev, .lb__next')) b.hidden = photos.length < 2;
+  }
+
+  // thumbnail and big photo share a view-transition-name for the open/close morph
+  const thumb = (i: number) => grid.querySelector<HTMLImageElement>(`a[data-i="${i}"] img`);
+  const morph = (from: HTMLElement | null, to: HTMLElement | null, update: () => void) => {
+    if (reduced || !('startViewTransition' in document) || !from || !to) return update();
+    from.style.viewTransitionName = 'lb-photo';
+    const t = document.startViewTransition(() => { from.style.viewTransitionName = ''; update(); to.style.viewTransitionName = 'lb-photo'; });
+    t.finished.finally(() => { to.style.viewTransitionName = ''; });
+  };
+
+  grid.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-i]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const i = Number(a.dataset.i);
+    morph(thumb(i), img, () => { show(i); dlg.showModal(); });
+  });
+
+  const close = () => morph(img, thumb(cur), () => dlg.close());
+  dlg.querySelector('.lb__close')!.addEventListener('click', close);
+  dlg.querySelector('.lb__prev')!.addEventListener('click', () => show(cur - 1));
+  dlg.querySelector('.lb__next')!.addEventListener('click', () => show(cur + 1));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' && photos.length > 1) show(cur - 1);
+    if (e.key === 'ArrowRight' && photos.length > 1) show(cur + 1);
+  });
+</script>
+
+<style>
+  /* justified rows: each photo grows by its aspect ratio, so rows line up without cropping */
+  .gal { display: flex; flex-wrap: wrap; gap: 1.6rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+  .gal::after { content: ''; flex: 999 1 0; }
+  .gal li { flex: var(--r) 1 calc(var(--r) * 15rem); min-width: 0; max-width: calc(var(--r) * 26rem); }
+  .gal figure { margin: 0; }
+  .gal a { display: block; overflow: hidden; border-radius: 3px; background: var(--soft); }
+  .gal img { display: block; width: 100%; height: auto; transition: scale 0.5s ease, opacity 0.3s; }
+  .gal a:hover img { scale: 1.02; }
+  .gal figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.8rem; margin-top: 0.5rem; font-style: italic; font-size: 0.95rem; }
+  .gal figcaption .meta { font-style: normal; padding-top: 0.2em; }
+
+  .lb { width: min(92vw, calc(80vh * var(--r, 1.5)), 1400px); max-width: none; max-height: 94vh; padding: 0; border: 0; background: transparent; color: #eee; overflow: visible; }
+  .lb::backdrop { background: rgb(10 10 10 / 0.95); }
+  .lb__fig { margin: 0; }
+  .lb__img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 2px; }
+  .lb__cap { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: baseline; margin-top: 0.7rem; font-style: italic; }
+  .lb__cap .meta { color: #b8b2aa; font-style: normal; }
+  .lb__pos { margin-left: auto; }
+  .lb__btn { position: fixed; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 50%; background: rgb(20 20 20 / 0.6); color: #eee; font: 1.2rem/1 var(--serif); cursor: pointer; }
+  .lb__btn:hover { background: rgb(60 60 60 / 0.8); }
+  .lb__btn[hidden] { display: none; }
+  .lb__close { top: 1rem; right: 1rem; font-size: 1.5rem; }
+  .lb__prev { left: 1rem; top: 50%; translate: 0 -50%; }
+  .lb__next { right: 1rem; top: 50%; translate: 0 -50%; }
+  @media (max-width: 640px) {
+    .gal { gap: 1.4rem; }
+    .gal li { flex-basis: 100%; max-width: none; }
+    .lb__prev, .lb__next { top: auto; bottom: 1rem; translate: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gal img { transition: none; } }
+</style>
