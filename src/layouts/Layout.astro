@@ -34,6 +34,28 @@ const path = Astro.url.pathname;
     <main id="main"><slot /></main>
 
     <Footer />
+    <script>
+      // Scoped styles (astro-* classes) don't reach elements that scripts create when they refresh live data.
+      // Give every added element the scope classes of its nearest scoped ancestor.
+      const scopeOf = (el: Element | null) => {
+        for (; el; el = el.parentElement) {
+          const cls = [...el.classList].filter((c) => c.startsWith('astro-'));
+          if (cls.length) return cls;
+        }
+        return [];
+      };
+      const adopt = (node: Element) => {
+        if (node.closest('canvas, svg')) return;
+        const cls = scopeOf(node.parentElement);
+        if (!cls.length) return;
+        for (const el of [node, ...node.querySelectorAll('*')]) {
+          if (![...el.classList].some((c) => c.startsWith('astro-'))) el.classList.add(...cls);
+        }
+      };
+      new MutationObserver((records) => {
+        for (const r of records) for (const n of r.addedNodes) if (n instanceof Element) adopt(n);
+      }).observe(document.body, { childList: true, subtree: true });
+    </script>
 
   </body>
 </html>
