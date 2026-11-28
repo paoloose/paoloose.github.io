@@ -186,7 +186,7 @@ export function postEdit(idParam: string): View {
       if (wasNew) { history.replaceState(null, '', `#/posts/${id}`); dispatchEvent(new Event('admin:rehash')); }
       paintInfo();
       banner.hidden = true;
-      toast(post.published ? 'Saved. It’s live after the next refresh of the site.' : 'Draft saved');
+      toast(post.published ? 'Saved and published' : 'Draft saved');
     } catch (e) {
       toast(`Could not save. ${errMsg(e)}`, 'err');
     } finally { saving = false; saveBtn.disabled = false; paintStatus(); }

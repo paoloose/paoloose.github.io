@@ -348,7 +348,7 @@ figcaption.is-empty::before { content: attr(data-placeholder); color: var(--mute
   .tb { top: 4.05rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   .tb--table { flex-wrap: wrap; }
   .title-input { font-size: 1.75rem; }
-  .ed .tiptap { padding: 1rem 1rem 2rem; min-height: 45vh; }
+  .ed:not(.ed--note) .tiptap { padding: 1rem 1rem 2rem; min-height: 45vh; }
   .row { flex-wrap: wrap; gap: 0.4rem; }
   .row__meta { flex-basis: 100%; }
   .row__date { min-width: 0; text-align: left; }
