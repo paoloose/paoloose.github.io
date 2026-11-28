@@ -1,9 +1,8 @@
 /* Long-form posts: a ~42rem column, quiet code, diagrams that follow the theme, margin notes on wide screens. */
 .post { --col: 42rem; --note: 15rem; --gap: 2.5rem; max-width: var(--col); margin: 0 auto; padding-top: 3rem; }
-@media (min-width: 1200px) {
-  .post { max-width: calc(var(--col) + var(--gap) + var(--note)); padding-right: calc(var(--gap) + var(--note)); }
-}
+@media (min-width: 1200px) { .post { max-width: calc(var(--col) + var(--gap) + var(--note)); } }
 
+.post__head, .post__end { max-width: var(--col); }
 .post__head { margin-bottom: 2.2rem; }
 .post__head h1 { margin: 0 0 0.7rem; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.012em; font-variation-settings: 'opsz' 72; }
 .post__summary { margin: 0 0 1rem; font-size: 1.15rem; font-style: italic; color: var(--muted); line-height: 1.45; }
@@ -54,7 +53,12 @@
 .prose aside > :last-child { margin-bottom: 0; }
 .prose aside p { margin: 0 0 0.5em; }
 @media (min-width: 1200px) {
-  .prose aside { float: right; clear: right; width: var(--note); margin: 0.3em calc(-1 * (var(--note) + var(--gap))) 1em 0; padding-left: 0; border-left: 0; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+  /* a second grid column for notes: each aside lands in the row of the block before it */
+  .prose { display: grid; grid-template-columns: minmax(0, var(--col)) var(--note); column-gap: var(--gap); align-items: start; }
+  .prose > * { grid-column: 1; min-width: 0; }
+  /* grid margins don't collapse, so drop the bottom margin where the next block brings its own */
+  .prose > :is(:has(+ :is(h2, h3, h4, pre, figure, hr, .prose__table)), :has(+ aside + :is(h2, h3, h4, pre, figure, hr, .prose__table))) { margin-bottom: 0; }
+  .prose > aside { grid-column: 2; margin: 0.25em 0 0; padding: 0.5rem 0 0; border-left: 0; border-top: 1px solid var(--rule); }
 }
 
 /* end of post */

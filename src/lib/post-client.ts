@@ -35,7 +35,7 @@ export function initLike(btn: HTMLButtonElement) {
   });
 }
 
-/** Ids on h2/h3, scrollable tables, lazy images, side notes moved beside their paragraph. */
+/** Ids on h2/h3, scrollable tables, lazy images. */
 export function enhance(root: HTMLElement) {
   const seen = new Map<string, number>();
   for (const h of root.querySelectorAll<HTMLElement>('h2, h3')) {
@@ -52,10 +52,6 @@ export function enhance(root: HTMLElement) {
     t.replaceWith(wrap); wrap.append(t);
   }
   for (const img of root.querySelectorAll('img')) { img.loading = 'lazy'; img.decoding = 'async'; }
-  for (const a of root.querySelectorAll(':scope > aside')) {
-    const prev = a.previousElementSibling;
-    if (prev?.tagName === 'P') prev.before(a);
-  }
 }
 
 const HLJS = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js';

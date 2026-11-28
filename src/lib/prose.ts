@@ -119,16 +119,5 @@ export async function polish(html: string): Promise<string> {
   out = out.replace(/<table[\s\S]*?<\/table>/g, (t) => `<div class="prose__table" role="region" aria-label="Table" tabindex="0">${t}</div>`);
   out = out.replace(/<img(?![^>]*\sloading=)/g, '<img loading="lazy" decoding="async"');
 
-  // side notes: an <aside> right after a paragraph moves in front of it, so on wide screens
-  // its float starts level with that paragraph (styles in prose.css)
-  const re = /<\/p>(\s*)(<aside[\s>][\s\S]*?<\/aside>)/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(out))) {
-    const end = m.index + 4;
-    const start = Math.max(out.lastIndexOf('<p>', m.index), out.lastIndexOf('<p ', m.index));
-    if (start < 0) continue;
-    out = out.slice(0, start) + m[2] + out.slice(start, end) + m[1] + out.slice(m.index + m[0].length);
-    re.lastIndex = m.index + m[0].length;
-  }
   return out;
 }
