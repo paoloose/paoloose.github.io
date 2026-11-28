@@ -1,0 +1,56 @@
+---
+/** /admin/: one static page; everything after the password is client-side (src/lib/admin). Not linked anywhere. */
+import AdminLayout from '../../components/admin/AdminLayout.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
+const nav = [
+  ['posts', 'Posts'], ['notes', 'Notes'], ['gallery', 'Gallery'], ['guestbook', 'Guestbook'],
+  ['status', 'Now playing'], ['account', 'Account'],
+] as const;
+---
+<AdminLayout title="Admin">
+  <div class="adm" data-state="loading">
+    <noscript><p class="login__msg">The admin needs JavaScript.</p></noscript>
+
+    <section class="login" hidden aria-labelledby="login-title">
+      <div class="login__top"><ThemeToggle /></div>
+      <form class="login__form" autocomplete="on">
+        <p class="login__kicker mono">paoloose.site</p>
+        <h1 id="login-title" class="login__title">Admin</h1>
+        <input type="text" name="username" value="admin" autocomplete="username" hidden />
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input id="pw" class="input input--big" type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <p class="login__msg" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block login__btn" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <div class="shell" hidden>
+      <aside class="side">
+        <a class="side__brand" href="#/posts"><span class="side__handle">@paoloose</span> <span class="side__sub mono">admin</span></a>
+        <nav class="nav" aria-label="Sections">
+          {nav.map(([k, label]) => (
+            <a class="nav__link" href={`#/${k}`} data-nav={k}>
+              {label}{k === 'guestbook' && <span class="nav__badge" hidden aria-label="pending entries"></span>}
+            </a>
+          ))}
+        </nav>
+        <div class="side__foot">
+          <a class="side__site" href="/" target="_blank" rel="noopener">View site ↗</a>
+          <ThemeToggle size={18} />
+          <button type="button" class="side__logout btn btn--ghost btn--small">Log out</button>
+        </div>
+      </aside>
+      <main id="view" class="adm-main" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="toasts" aria-live="polite"></div>
+
+  <script>
+    import { boot } from '../../lib/admin/app';
+    // dev only: /admin/?mock swaps in an in-memory backend (src/lib/admin/mock.ts)
+    if (import.meta.env.DEV && new URLSearchParams(location.search).has('mock')) await import('../../lib/admin/mock');
+    boot();
+  </script>
+</AdminLayout>
