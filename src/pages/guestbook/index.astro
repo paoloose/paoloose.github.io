@@ -127,7 +127,7 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
   .sign__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
   .sign__field { margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
   .sign label { font-size: 0.92rem; }
-  .sign label span { color: var(--muted); font-style: italic; }
+  .sign label span { color: var(--muted); }
   .sign input, .sign textarea { font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 0.45rem 0.6rem; width: 100%; }
   .sign textarea { resize: vertical; min-height: 6.5rem; line-height: 1.45; }
   .sign input:focus-visible, .sign textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
@@ -137,7 +137,7 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
   .sign button { font: inherit; font-size: 0.95rem; padding: 0.4rem 1rem; border: 1px solid var(--fg); border-radius: 3px; background: var(--fg); color: var(--bg); cursor: pointer; }
   .sign button:hover { background: color-mix(in srgb, var(--fg) 85%, var(--green)); }
   .sign button:disabled { opacity: 0.6; cursor: progress; }
-  .sign__status { flex-basis: 100%; min-height: 1.5em; font-style: italic; color: var(--muted); }
+  .sign__status { flex-basis: 100%; min-height: 1.5em; color: var(--muted); }
   .sign__status.is-bad { color: color-mix(in srgb, #c0392b 75%, var(--fg)); }
 
   .gb__title { font-size: 1.35rem; margin: 0 0 1rem; }
@@ -145,7 +145,7 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
   .gb li { padding: 1rem 0; border-top: 1px solid var(--rule); }
   .gb li:last-child { border-bottom: 1px solid var(--rule); }
   .gb__msg { margin: 0 0 0.35rem; white-space: pre-line; overflow-wrap: anywhere; }
-  .gb__who { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; font-style: italic; }
+  .gb__who { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
   @media (max-width: 560px) {
     .sign { padding: 1.1rem 1rem 1rem; }
     .sign__row { grid-template-columns: 1fr; }

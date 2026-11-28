@@ -13,9 +13,6 @@
     role="application"
     aria-label="Turtle run, a small game. Focus it, then press space, up or W to jump; hold to jump higher. Tapping works too."
   ></canvas>
-  <p class="w-run__help">
-    <kbd>Space</kbd> to jump, hold to go higher · <kbd>↓</kbd> to drop fast · tapping works too
-  </p>
   <p class="w-run__sr" aria-live="polite"></p>
   <noscript><p class="w-run__help">The turtle needs JavaScript to run.</p></noscript>
 </div>
@@ -100,14 +97,14 @@
     return c;
   }
 
-  // ---------- palette: day and night, blended so theme changes fade ----------
+  // ---------- palette: flat fills only, like the emoji themselves; day and night blend when the theme changes ----------
   type RGB = [number, number, number];
   const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const PAL = {
-    skyTop: ['#e8efea', '#0e1216'], skyBot: ['#fbf8f1', '#161718'],
-    glow: ['#fff3cf', '#2a3140'],
-    far: ['#e1e8d8', '#1b2220'], mid: ['#d0dcbf', '#1f2923'], near: ['#bccfa3', '#253228'],
-    grass: ['#a5c086', '#2c3e2d'], grassHi: ['#c2d6a4', '#3b5039'],
+    sky: ['#e7efe8', '#11161a'], halo: ['#f7eecb', '#1f2630'],
+    far: ['#dbe6cc', '#1a221f'], mid: ['#c3d9a4', '#1e2a22'], near: ['#a6c97c', '#24342a'],
+    farHi: ['#e6eedb', '#1f2925'], midHi: ['#d4e5bb', '#26352b'], nearHi: ['#bedb98', '#2e4234'],
+    grass: ['#8dbd5c', '#2c4030'], grassHi: ['#b2d886', '#3d5640'],
     soil: ['#efe8da', '#1b1a18'], speck: ['#dfd4bf', '#2b2925'], dust: ['#d8cbb1', '#4a463e'],
   } as const;
   type Key = keyof typeof PAL;
@@ -147,7 +144,6 @@
   };
   interface Ob { d: ObDef; x: number; t: number; w: number; h: number }
   interface Part { kind: 'dust' | 'spark' | 'star'; x: number; y: number; vx: number; vy: number; life: number; max: number; r: number; rot: number; vr: number }
-  interface Pop { text: string; x: number; y: number; t: number; color: 'green' | 'fg'; size: number }
 
   const reducedQ = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -200,8 +196,8 @@
     let sq = 0, sqv = 0;               // squash: >0 wide and short, <0 tall and thin
     let rot = 0, deathT = 0, deadY = 0, deadVy = 0;
     let speed = 0, runT = 0, dist = 0, score = 0, nextSpawn = 0, scroll = 0, clock = 0;
-    let obs: Ob[] = [], parts: Part[] = [], pops: Pop[] = [];
-    let shake = 0, hudPulse = 0, beatBest = false, dustT = 0, lastMilestone = 0;
+    let obs: Ob[] = [], parts: Part[] = [];
+    let hudPulse = 0, beatBest = false, dustT = 0, lastMilestone = 0;
     let hi = 0;
     try { hi = Number(localStorage.getItem(HI_KEY)) || 0; } catch { /* storage blocked */ }
     let startHi = hi;
@@ -213,7 +209,7 @@
 
     function reset() {
       y = 0; vy = 0; grounded = true; holding = false; fastFall = false; coyote = 0; buffer = 0;
-      sq = 0; sqv = 0; rot = 0; deathT = 0; runT = 0; dist = 0; score = 0; obs = []; pops = [];
+      sq = 0; sqv = 0; rot = 0; deathT = 0; runT = 0; dist = 0; score = 0; obs = [];
       nextSpawn = W * 0.75; beatBest = false; lastMilestone = 0; startHi = hi; hudPulse = 0;
       speed = 390 * scaleW();
     }
@@ -230,7 +226,7 @@
 
     function pause() { if (state === 'run') { state = 'paused'; holding = false; draw(); } }
 
-    // ---------- particles & popups ----------
+    // ---------- particles ----------
     function puff(x: number, yy: number, n: number, spread = 1, up = 1) {
       if (reduced) n = Math.ceil(n / 3);
       for (let i = 0; i < n; i++) {
@@ -246,7 +242,6 @@
         parts.push({ kind, x, y: yy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: max, max, r: kind === 'spark' ? 13 + Math.random() * 5 : 9 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 6 });
       }
     }
-    function popup(text: string, x: number, yy: number, color: Pop['color'] = 'green', size = 15) { pops.push({ text, x, y: yy, t: 0, color, size }); }
 
     // ---------- simulation ----------
     function jumpNow() {
@@ -303,7 +298,6 @@
 
     function die() {
       state = 'over'; deathT = 0; deadY = y; deadVy = 330; holding = false;
-      if (!reduced) shake = 0.28;
       puff(px(), G - y - 18, 10, 1.6, 1.4);
       burst('star', px(), G - y - 26, 5);
       if (score > hi) hi = score;
@@ -352,11 +346,11 @@
 
         // milestones
         const m = Math.floor(score / 100) * 100;
-        if (m > lastMilestone) { lastMilestone = m; hudPulse = 1; popup(String(m), W / 2, G * 0.42, 'green', 22); }
+        if (m > lastMilestone) { lastMilestone = m; hudPulse = 1; }
         if (!beatBest && startHi > 0 && score > startHi) {
           beatBest = true;
           burst('spark', px(), G - y - 30, 7);
-          popup('new best!', px() + 10, G - y - 70, 'green', 16);
+          hudPulse = 1;
         }
         if (hitTest()) die();
       } else if (state === 'over') {
@@ -372,14 +366,11 @@
       }
 
       hudPulse = Math.max(0, hudPulse - dt * 3);
-      shake = Math.max(0, shake - dt);
       for (const p of parts) {
         p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
         if (p.kind === 'dust') { p.vx *= 1 - 3 * dt; p.vy *= 1 - 3 * dt; p.vy -= 10 * dt; } else { p.vy += 260 * dt; p.vx *= 1 - 1.5 * dt; }
       }
       parts = parts.filter((p) => p.life > 0);
-      for (const p of pops) p.t += dt;
-      pops = pops.filter((p) => p.t < 1.2);
     }
 
     // ---------- drawing ----------
@@ -412,11 +403,11 @@
       ctx.save();
       ctx.globalAlpha = k;
       ctx.translate(cx, cy); ctx.scale(s, s);
-      ctx.shadowColor = night > 0.5 ? 'rgba(0,0,0,0.45)' : 'rgba(60,50,30,0.12)';
-      ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+      // a solid shadow under the card, the way Blobmoji shades: no blur
+      ctx.fillStyle = night > 0.5 ? 'rgba(0,0,0,0.35)' : 'rgba(40,60,30,0.14)';
+      ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2 + 4, cw, ch, 12); ctx.fill();
       ctx.fillStyle = css.bg;
       ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 12); ctx.fill();
-      ctx.shadowColor = 'transparent';
       ctx.strokeStyle = css.rule; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect(-cw / 2 + 0.5, -ch / 2 + 0.5, cw - 1, ch - 1, 12); ctx.stroke();
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -433,12 +424,9 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.save();
-      if (shake > 0) { const m = (shake / 0.28) * 4; ctx.translate((Math.random() - 0.5) * m, (Math.random() - 0.5) * m); }
 
-      // sky
-      const sky = ctx.createLinearGradient(0, 0, 0, G);
-      sky.addColorStop(0, C.skyTop); sky.addColorStop(1, C.skyBot);
-      ctx.fillStyle = sky; ctx.fillRect(-6, -6, W + 12, G + 8);
+      // sky: one flat color
+      ctx.fillStyle = C.sky; ctx.fillRect(-6, -6, W + 12, G + 8);
 
       // stars
       if (night > 0.02) {
@@ -453,9 +441,11 @@
 
       // sun sets while the moon rises
       const bx = clamp(W * 0.3, 70, 220), by = 46;
-      const glow = ctx.createRadialGradient(bx, by, 4, bx, by, 64);
-      glow.addColorStop(0, C.glow); glow.addColorStop(1, C.glow.replace('rgb(', 'rgba(').replace(')', ',0)'));
-      ctx.globalAlpha = 0.85; ctx.fillStyle = glow; ctx.fillRect(bx - 70, by - 70, 140, 140); ctx.globalAlpha = 1;
+      // two flat rings of light instead of a glow
+      ctx.fillStyle = C.halo;
+      ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(bx, by, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.arc(bx, by, 31, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
       if (night < 0.98) put('sun', 46, bx, by + night * 70, { center: true, rot: reduced ? 0 : clock * 0.15, alpha: 1 - night });
       if (night > 0.02) put('moon', 34, bx, by + (1 - night) * 70, { center: true, alpha: night, rot: -0.25 });
 
@@ -471,17 +461,26 @@
         const h = hills[li]!;
         const off = scroll * h.speed;
         const base = G + 1;
-        ctx.fillStyle = C[layer];
-        ctx.beginPath();
-        for (let k = -1; k <= Math.ceil(W / TILE) + 1; k++) {
-          for (const b of h.bumps) {
-            const x = b.x + k * TILE - wrap(off, TILE);
-            if (x + b.w / 2 < -10 || x - b.w / 2 > W + 10) continue;
-            ctx.moveTo(x - b.w / 2, base);
-            ctx.ellipse(x, base, b.w / 2, b.h, 0, Math.PI, Math.PI * 2);
+        const bumps = (dx: number, dy: number) => {
+          ctx.beginPath();
+          for (let k = -1; k <= Math.ceil(W / TILE) + 1; k++) {
+            for (const b of h.bumps) {
+              const x = b.x + k * TILE - wrap(off, TILE) + dx;
+              if (x + b.w / 2 < -10 || x - b.w / 2 > W + 10) continue;
+              ctx.moveTo(x - b.w / 2, base + dy);
+              ctx.ellipse(x, base + dy, b.w / 2, b.h, 0, Math.PI, Math.PI * 2);
+            }
           }
-        }
-        ctx.fill();
+        };
+        // a flat rim of light along each hill's upper left edge: fill the hills in the light color,
+        // then the same hills nudged down and right in the base color, clipped to the first shape
+        ctx.save();
+        bumps(0, 0);
+        ctx.fillStyle = C[`${layer}Hi` as Key]; ctx.fill();
+        ctx.clip();
+        bumps(li + 3, li + 2.5);
+        ctx.fillStyle = C[layer]; ctx.fill();
+        ctx.restore();
         if (layer === 'mid') {
           // a few trees resting on the middle hills
           for (const t of trees) {
@@ -573,15 +572,12 @@
       }
       ctx.restore();
 
-      // hud, on a soft wash of sky so passing clouds never hide it
-      const veil = ctx.createRadialGradient(0, 0, 0, 0, 0, 44);
-      veil.addColorStop(0, C.skyTop.replace('rgb(', 'rgba(').replace(')', ',0.9)'));
-      veil.addColorStop(0.55, C.skyTop.replace('rgb(', 'rgba(').replace(')', ',0.7)'));
-      veil.addColorStop(1, C.skyTop.replace('rgb(', 'rgba(').replace(')', ',0)'));
+      // hud: outlined in the sky color so passing clouds never hide it
       const hudA = state === 'over' ? 1 - clamp((deathT - 0.2) * 4, 0, 1) : 1;
-      ctx.save(); ctx.globalAlpha = hudA; ctx.translate(W - 70, 20); ctx.scale(2.6, 0.75);
-      ctx.fillStyle = veil; ctx.fillRect(-44, -44, 88, 88);
-      ctx.restore();
+      const label = (text: string, x: number, yy: number) => {
+        ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = C.sky;
+        ctx.strokeText(text, x, yy); ctx.fillText(text, x, yy);
+      };
       const pad = (n: number) => String(n).padStart(5, '0');
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = 'right';
@@ -591,50 +587,35 @@
       ctx.translate(W - 14, 24); ctx.scale(hs, hs);
       ctx.font = `500 13px ${css.mono}`;
       ctx.fillStyle = hudPulse > 0 ? css.green : css.fg;
-      if (state !== 'idle') ctx.fillText(pad(score), 0, 0);
+      if (state !== 'idle') label(pad(score), 0, 0);
       const sw = state !== 'idle' ? ctx.measureText(pad(score)).width : -14;
       if (hi > 0) {
         ctx.font = `400 12px ${css.mono}`;
         ctx.fillStyle = beatBest ? css.green : css.muted;
-        ctx.fillText(`best ${pad(Math.max(hi, beatBest ? score : 0))}`, -sw - 14, 0);
+        label(`best ${pad(Math.max(hi, beatBest ? score : 0))}`, -sw - 14, 0);
       }
       ctx.restore();
-
-      for (const p of pops) {
-        const k = p.t / 1.2;
-        ctx.globalAlpha = Math.min(1, (1 - k) * 2.2);
-        ctx.font = `italic 500 ${p.size}px ${css.serif}`;
-        ctx.textAlign = 'center';
-        ctx.fillStyle = p.color === 'green' ? css.green : css.fg;
-        ctx.fillText(p.text, p.x, p.y - easeOutBack(Math.min(1, k * 2.5)) * 14 - k * 10);
-        ctx.globalAlpha = 1;
-      }
 
       // overlays
       if (state === 'idle') {
         ctx.textAlign = 'center';
-        ctx.font = `italic 400 17px ${css.serif}`;
-        const msg = 'Press space or tap to play';
-        const tw = ctx.measureText(msg).width;
-        const ty = Math.round(G * 0.52);
-        ctx.fillStyle = css.bg; ctx.globalAlpha = 0.82;
-        ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2 - 16, ty - 22, tw + 32, 34, 17); ctx.fill();
-        ctx.globalAlpha = 1; ctx.fillStyle = css.fg;
-        ctx.fillText(msg, W / 2, ty);
+        ctx.font = `500 17px ${css.serif}`;
+        ctx.fillStyle = css.fg;
+        label('Press space or tap to play', W / 2, Math.round(G * 0.52));
       } else if (state === 'paused') {
-        card('Paused', [{ text: 'Press space or tap to continue', font: `italic 15px ${css.serif}`, color: css.muted }], 1);
+        card('Paused', [{ text: 'Press space or tap to continue', font: `15px ${css.serif}`, color: css.muted }], 1);
       } else if (state === 'over') {
         const nb = hi > startHi && startHi > 0;
         card('Game over', [
           { text: nb ? `${pad(score)} · new best` : `score ${pad(score)}   best ${pad(hi)}`, font: `400 12.5px ${css.mono}`, color: nb ? css.green : css.muted },
-          { text: 'Press space or tap to retry', font: `italic 15px ${css.serif}`, color: css.muted },
+          { text: 'Press space or tap to retry', font: `15px ${css.serif}`, color: css.muted },
         ], (deathT - 0.3) / 0.35);
       }
     }
 
     // ---------- loop ----------
     function animating() {
-      return state === 'run' || parts.length > 0 || pops.length > 0 || night !== nightT || Math.abs(sq) > 0 || shake > 0
+      return state === 'run' || parts.length > 0 || night !== nightT || Math.abs(sq) > 0
         || (state === 'over' && deathT < 1) || (!reduced && state !== 'paused');
     }
     function tick(now: number) {

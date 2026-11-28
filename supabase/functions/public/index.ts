@@ -92,6 +92,9 @@ const bump = async (key: string, bucket: string, ip: string, max: number, window
     p_key: key, p_bucket: bucket, p_ip_hash: ip, p_max: max, p_window_seconds: windowSeconds,
   }))[0]!;
 
+const rateHit = (bucket: string, ip: string, max: number, windowSeconds: number) =>
+  rpc<boolean>('rate_hit', { p_bucket: bucket, p_ip_hash: ip, p_max: max, p_window_seconds: windowSeconds, p_record: true });
+
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function validWebsite(s: string) {
@@ -108,7 +111,15 @@ serve(async (req, body) => {
       return { visits: Number(r.value) };
     }
     case 'poke': {
-      const r = await bump('pokes', 'poke', await ipHash(req), 30, 60);
+      // antiflood: a burst limit per visitor, a longer per-visitor budget, and a ceiling for everyone together
+      const ip = await ipHash(req);
+      const slow = async () => {
+        const { data } = await db.from('counters').select('value').eq('key', 'pokes').maybeSingle();
+        return new HttpError(429, 'too many pokes, slow down', { pokes: Number(data?.value ?? 0) });
+      };
+      if (!(await rateHit('poke:burst', ip, 4, 10))) throw await slow();
+      if (!(await rateHit('poke:all', '*', 240, 60))) throw await slow();
+      const r = await bump('pokes', 'poke', ip, 40, 10 * 60);
       if (!r.counted) throw new HttpError(429, 'too many pokes, slow down', { pokes: Number(r.value) });
       return { pokes: Number(r.value) };
     }
@@ -137,9 +148,18 @@ serve(async (req, body) => {
       if (message === null || !message || message.length > 500) throw new HttpError(400, 'message is required (up to 500 characters)');
       if (website === null || (website && !validWebsite(website))) throw new HttpError(400, 'website must be an http(s) link up to 200 characters');
       const ip = await ipHash(req);
-      if (!(await rpc<boolean>('rate_hit', { p_bucket: 'sign', p_ip_hash: ip, p_max: 3, p_window_seconds: 3600, p_record: true }))) {
+      if (!(await rateHit('sign', ip, 3, 3600))) {
         throw new HttpError(429, 'you signed a few times already, try again in an hour');
       }
+      // antiflood across visitors: a global hourly ceiling and a cap on the moderation queue
+      const { count, error: qErr } = await db.from('guestbook').select('id', { count: 'exact', head: true }).eq('approved', false);
+      if (qErr) throw new HttpError(500, 'database error');
+      if ((count ?? 0) >= 40 || !(await rateHit('sign:all', '*', 20, 3600))) {
+        throw new HttpError(429, 'the guestbook is getting a lot of messages right now, try again later');
+      }
+      // the same message twice from one visitor is stored once
+      const { data: dup } = await db.from('guestbook').select('id').eq('ip_hash', ip).eq('message', message).limit(1);
+      if (dup?.length) return { ok: true, pending: true };
       const { error } = await db.from('guestbook').insert({ name, message, website: website || null, approved: false, ip_hash: ip });
       if (error) { console.error(error); throw new HttpError(500, 'database error'); }
       return { ok: true, pending: true };

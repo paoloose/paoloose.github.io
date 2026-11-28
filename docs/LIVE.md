@@ -52,10 +52,10 @@ Body `{ "action": ..., ... }`:
 | action | body | returns | limits |
 |---|---|---|---|
 | `hit` | — | `{ visits }` | 1 per ip per 30 min counts; always returns the total |
-| `poke` | — | `{ pokes }` | 30 per ip per minute |
+| `poke` | — | `{ pokes }` | antiflood: 4 per ip per 10 s, 40 per ip per 10 min, 240 per minute for everyone together |
 | `feed` | — | `{ feeds, pet }` (`pet` = kv.pet) | 1 counted feed per ip per 10 min; otherwise returns current state with `"already": true` |
 | `like` | `{ slug }` | `{ likes }` | slug must be a published post; 1 per ip per slug ever |
-| `sign` | `{ name, website?, message, hp }` | `{ ok: true, pending: true }` | `hp` is a honeypot and must be empty; name ≤ 40, message ≤ 500, website must be http(s) ≤ 200; 3 per ip per hour; lands unapproved |
+| `sign` | `{ name, website?, message, hp }` | `{ ok: true, pending: true }` | `hp` is a honeypot and must be empty; name ≤ 40, message ≤ 500, website must be http(s) ≤ 200; 3 per ip per hour, 20 per hour for everyone together, refused while 40 entries wait for moderation; a repeated message from the same ip is not stored again; lands unapproved |
 
 ### `admin` — `POST {SUPA_URL}/functions/v1/admin`
 
@@ -112,9 +112,11 @@ Behaviour details (as deployed):
 
 - `/` homepage: "Right now" is deleted. Sidebar keeps Listening to (kv.now_playing), Local time,
   Notes (microblog, `notes`), Writing (`posts`), Friends (still JSON), Blinkies.
-- Footer: slight accent tint. The Blobmoji walking turtle moves from the header line into the
-  footer and *is* Tortu, the shared pet: click = poke (shared count), a small feed action =
-  feed (shared), its look/lines depend on hunger. A quiet visitor count line lives here too.
+- Footer: a faint gray tint. The Blobmoji walking turtle lives on the footer's top edge and *is*
+  Tortu, the shared pet: click = poke (counted, not shown), and the speech bubble carries a small
+  "Feed" link, the Easter egg (the feed count shows only after feeding). Its lines and pace depend
+  on hunger; a flurry of clicks makes it hide in its shell for a while. The visit count sits in
+  the small "Site updated" line.
 - `/guestbook/` page: approved entries + sign form (pending until approved). Linked in the nav.
 - `/blog/` list, `/blog/<slug>/` posts (build time), `/blog/post/?s=<slug>` client-rendered
   fallback for posts published after the last build. Like button on posts.

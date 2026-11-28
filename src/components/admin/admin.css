@@ -26,7 +26,7 @@
 .hint { margin: 0.1rem 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
 .hint.is-warn, .is-warn { color: var(--warn); }
 .is-err { color: var(--danger); }
-.empty { color: var(--muted); font-style: italic; padding: 1.2rem 0; margin: 0; }
+.empty { color: var(--muted); padding: 1.2rem 0; margin: 0; }
 
 /* ---------- buttons and inputs ---------- */
 .btn {
@@ -170,7 +170,7 @@ textarea.input { resize: vertical; }
 .tb__btn:hover { background: var(--bg); border-color: var(--rule); color: var(--fg); }
 .tb__btn[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
 .tb__b { font-weight: 700; }
-.tb__i { font-style: italic; }
+.tb__i { font-style: italic; } /* the italic button shows what it does */
 .tb__s { text-decoration: line-through; }
 .tb__mono { font: 0.76rem/1 var(--mono); }
 .tb__danger { color: var(--danger); }
@@ -178,7 +178,7 @@ textarea.input { resize: vertical; }
 
 .ed .tiptap { min-height: 55vh; padding: 1.4rem 1.6rem 3rem; outline: none; }
 .ed--note .tiptap { min-height: 4.5rem; padding: 0.8rem 1rem; }
-.tiptap p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--muted); opacity: 0.7; float: left; height: 0; pointer-events: none; font-style: italic; }
+.tiptap p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--muted); opacity: 0.7; float: left; height: 0; pointer-events: none; }
 .tiptap .selectednode, .tiptap .ProseMirror-selectednode { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 4px; }
 .tiptap .ProseMirror-gapcursor::after { border-top-color: var(--fg); }
 
@@ -193,8 +193,8 @@ textarea.input { resize: vertical; }
 .prose ul, .prose ol { padding-left: 1.4rem; }
 .prose li + li { margin-top: 0.3em; }
 .prose li > p { margin: 0; }
-.prose blockquote { margin-left: 0; margin-right: 0; padding-left: 1.1rem; border-left: 2px solid var(--rule); color: var(--ink-2); font-style: italic; }
-.prose aside { margin-left: 1.4rem; padding: 0.15rem 0 0.15rem 0.9rem; border-left: 1px dashed var(--rule); color: var(--muted); font-style: italic; font-size: 0.95em; }
+.prose blockquote { margin-left: 0; margin-right: 0; padding-left: 1.1rem; border-left: 2px solid var(--rule); color: var(--ink-2); }
+.prose aside { margin-left: 1.4rem; padding: 0.15rem 0 0.15rem 0.9rem; border-left: 1px dashed var(--rule); color: var(--muted); font-size: 0.95em; }
 .prose aside::before { content: 'Side note'; display: block; font: 500 0.64rem/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; font-style: normal; opacity: 0.8; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2em auto; width: 40%; }
 .prose code { font-size: 0.86em; padding: 0.08em 0.3em; border-radius: 4px; background: var(--chip); }
@@ -203,7 +203,7 @@ textarea.input { resize: vertical; }
 .prose a { color: inherit; }
 .prose img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
 .prose figure { margin-left: 0; margin-right: 0; }
-.prose figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); font-style: italic; text-align: center; }
+.prose figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; display: block; overflow-x: auto; }
 .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.7rem; text-align: left; vertical-align: top; }
 .prose th { font-weight: 600; border-bottom-color: var(--fg); }
@@ -223,7 +223,7 @@ textarea.input { resize: vertical; }
 .nv__stage { cursor: default; }
 .nv--diagram .nv__stage { padding: 0.6rem; border: 1px dashed transparent; border-radius: 6px; cursor: pointer; }
 .nv--diagram .nv__stage:hover { border-color: var(--rule); }
-.nv__empty { text-align: center; color: var(--muted); font-style: italic; padding: 2rem; }
+.nv__empty { text-align: center; color: var(--muted); padding: 2rem; }
 figcaption.is-empty::before { content: attr(data-placeholder); color: var(--muted); opacity: 0.6; pointer-events: none; }
 .nv--code { border: 1px solid var(--rule); border-radius: 6px; background: var(--soft); }
 .nv--code .nv__bar { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--rule); justify-content: flex-end; }
@@ -231,14 +231,14 @@ figcaption.is-empty::before { content: attr(data-placeholder); color: var(--mute
 .nv__lang { border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--fg); font: 0.72rem var(--mono); padding: 0.15rem 0.3rem; }
 
 /* highlight.js tokens, quiet and theme-aware */
-.hljs-comment, .hljs-quote { color: var(--muted); font-style: italic; }
+.hljs-comment, .hljs-quote { color: var(--muted); }
 .hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-type, .hljs-doctag { color: #8a3ffc; }
 .hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute, .hljs-template-tag { color: #1a7f37; }
 .hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #b35900; }
 .hljs-title, .hljs-section, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #0b62b5; }
 .hljs-attr, .hljs-variable, .hljs-params, .hljs-property { color: #9a3412; }
 .hljs-meta, .hljs-deletion { color: #b3261e; }
-.hljs-emphasis { font-style: italic; }
+.hljs-emphasis { }
 .hljs-strong { font-weight: 600; }
 :root.dark .hljs-keyword, :root.dark .hljs-selector-tag, :root.dark .hljs-built_in, :root.dark .hljs-type, :root.dark .hljs-doctag { color: #c4a7ff; }
 :root.dark .hljs-string, :root.dark .hljs-regexp, :root.dark .hljs-addition, :root.dark .hljs-attribute, :root.dark .hljs-template-tag { color: #8fd694; }
@@ -314,7 +314,7 @@ figcaption.is-empty::before { content: attr(data-placeholder); color: var(--mute
 .pv { width: 100%; min-width: 0; max-width: 42rem; margin: 0 auto; padding: 0.5rem 0 2rem; }
 .pv__meta { margin: 0 0 0.4rem; font-size: 0.76rem; color: var(--muted); }
 .pv__title { margin: 0 0 0.6rem; font-size: 2.4rem; font-weight: 400; line-height: 1.12; }
-.pv__sum { margin: 0 0 1.4rem; font-size: 1.2rem; color: var(--muted); font-style: italic; }
+.pv__sum { margin: 0 0 1.4rem; font-size: 1.2rem; color: var(--muted); }
 .pv__cover { width: 100%; border-radius: 6px; margin-bottom: 1.4rem; }
 
 .toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 100; display: grid; gap: 0.5rem; justify-items: end; pointer-events: none; }

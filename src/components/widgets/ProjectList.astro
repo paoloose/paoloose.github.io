@@ -2,7 +2,7 @@
 /**
  * Projects in the style of the old homepage: name, description, language tags.
  * Props: limit (default all), pinnedOnly, offset.
- * Hooks: .w-plist, .w-plist__item, .w-plist__name, .w-plist__year, .w-plist__blurb, .w-plist__tags, .w-plist__tag, .w-plist__stars, .w-plist__badge, .w-plist__home
+ * Hooks: .w-plist, .w-plist__item, .w-plist__name, .w-plist__body, .w-plist__year, .w-plist__blurb, .w-plist__tags, .w-plist__tag, .w-plist__stars, .w-plist__badge, .w-plist__home
  */
 import { getProjects, type Project } from '../../lib/projects';
 import Icon from '../Icon.astro';
@@ -23,13 +23,15 @@ const list = all.slice(offset, offset + limit);
           <time class="w-plist__year" datetime={p.created}>{p.created.slice(0, 4)}</time>
         </span>
       </div>
-      {p.blurb && <p class="w-plist__blurb">{p.blurb}</p>}
-      {p.languages.length > 0 && (
-        <ul class="w-plist__tags" aria-label="Languages">
-          {p.languages.slice(0, maxTags).map((l) => <li class="w-plist__tag">{l}</li>)}
-          {p.languages.length > maxTags && <li class="w-plist__tag is-more" title={p.languages.slice(maxTags).join(', ')}>+{p.languages.length - maxTags}</li>}
-        </ul>
-      )}
+      <div class="w-plist__body">
+        {p.blurb && <p class="w-plist__blurb">{p.blurb}</p>}
+        {p.languages.length > 0 && (
+          <ul class="w-plist__tags" aria-label="Languages">
+            {p.languages.slice(0, maxTags).map((l) => <li class="w-plist__tag">{l}</li>)}
+            {p.languages.length > maxTags && <li class="w-plist__tag is-more" title={p.languages.slice(maxTags).join(', ')}>+{p.languages.length - maxTags}</li>}
+          </ul>
+        )}
+      </div>
       {p.homepage && <a class="w-plist__home" href={p.homepage} rel="noopener">{p.homepage.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>}
     </li>
   ))}
