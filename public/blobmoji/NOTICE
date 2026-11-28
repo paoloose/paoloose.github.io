@@ -1,0 +1,8 @@
+Blobmoji emoji artwork
+
+The SVG files in this directory (emoji_u*.svg) come unmodified from Blobmoji,
+https://github.com/C1710/blobmoji (svg/ directory), a fork of Noto Emoji that
+restores the blob style. They are licensed under the Apache License, Version 2.0;
+see LICENSE in this directory. Copyright the Blobmoji and Noto Emoji authors.
+
+Used by the "Turtle run" game on the homepage (src/components/widgets/TurtleRun.astro).

@@ -1,231 +1,734 @@
 ---
 /**
- * Chrome-dino-style runner starring the turtle.
- * Theme it with CSS vars on .w-run: --run-ink, --run-bg, --run-outline (turtle outline on dark bgs), --run-font.
+ * Turtle run: a small endless runner starring the Blobmoji turtle.
+ * Art is Blobmoji (Apache 2.0, see public/blobmoji/NOTICE), pre-rasterized to offscreen canvases.
+ * Follows the site theme (html.dark = night, otherwise day) and reacts to `themechange`.
+ * Theme hooks on .w-run: --run-ink (text), --run-font (mono HUD font), --run-serif (card titles).
  */
 ---
 <div class="w-run">
   <canvas
     class="w-run__canvas"
-    width="480"
-    height="130"
     tabindex="0"
     role="application"
-    aria-label="Turtle runner game. Click or focus it, then press space or up to jump, and down to hide in your shell."
+    aria-label="Turtle run, a small game. Focus it, then press space, up or W to jump; hold to jump higher. Tapping works too."
   ></canvas>
   <p class="w-run__help">
-    <kbd>Space</kbd> to jump · <kbd>↓</kbd> to hide in the shell · tapping works too
+    <kbd>Space</kbd> to jump, hold to go higher · <kbd>↓</kbd> to drop fast · tapping works too
   </p>
-  <noscript><p class="w-run__help">The turtle needs JavaScript to run. It's a slow turtle anyway.</p></noscript>
+  <p class="w-run__sr" aria-live="polite"></p>
+  <noscript><p class="w-run__help">The turtle needs JavaScript to run.</p></noscript>
 </div>
 
 <script>
-  import { drawTurtle, drawPixels, TURTLE_COLORS, type TurtleFrame } from '../../lib/turtle';
+  const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const SRC = {
+    turtle: 'mascot/turtle.svg',
+    snail: 'blobmoji/emoji_u1f40c.svg',
+    lady: 'blobmoji/emoji_u1f41e.svg',
+    ant: 'blobmoji/emoji_u1f41c.svg',
+    mushroom: 'blobmoji/emoji_u1f344.svg',
+    cactus: 'blobmoji/emoji_u1f335.svg',
+    butterfly: 'blobmoji/emoji_u1f98b.svg',
+    cloud: 'blobmoji/emoji_u2601.svg',
+    sun: 'blobmoji/emoji_u2600.svg',
+    moon: 'blobmoji/emoji_u1f319.svg',
+    star: 'blobmoji/emoji_u2b50.svg',
+    sparkles: 'blobmoji/emoji_u2728.svg',
+    sprout: 'blobmoji/emoji_u1f331.svg',
+    herb: 'blobmoji/emoji_u1f33f.svg',
+    clover: 'blobmoji/emoji_u1f340.svg',
+    blossom: 'blobmoji/emoji_u1f33c.svg',
+    rice: 'blobmoji/emoji_u1f33e.svg',
+    tulip: 'blobmoji/emoji_u1f337.svg',
+    tree: 'blobmoji/emoji_u1f333.svg',
+    pine: 'blobmoji/emoji_u1f332.svg',
+  } as const;
+  type Name = keyof typeof SRC;
+  interface BB { x1: number; y1: number; x2: number; y2: number }
 
-  const H = 130, GROUND = 112, PX = 2;
+  // ---------- assets: load once, measure, rasterize per pixel size ----------
+  const imgs = {} as Record<Name, HTMLImageElement>;
+  const boxes = {} as Record<Name, BB>;
+  const sprites = new Map<string, HTMLCanvasElement>();
+
+  function measure(img: HTMLImageElement): BB {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const x = c.getContext('2d', { willReadFrequently: true })!;
+    x.drawImage(img, 0, 0, 128, 128);
+    const d = x.getImageData(0, 0, 128, 128).data;
+    let x1 = 128, y1 = 128, x2 = 0, y2 = 0;
+    for (let j = 0; j < 128; j++) for (let i = 0; i < 128; i++) {
+      if (d[(j * 128 + i) * 4 + 3]! > 40) { if (i < x1) x1 = i; if (i > x2) x2 = i; if (j < y1) y1 = j; if (j > y2) y2 = j; }
+    }
+    return x2 < x1 ? { x1: 0, y1: 0, x2: 1, y2: 1 } : { x1: x1 / 128, y1: y1 / 128, x2: (x2 + 1) / 128, y2: (y2 + 1) / 128 };
+  }
+
+  const ready = Promise.all((Object.keys(SRC) as Name[]).map(async (n) => {
+    const img = new Image();
+    img.src = BASE + SRC[n];
+    await img.decode();
+    imgs[n] = img;
+    boxes[n] = measure(img);
+  }));
+
+  function bbox(n: Name, flip: boolean): BB {
+    const b = boxes[n];
+    return flip ? { x1: 1 - b.x2, y1: b.y1, x2: 1 - b.x1, y2: b.y2 } : b;
+  }
+
+  /** The emoji drawn once at its on-screen pixel size (optionally mirrored or tinted), then reused every frame. */
+  function sprite(n: Name, px: number, flip = false, tint = ''): HTMLCanvasElement {
+    px = Math.max(2, Math.round(px));
+    const key = `${n}|${px}|${+flip}|${tint}`;
+    let c = sprites.get(key);
+    if (c) return c;
+    c = document.createElement('canvas');
+    c.width = c.height = px;
+    const x = c.getContext('2d')!;
+    x.imageSmoothingQuality = 'high';
+    if (flip) { x.translate(px, 0); x.scale(-1, 1); }
+    x.drawImage(imgs[n], 0, 0, px, px);
+    if (tint) {
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.globalCompositeOperation = 'source-atop';
+      x.fillStyle = tint;
+      x.fillRect(0, 0, px, px);
+    }
+    sprites.set(key, c);
+    return c;
+  }
+
+  // ---------- palette: day and night, blended so theme changes fade ----------
+  type RGB = [number, number, number];
+  const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const PAL = {
+    skyTop: ['#e8efea', '#0e1216'], skyBot: ['#fbf8f1', '#161718'],
+    glow: ['#fff3cf', '#2a3140'],
+    far: ['#e1e8d8', '#1b2220'], mid: ['#d0dcbf', '#1f2923'], near: ['#bccfa3', '#253228'],
+    grass: ['#a5c086', '#2c3e2d'], grassHi: ['#c2d6a4', '#3b5039'],
+    soil: ['#efe8da', '#1b1a18'], speck: ['#dfd4bf', '#2b2925'], dust: ['#d8cbb1', '#4a463e'],
+  } as const;
+  type Key = keyof typeof PAL;
+  const PALRGB = Object.fromEntries(Object.entries(PAL).map(([k, [a, b]]) => [k, [hex(a), hex(b)]])) as Record<Key, [RGB, RGB]>;
+  function colors(t: number) {
+    const o = {} as Record<Key, string>;
+    for (const k in PALRGB) {
+      const [a, b] = PALRGB[k as Key];
+      o[k as Key] = `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)},${Math.round(a[1] + (b[1] - a[1]) * t)},${Math.round(a[2] + (b[2] - a[2]) * t)})`;
+    }
+    return o;
+  }
+
+  function rng(seed: number) {
+    return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+  const easeOutBack = (t: number) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+
+  // ---------- tuning ----------
+  const CANVAS_H = 190;          // css px, also reserved in CSS so nothing shifts
+  const GROUND_FROM_BOTTOM = 32;
+  const JUMP_V = 610;            // px/s
+  const G_HOLD = 2050, G_CUT = 6200, G_FALL = 3300, G_FAST = 9500, MAX_FALL = 1200;
+  const COYOTE = 0.09, BUFFER = 0.13;
   const HI_KEY = 'paoloose:turtle-run:hi';
 
-  // obstacles, pixel art. b = body, d = dark, w = wing
-  const BUG = ['..d..d..', '...dd...', '.bbbbbb.', 'dbbbbbbd', '.bbbbbb.', 'd.d..d.d'];
-  const SEMI = ['.bb.', 'bbbb', 'bbbb', '.bb.', '....', '....', '.bb.', 'bbbb', 'bbbb', '.bbb', '..bb', '.bb.', 'bb..'];
-  const MOTH_A = ['w.....w', 'ww...ww', 'wwbbbww', '.wbbbw.', '..bdb..'];
-  const MOTH_B = ['.......', '..bbb..', 'wwbbbww', 'wwwbwww', 'w.bdb.w'];
+  interface ObDef { n: Name; size: number; inset: number; fly?: number; vx?: number; flap?: boolean; min: number }
+  const OBS: Record<string, ObDef> = {
+    snail: { n: 'snail', size: 34, inset: 0.2, vx: 26, min: 0 },
+    lady: { n: 'lady', size: 30, inset: 0.22, min: 0 },
+    ant: { n: 'ant', size: 30, inset: 0.24, vx: 40, min: 0 },
+    mushroom: { n: 'mushroom', size: 36, inset: 0.2, min: 60 },
+    cactus: { n: 'cactus', size: 54, inset: 0.24, min: 160 },
+    lowfly: { n: 'butterfly', size: 30, inset: 0.26, fly: 22, flap: true, min: 320 },
+    highfly: { n: 'butterfly', size: 30, inset: 0.26, fly: 66, flap: true, min: 420 },
+  };
+  interface Ob { d: ObDef; x: number; t: number; w: number; h: number }
+  interface Part { kind: 'dust' | 'spark' | 'star'; x: number; y: number; vx: number; vy: number; life: number; max: number; r: number; rot: number; vr: number }
+  interface Pop { text: string; x: number; y: number; t: number; color: 'green' | 'fg'; size: number }
 
-  type Kind = 'bug' | 'semi' | 'semi2' | 'moth';
-  interface Ob { kind: Kind; x: number; y: number; w: number; h: number }
+  const reducedQ = matchMedia('(prefers-reduced-motion: reduce)');
 
-  for (const root of document.querySelectorAll<HTMLElement>('.w-run')) {
+  function mount(root: HTMLElement) {
     const canvas = root.querySelector('canvas')!;
-    // logical width follows the box so the pixels don't shrink to dust on phones
-    const W = Math.round(Math.min(480, Math.max(300, root.clientWidth || 480)));
-    canvas.width = W;
-    canvas.style.aspectRatio = `${W} / ${H}`;
+    const live = root.querySelector<HTMLElement>('.w-run__sr');
     const ctx = canvas.getContext('2d')!;
-    ctx.imageSmoothingEnabled = false;
+    let W = 560, H = CANVAS_H, G = H - GROUND_FROM_BOTTOM, dpr = 1;
+    let loaded = false;
+    let reduced = reducedQ.matches;
+    reducedQ.addEventListener?.('change', () => { reduced = reducedQ.matches; });
 
-    const css = () => {
+    // theme
+    const isDark = () => document.documentElement.classList.contains('dark');
+    let nightT = isDark() ? 1 : 0, night = nightT;
+    const onTheme = () => { readCss(); nightT = isDark() ? 1 : 0; if (reduced) night = nightT; draw(); kick(); };
+    document.addEventListener('themechange', onTheme);
+    new MutationObserver(onTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    let css = { fg: '#141414', muted: '#635d5d', rule: '#d6d6d6', bg: '#fdfcf9', green: '#239a3b', mono: 'monospace', serif: 'Georgia, serif' };
+    function readCss() {
       const s = getComputedStyle(root);
       const v = (n: string, d: string) => s.getPropertyValue(n).trim() || d;
-      return { ink: v('--run-ink', s.color), bg: v('--run-bg', 'transparent'), outline: v('--run-outline', TURTLE_COLORS.K!), font: v('--run-font', 'monospace') };
-    };
-    let theme = css();
-    let colors = { ...TURTLE_COLORS, K: theme.outline };
-    new MutationObserver(() => { theme = css(); colors = { ...TURTLE_COLORS, K: theme.outline }; if (state !== 'run') draw(); })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+      css = {
+        fg: v('--run-ink', v('--fg', s.color)), muted: v('--muted', s.color), rule: v('--rule', '#d6d6d6'), bg: v('--bg', '#fdfcf9'),
+        green: v('--green', '#239a3b'), mono: v('--run-font', v('--mono', 'monospace')), serif: v('--run-serif', v('--serif', 'Georgia, serif')),
+      };
+    }
 
-    let state: 'idle' | 'run' | 'over' = 'idle';
-    let y = 0, vy = 0, ducking = false, holding = false;
-    let speed = 0, dist = 0, score = 0, frame = 0, spawnIn = 0, night = false;
-    let obs: Ob[] = [];
-    let pebbles = Array.from({ length: 14 }, (_, i) => ({ x: i * 37 + Math.random() * 20, w: Math.random() < 0.3 ? 4 : 2 }));
-    let hi = Number(localStorage.getItem(HI_KEY) || 0);
-    let visible = true, last = 0, raf = 0;
+    // world scenery (seeded so it always looks the same)
+    const R = rng(7);
+    const TILE = 1500;
+    const hills = [0.06, 0.16, 0.34].map((speed, li) => ({
+      speed,
+      bumps: Array.from({ length: [6, 8, 11][li]! }, (_, i) => ({
+        x: (i / [6, 8, 11][li]!) * TILE + R() * 60, w: [260, 190, 130][li]! * (0.75 + R() * 0.6), h: [74, 50, 26][li]! * (0.7 + R() * 0.5),
+      })),
+    }));
+    const trees = Array.from({ length: 5 }, () => ({ x: R() * TILE, n: (R() < 0.5 ? 'tree' : 'pine') as Name, s: 15 + R() * 6 }));
+    const PLANTS: Name[] = ['sprout', 'herb', 'clover', 'blossom', 'rice', 'tulip', 'sprout', 'herb'];
+    const plants: { x: number; n: Name; s: number }[] = [];
+    for (let x = 20; x < TILE; x += 50 + R() * 120) plants.push({ x, n: PLANTS[Math.floor(R() * PLANTS.length)]!, s: [14, 17, 20][Math.floor(R() * 3)]! });
+    const pebbles = Array.from({ length: 34 }, () => ({ x: R() * TILE, d: R(), rx: 1.2 + R() * 2.4 }));
+    const clouds = Array.from({ length: 5 }, (_, i) => ({ x: (i / 5) * 900 + R() * 120, y: 12 + R() * 48, s: 30 + R() * 26 }));
+    const stars = Array.from({ length: 34 }, () => ({ x: R(), y: R() * 0.62, r: 0.5 + R() * 0.9, p: R() * 6.28 }));
+    const bigStars = Array.from({ length: 3 }, (_, i) => ({ x: 0.15 + i * 0.3 + R() * 0.12, y: 0.12 + R() * 0.3, s: 8 + R() * 3, p: R() * 6.28 }));
 
-    const turtleBox = () => ducking && y === 0
-      ? { x: 26, y: GROUND - 14, w: 30, h: 14 }
-      : { x: 28, y: GROUND - 18 - y, w: 36, h: 18 };
+    // game state
+    let state: 'idle' | 'run' | 'over' | 'paused' = 'idle';
+    let y = 0, vy = 0, grounded = true, holding = false, fastFall = false, coyote = 0, buffer = 0, airT = 0;
+    let sq = 0, sqv = 0;               // squash: >0 wide and short, <0 tall and thin
+    let rot = 0, deathT = 0, deadY = 0, deadVy = 0;
+    let speed = 0, runT = 0, dist = 0, score = 0, nextSpawn = 0, scroll = 0, clock = 0;
+    let obs: Ob[] = [], parts: Part[] = [], pops: Pop[] = [];
+    let shake = 0, hudPulse = 0, beatBest = false, dustT = 0, lastMilestone = 0;
+    let hi = 0;
+    try { hi = Number(localStorage.getItem(HI_KEY)) || 0; } catch { /* storage blocked */ }
+    let startHi = hi;
+    let visible = true, raf = 0, last = 0, lastDraw = 0;
+
+    const PLAYER_SIZE = 54;
+    const px = () => clamp(W * 0.13, 46, 92);
+    const scaleW = () => clamp(W / 600, 0.8, 1.06);
 
     function reset() {
-      y = 0; vy = 0; speed = 260; dist = 0; score = 0; obs = []; spawnIn = 0.6; night = false;
+      y = 0; vy = 0; grounded = true; holding = false; fastFall = false; coyote = 0; buffer = 0;
+      sq = 0; sqv = 0; rot = 0; deathT = 0; runT = 0; dist = 0; score = 0; obs = []; pops = [];
+      nextSpawn = W * 0.75; beatBest = false; lastMilestone = 0; startHi = hi; hudPulse = 0;
+      speed = 390 * scaleW();
     }
 
-    function jump() {
-      if (state !== 'run') { start(); return; }
-      if (y === 0) { vy = 470; holding = true; }
+    function start() { reset(); state = 'run'; kick(); }
+
+    function press() {
+      if (!loaded) return;
+      if (state === 'idle' || (state === 'over' && deathT > 0.45)) return start();
+      if (state === 'paused') { state = 'run'; holding = false; return kick(); }
+      if (state === 'run') { holding = true; buffer = BUFFER; }
+    }
+    function release() { holding = false; }
+
+    function pause() { if (state === 'run') { state = 'paused'; holding = false; draw(); } }
+
+    // ---------- particles & popups ----------
+    function puff(x: number, yy: number, n: number, spread = 1, up = 1) {
+      if (reduced) n = Math.ceil(n / 3);
+      for (let i = 0; i < n; i++) {
+        const max = 0.35 + Math.random() * 0.3;
+        parts.push({ kind: 'dust', x: x + (Math.random() - 0.5) * 10 * spread, y: yy, vx: (Math.random() - 0.5) * 90 * spread - speed * 0.25, vy: -Math.random() * 55 * up, life: max, max, r: 2 + Math.random() * 3, rot: 0, vr: 0 });
+      }
+    }
+    function burst(kind: 'spark' | 'star', x: number, yy: number, n: number) {
+      if (reduced) n = Math.ceil(n / 2);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.5, v = 70 + Math.random() * 70;
+        const max = 0.7 + Math.random() * 0.4;
+        parts.push({ kind, x, y: yy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: max, max, r: kind === 'spark' ? 13 + Math.random() * 5 : 9 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 6 });
+      }
+    }
+    function popup(text: string, x: number, yy: number, color: Pop['color'] = 'green', size = 15) { pops.push({ text, x, y: yy, t: 0, color, size }); }
+
+    // ---------- simulation ----------
+    function jumpNow() {
+      vy = JUMP_V; grounded = false; coyote = 0; buffer = 0; airT = 0; fastFall = false;
+      sq = -0.24; sqv = 0;
+      puff(px() - 6, G, 5, 0.8, 0.6);
     }
 
-    function start() {
-      reset();
-      state = 'run';
-      last = performance.now();
-      loop(last);
+    function land(impact: number) {
+      grounded = true; y = 0; vy = 0;
+      sq = clamp(impact / 2600, 0.12, 0.3); sqv = 0;
+      puff(px(), G, 4 + Math.round(impact / 400), 1.2, 0.8);
     }
 
     function spawn() {
-      const r = Math.random();
-      let o: Ob;
-      if (score > 250 && r < 0.22) o = { kind: 'moth', x: W + 10, y: GROUND - 34 - (Math.random() < 0.5 ? 0 : 6), w: 14, h: 10 };
-      else if (r < 0.55) o = { kind: 'bug', x: W + 10, y: GROUND - 12, w: 16, h: 12 };
-      else if (r < 0.85 || score < 150) o = { kind: 'semi', x: W + 10, y: GROUND - 26, w: 8, h: 26 };
-      else o = { kind: 'semi2', x: W + 10, y: GROUND - 26, w: 20, h: 26 };
-      obs.push(o);
-      const gap = 0.75 + Math.random() * 0.9;
-      spawnIn = Math.max(0.55, gap * (300 / speed) * 1.4);
+      const sc = score;
+      const pool: string[] = Object.keys(OBS).filter((k) => sc >= OBS[k]!.min);
+      let k = pool[Math.floor(Math.random() * pool.length)]!;
+      if (k === 'highfly' && Math.random() < 0.5) k = 'lowfly';
+      const d = OBS[k]!;
+      const add = (def: ObDef, dx: number) => {
+        const b = boxes[def.n];
+        obs.push({ d: def, x: W + 30 + dx, t: Math.random() * 6, w: (b.x2 - b.x1) * def.size, h: (b.y2 - b.y1) * def.size });
+      };
+      let extra = 0;
+      add(d, 0);
+      // later on, sometimes a pair: two small critters close together, or two cacti
+      if (sc > 260 && !d.fly && Math.random() < 0.28) {
+        const small = ['snail', 'lady', 'ant', 'mushroom'];
+        const d2 = OBS[d.n === 'cactus' ? 'cactus' : small[Math.floor(Math.random() * small.length)]!]!;
+        const dx = d.n === 'cactus' ? 30 : 34;
+        add(d2, dx); extra = dx;
+      }
+      const diff = clamp(runT / 90, 0, 1);
+      const gapT = Math.max(0.68, 0.82 + Math.random() * (0.85 - diff * 0.3) - diff * 0.12);
+      nextSpawn = speed * gapT + extra + (d.fly ? 40 : 0) + (d.n === 'cactus' ? 20 : 0);
     }
 
-    function update(dt: number) {
-      frame += dt;
-      speed = Math.min(620, speed + dt * 9);
-      dist += speed * dt;
-      score = Math.floor(dist / 12);
-      const wasNight = night;
-      night = Math.floor(score / 700) % 2 === 1;
-      if (night !== wasNight) root.classList.toggle('is-night', night);
-
-      // physics: hold for a higher jump
-      if (y > 0 || vy > 0) {
-        const g = holding && vy > 0 ? 1250 : 2300;
-        vy -= g * dt;
-        y = Math.max(0, y + vy * dt);
-        if (y === 0) vy = 0;
-      }
-
-      spawnIn -= dt;
-      if (spawnIn <= 0) spawn();
-      for (const o of obs) o.x -= speed * dt;
-      obs = obs.filter((o) => o.x + o.w > -10);
-      for (const p of pebbles) { p.x -= speed * dt; if (p.x < -5) p.x += W + 20; }
-
-      const t = turtleBox();
+    function hitTest(): boolean {
+      const b = bbox('turtle', true), s = PLAYER_SIZE;
+      const tw = (b.x2 - b.x1) * s, th = (b.y2 - b.y1) * s;
+      const sx = 1 + sq, sy = 1 - sq;
+      const L = px() - tw * sx * 0.5 + tw * 0.2, Rr = px() + tw * sx * 0.5 - tw * 0.16;
+      const bottom = G - y - 2, top = G - y - th * sy + th * 0.26;
       for (const o of obs) {
-        const inset = 3;
-        if (t.x + inset < o.x + o.w && t.x + t.w - inset > o.x && t.y + inset < o.y + o.h && t.y + t.h > o.y + 2) {
-          gameOver();
-          return;
-        }
+        const ins = o.d.inset;
+        const ob = o.d.fly ? G - o.d.fly + o.h / 2 + Math.sin(o.t * 3) * 6 : G + 2;
+        const ol = o.x - o.w / 2 + o.w * ins, or = o.x + o.w / 2 - o.w * ins;
+        const ot = ob - o.h + o.h * ins, obb = ob - o.h * ins * 0.4;
+        if (L < or && Rr > ol && top < obb && bottom > ot) return true;
       }
+      return false;
     }
 
-    function gameOver() {
-      state = 'over';
-      if (score > hi) { hi = score; localStorage.setItem(HI_KEY, String(hi)); }
-      root.classList.remove('is-night');
-      draw();
+    function die() {
+      state = 'over'; deathT = 0; deadY = y; deadVy = 330; holding = false;
+      if (!reduced) shake = 0.28;
+      puff(px(), G - y - 18, 10, 1.6, 1.4);
+      burst('star', px(), G - y - 26, 5);
+      if (score > hi) hi = score;
+      try { if (hi > startHi) localStorage.setItem(HI_KEY, String(hi)); } catch { /* storage blocked */ }
+      if (live) live.textContent = `Game over. Score ${score}${hi > startHi && startHi > 0 ? ', a new best' : `, best ${hi}`}.`;
     }
 
-    function text(s: string, x: number, yy: number, align: CanvasTextAlign = 'left', size = 12) {
-      ctx.font = `${size}px ${theme.font}`;
-      ctx.textAlign = align;
-      ctx.fillStyle = theme.ink;
-      ctx.fillText(s, x, yy);
+    function step(dt: number) {
+      clock += dt;
+      if (night !== nightT) night = Math.abs(nightT - night) < 0.01 ? nightT : night + (nightT - night) * Math.min(1, dt * 3.5);
+      // clouds drift a little even when the game is idle
+      const drift = reduced && state !== 'run' ? 0 : 7 * dt + (state === 'run' ? speed * 0.05 * dt : 0);
+      for (const c of clouds) { c.x -= drift * (c.s / 45); if (c.x < -c.s * 1.2) { c.x = W + c.s + Math.random() * 120; c.y = 12 + Math.random() * 48; } }
+
+      // squash spring
+      sqv += (-260 * sq - 18 * sqv) * dt; sq += sqv * dt;
+      if (Math.abs(sq) < 0.001 && Math.abs(sqv) < 0.01) { sq = 0; sqv = 0; }
+
+      if (state === 'run') {
+        runT += dt;
+        speed = (390 + 460 * (1 - Math.exp(-runT / 65))) * scaleW();
+        const dx = speed * dt;
+        dist += dx; scroll += dx;
+        score = Math.floor(dist / scaleW() / 11);
+
+        // jump: buffered presses fire on landing, coyote time forgives late presses
+        coyote = grounded ? COYOTE : Math.max(0, coyote - dt);
+        if (buffer > 0) { if (grounded || coyote > 0) jumpNow(); else buffer -= dt; }
+        if (!grounded) {
+          airT += dt;
+          const g = vy > 0 ? (holding ? G_HOLD : G_CUT) : (fastFall ? G_FAST : G_FALL);
+          vy = Math.max(-MAX_FALL, vy - g * dt);
+          y += vy * dt;
+          if (y <= 0) land(-vy);
+        }
+
+        // running dust
+        dustT -= dt;
+        if (grounded && dustT <= 0 && !reduced) { dustT = 0.09 + Math.random() * 0.08; puff(px() - 14, G, 1, 0.4, 0.4); }
+
+        // obstacles
+        nextSpawn -= dx;
+        if (nextSpawn <= 0) spawn();
+        for (const o of obs) { o.x -= dx + (o.d.vx ?? 0) * dt; o.t += dt; }
+        obs = obs.filter((o) => o.x > -60);
+
+        // milestones
+        const m = Math.floor(score / 100) * 100;
+        if (m > lastMilestone) { lastMilestone = m; hudPulse = 1; popup(String(m), W / 2, G * 0.42, 'green', 22); }
+        if (!beatBest && startHi > 0 && score > startHi) {
+          beatBest = true;
+          burst('spark', px(), G - y - 30, 7);
+          popup('new best!', px() + 10, G - y - 70, 'green', 16);
+        }
+        if (hitTest()) die();
+      } else if (state === 'over') {
+        deathT += dt;
+        // flip onto the shell with a little hop
+        rot = Math.min(Math.PI, rot + dt * 11);
+        if (deadY > 0 || deadVy > 0) {
+          deadVy -= 2600 * dt; deadY = Math.max(0, deadY + deadVy * dt);
+          if (deadY === 0) { if (deadVy < -250) { puff(px(), G, 4, 1, 0.6); sq = 0.2; } deadVy = 0; }
+        }
+      } else if (state === 'idle') {
+        scroll += reduced ? 0 : 10 * dt;
+      }
+
+      hudPulse = Math.max(0, hudPulse - dt * 3);
+      shake = Math.max(0, shake - dt);
+      for (const p of parts) {
+        p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        if (p.kind === 'dust') { p.vx *= 1 - 3 * dt; p.vy *= 1 - 3 * dt; p.vy -= 10 * dt; } else { p.vy += 260 * dt; p.vx *= 1 - 1.5 * dt; }
+      }
+      parts = parts.filter((p) => p.life > 0);
+      for (const p of pops) p.t += dt;
+      pops = pops.filter((p) => p.t < 1.2);
+    }
+
+    // ---------- drawing ----------
+    function put(n: Name, size: number, x: number, by: number, o: { flip?: boolean; sx?: number; sy?: number; rot?: number; alpha?: number; tint?: string; center?: boolean } = {}) {
+      const b = bbox(n, !!o.flip);
+      const c = sprite(n, size * dpr, o.flip, o.tint);
+      ctx.save();
+      ctx.translate(x, by);
+      if (o.rot) ctx.rotate(o.rot);
+      if (o.sx || o.sy) ctx.scale(o.sx ?? 1, o.sy ?? 1);
+      if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
+      const ax = ((b.x1 + b.x2) / 2) * size, ay = (o.center ? (b.y1 + b.y2) / 2 : b.y2) * size;
+      ctx.drawImage(c, -ax, -ay, size, size);
+      ctx.restore();
+    }
+
+    const wrap = (x: number, span: number) => ((x % span) + span) % span;
+
+    function shadow(x: number, w: number, a: number) {
+      ctx.fillStyle = `rgba(0,0,0,${(0.1 + night * 0.18) * a})`;
+      ctx.beginPath(); ctx.ellipse(x, G + 3, w, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function card(title: string, lines: { text: string; font: string; color: string }[], t: number) {
+      const k = reduced ? 1 : clamp(t, 0, 1);
+      if (k <= 0) return;
+      const s = reduced ? 1 : 0.94 + 0.06 * easeOutBack(k);
+      const cw = Math.min(300, W - 40), ch = 34 + 24 * lines.length + 24;
+      const cx = W / 2, cy = Math.min((G - 6) / 2 + 4, 12 + ch / 2);
+      ctx.save();
+      ctx.globalAlpha = k;
+      ctx.translate(cx, cy); ctx.scale(s, s);
+      ctx.shadowColor = night > 0.5 ? 'rgba(0,0,0,0.45)' : 'rgba(60,50,30,0.12)';
+      ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+      ctx.fillStyle = css.bg;
+      ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 12); ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = css.rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(-cw / 2 + 0.5, -ch / 2 + 0.5, cw - 1, ch - 1, 12); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = css.fg;
+      ctx.font = `600 23px ${css.serif}`;
+      ctx.fillText(title, 0, -ch / 2 + 36);
+      lines.forEach((l, i) => { ctx.font = l.font; ctx.fillStyle = l.color; ctx.fillText(l.text, 0, -ch / 2 + 36 + 26 + i * 23); });
+      ctx.restore();
     }
 
     function draw() {
+      if (!loaded) return;
+      const C = colors(night);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      if (theme.bg !== 'transparent') { ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H); }
-      ctx.fillStyle = theme.ink;
-      // ground
-      ctx.fillRect(0, GROUND, W, 2);
-      for (const p of pebbles) ctx.fillRect(Math.round(p.x), GROUND + 6 + (p.w > 2 ? 2 : 0), p.w, 2);
+      ctx.save();
+      if (shake > 0) { const m = (shake / 0.28) * 4; ctx.translate((Math.random() - 0.5) * m, (Math.random() - 0.5) * m); }
+
+      // sky
+      const sky = ctx.createLinearGradient(0, 0, 0, G);
+      sky.addColorStop(0, C.skyTop); sky.addColorStop(1, C.skyBot);
+      ctx.fillStyle = sky; ctx.fillRect(-6, -6, W + 12, G + 8);
+
+      // stars
+      if (night > 0.02) {
+        ctx.fillStyle = '#f3efe6';
+        for (const s of stars) {
+          ctx.globalAlpha = night * (0.35 + 0.45 * (0.5 + 0.5 * Math.sin(clock * 1.6 + s.p)));
+          ctx.beginPath(); ctx.arc(s.x * W, s.y * G, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        for (const s of bigStars) put('star', s.s * (0.9 + 0.12 * Math.sin(clock * 2 + s.p)), s.x * W, s.y * G, { center: true, alpha: night * 0.9, rot: Math.sin(clock + s.p) * 0.2 });
+      }
+
+      // sun sets while the moon rises
+      const bx = clamp(W * 0.3, 70, 220), by = 46;
+      const glow = ctx.createRadialGradient(bx, by, 4, bx, by, 64);
+      glow.addColorStop(0, C.glow); glow.addColorStop(1, C.glow.replace('rgb(', 'rgba(').replace(')', ',0)'));
+      ctx.globalAlpha = 0.85; ctx.fillStyle = glow; ctx.fillRect(bx - 70, by - 70, 140, 140); ctx.globalAlpha = 1;
+      if (night < 0.98) put('sun', 46, bx, by + night * 70, { center: true, rot: reduced ? 0 : clock * 0.15, alpha: 1 - night });
+      if (night > 0.02) put('moon', 34, bx, by + (1 - night) * 70, { center: true, alpha: night, rot: -0.25 });
+
+      // far clouds
+      for (const c of clouds) {
+        if (c.s > 44) continue;
+        put('cloud', c.s, c.x, c.y, { center: true, alpha: 0.85 - night * 0.2 });
+        if (night > 0.02) put('cloud', c.s, c.x, c.y, { center: true, tint: '#2b323b', alpha: night * 0.85 });
+      }
+
+      // hills, three layers of soft bumps
+      (['far', 'mid', 'near'] as const).forEach((layer, li) => {
+        const h = hills[li]!;
+        const off = scroll * h.speed;
+        const base = G + 1;
+        ctx.fillStyle = C[layer];
+        ctx.beginPath();
+        for (let k = -1; k <= Math.ceil(W / TILE) + 1; k++) {
+          for (const b of h.bumps) {
+            const x = b.x + k * TILE - wrap(off, TILE);
+            if (x + b.w / 2 < -10 || x - b.w / 2 > W + 10) continue;
+            ctx.moveTo(x - b.w / 2, base);
+            ctx.ellipse(x, base, b.w / 2, b.h, 0, Math.PI, Math.PI * 2);
+          }
+        }
+        ctx.fill();
+        if (layer === 'mid') {
+          // a few trees resting on the middle hills
+          for (const t of trees) {
+            const x = wrap(t.x - off, TILE) - 20;
+            if (x < -20 || x > W + 20) continue;
+            let top = base;
+            for (const b of h.bumps) for (let k = -1; k <= 1; k++) {
+              const bx2 = b.x + k * TILE - wrap(off, TILE), dxh = (x - bx2) / (b.w / 2);
+              if (Math.abs(dxh) < 1) top = Math.min(top, base - b.h * Math.sqrt(1 - dxh * dxh));
+            }
+            if (top > base - 10) continue;
+            put(t.n, t.s, x, top + 3, { alpha: 0.55 - night * 0.1 });
+            if (night > 0.02) put(t.n, t.s, x, top + 3, { tint: '#1c2520', alpha: night * 0.75 });
+          }
+        }
+      });
+
+      // near clouds
+      for (const c of clouds) {
+        if (c.s <= 44) continue;
+        put('cloud', c.s, c.x, c.y, { center: true, alpha: 0.95 - night * 0.2 });
+        if (night > 0.02) put('cloud', c.s, c.x, c.y, { center: true, tint: '#30373f', alpha: night * 0.85 });
+      }
+
+      // ground: soil, pebbles, a scalloped strip of grass
+      ctx.fillStyle = C.soil; ctx.fillRect(-6, G, W + 12, H - G + 6);
+      ctx.fillStyle = C.speck;
+      for (const p of pebbles) {
+        const yy = G + 9 + p.d * (H - G - 13);
+        const x = wrap(p.x - scroll * (1 + p.d * 0.35), TILE) - 10;
+        if (x > W + 10) continue;
+        ctx.beginPath(); ctx.ellipse(x, yy, p.rx * (1 + p.d * 0.5), p.rx * 0.6 * (1 + p.d * 0.5), 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = C.grass;
+      ctx.fillRect(-6, G - 1, W + 12, 5);
+      ctx.beginPath();
+      const so = wrap(scroll, 10);
+      for (let x = -so - 10; x < W + 10; x += 10) { ctx.moveTo(x + 9, G + 3); ctx.arc(x + 5, G + 3, 4, 0, Math.PI); }
+      ctx.fill();
+      ctx.fillStyle = C.grassHi; ctx.fillRect(-6, G - 1, W + 12, 1.5);
+
+      // plants along the grass line
+      for (const p of plants) {
+        const x = wrap(p.x - scroll, TILE) - 20;
+        if (x < -20 || x > W + 20) continue;
+        put(p.n, p.s, x, G + 2, { alpha: 1 - night * 0.25 });
+      }
 
       // obstacles
-      const pal = { b: theme.ink, d: theme.ink, w: theme.ink };
       for (const o of obs) {
-        const x = Math.round(o.x);
-        if (o.kind === 'bug') drawPixels(ctx, BUG, x, o.y, pal, PX);
-        else if (o.kind === 'semi') drawPixels(ctx, SEMI, x, o.y, pal, PX);
-        else if (o.kind === 'semi2') { drawPixels(ctx, SEMI, x, o.y, pal, PX); drawPixels(ctx, SEMI, x + 12, o.y, pal, PX); }
-        else drawPixels(ctx, Math.floor(frame * 8) % 2 ? MOTH_A : MOTH_B, x, o.y, pal, PX);
+        if (o.d.fly) {
+          const by2 = G - o.d.fly + o.h / 2 + Math.sin(o.t * 3) * 6;
+          shadow(o.x, o.w * 0.3, 0.6);
+          const flap = reduced ? 1 : 0.35 + 0.65 * Math.abs(Math.cos(o.t * 11));
+          put(o.d.n, o.d.size, o.x, by2, { sx: flap });
+        } else {
+          shadow(o.x, o.w * 0.45, 1);
+          const wob = o.d.vx && !reduced ? Math.sin(o.t * 9) * 0.04 : 0;
+          put(o.d.n, o.d.size, o.x, G + 2, { sx: 1 + wob, sy: 1 - wob });
+        }
       }
 
       // the turtle
-      let f: TurtleFrame = 'walkA';
-      if (state === 'over') f = 'shell';
-      else if (ducking && y === 0) f = 'shell';
-      else if (state === 'run' && y === 0) f = Math.floor(frame * 10) % 2 ? 'walkA' : 'walkB';
-      else if (state === 'idle') f = Math.floor(performance.now() / 2400) % 6 === 0 ? 'sleep' : 'walkA';
-      const ty = GROUND - 18 - Math.round(y);
-      drawTurtle(ctx, f, 24, ty, PX, false, colors);
-      if (score >= 1000 && f !== 'shell') { ctx.fillStyle = '#111'; ctx.fillRect(24 + 15 * PX, ty + 4 * PX, 4 * PX, PX); ctx.fillRect(24 + 13 * PX, ty + 4 * PX, 2 * PX, 1); }
-
-      // hud
-      const pad = (n: number) => String(n).padStart(5, '0');
-      text(`HI ${pad(hi)}  ${pad(score)}`, W - 10, 18, 'right');
-      if (state === 'idle') { text('Press space or tap to play', W / 2, 56, 'center', 13); }
+      const X = px();
       if (state === 'over') {
-        text('Game over', W / 2, 50, 'center', 14);
-        text('Space or tap to try again', W / 2, 70, 'center', 11);
+        shadow(X, 18, 1);
+        const sx = 1 + sq, sy = 1 - sq;
+        put('turtle', PLAYER_SIZE, X, G - deadY - 13, { flip: true, rot, sx, sy, center: true });
+      } else {
+        const run = state === 'run' && grounded;
+        const bob = run ? Math.abs(Math.sin(clock * 15)) * 2.2 : state === 'idle' && !reduced ? Math.sin(clock * 2.2) * 0.6 : 0;
+        const tilt = run ? Math.sin(clock * 15) * 0.05 : !grounded ? clamp(-vy / 3000, -0.22, 0.28) : 0;
+        const breathe = state === 'idle' && !reduced ? Math.sin(clock * 2.2) * 0.02 : 0;
+        shadow(X, 18 * (1 - clamp(y / 160, 0, 0.6)), 1 - clamp(y / 200, 0, 0.6));
+        put('turtle', PLAYER_SIZE, X, G + 2 - y - bob, { flip: true, rot: tilt, sx: 1 + sq - breathe, sy: 1 - sq + breathe });
+      }
+
+      // particles
+      for (const p of parts) {
+        const k = p.life / p.max;
+        if (p.kind === 'dust') {
+          ctx.globalAlpha = k * 0.8;
+          ctx.fillStyle = C.dust;
+          ctx.beginPath(); ctx.arc(p.x, p.y - 2, p.r * (1.6 - k * 0.6), 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        } else {
+          put(p.kind === 'spark' ? 'sparkles' : 'star', p.r * (0.6 + 0.4 * k), p.x, p.y, { center: true, rot: p.rot, alpha: Math.min(1, k * 1.6) });
+        }
+      }
+      ctx.restore();
+
+      // hud, on a soft wash of sky so passing clouds never hide it
+      const veil = ctx.createRadialGradient(0, 0, 0, 0, 0, 44);
+      veil.addColorStop(0, C.skyTop.replace('rgb(', 'rgba(').replace(')', ',0.9)'));
+      veil.addColorStop(0.55, C.skyTop.replace('rgb(', 'rgba(').replace(')', ',0.7)'));
+      veil.addColorStop(1, C.skyTop.replace('rgb(', 'rgba(').replace(')', ',0)'));
+      const hudA = state === 'over' ? 1 - clamp((deathT - 0.2) * 4, 0, 1) : 1;
+      ctx.save(); ctx.globalAlpha = hudA; ctx.translate(W - 70, 20); ctx.scale(2.6, 0.75);
+      ctx.fillStyle = veil; ctx.fillRect(-44, -44, 88, 88);
+      ctx.restore();
+      const pad = (n: number) => String(n).padStart(5, '0');
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'right';
+      const hs = 1 + hudPulse * 0.18;
+      ctx.save();
+      ctx.globalAlpha = hudA;
+      ctx.translate(W - 14, 24); ctx.scale(hs, hs);
+      ctx.font = `500 13px ${css.mono}`;
+      ctx.fillStyle = hudPulse > 0 ? css.green : css.fg;
+      if (state !== 'idle') ctx.fillText(pad(score), 0, 0);
+      const sw = state !== 'idle' ? ctx.measureText(pad(score)).width : -14;
+      if (hi > 0) {
+        ctx.font = `400 12px ${css.mono}`;
+        ctx.fillStyle = beatBest ? css.green : css.muted;
+        ctx.fillText(`best ${pad(Math.max(hi, beatBest ? score : 0))}`, -sw - 14, 0);
+      }
+      ctx.restore();
+
+      for (const p of pops) {
+        const k = p.t / 1.2;
+        ctx.globalAlpha = Math.min(1, (1 - k) * 2.2);
+        ctx.font = `italic 500 ${p.size}px ${css.serif}`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = p.color === 'green' ? css.green : css.fg;
+        ctx.fillText(p.text, p.x, p.y - easeOutBack(Math.min(1, k * 2.5)) * 14 - k * 10);
+        ctx.globalAlpha = 1;
+      }
+
+      // overlays
+      if (state === 'idle') {
+        ctx.textAlign = 'center';
+        ctx.font = `italic 400 17px ${css.serif}`;
+        const msg = 'Press space or tap to play';
+        const tw = ctx.measureText(msg).width;
+        const ty = Math.round(G * 0.52);
+        ctx.fillStyle = css.bg; ctx.globalAlpha = 0.82;
+        ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2 - 16, ty - 22, tw + 32, 34, 17); ctx.fill();
+        ctx.globalAlpha = 1; ctx.fillStyle = css.fg;
+        ctx.fillText(msg, W / 2, ty);
+      } else if (state === 'paused') {
+        card('Paused', [{ text: 'Press space or tap to continue', font: `italic 15px ${css.serif}`, color: css.muted }], 1);
+      } else if (state === 'over') {
+        const nb = hi > startHi && startHi > 0;
+        card('Game over', [
+          { text: nb ? `${pad(score)} · new best` : `score ${pad(score)}   best ${pad(hi)}`, font: `400 12.5px ${css.mono}`, color: nb ? css.green : css.muted },
+          { text: 'Press space or tap to retry', font: `italic 15px ${css.serif}`, color: css.muted },
+        ], (deathT - 0.3) / 0.35);
       }
     }
 
-    function loop(now: number) {
-      cancelAnimationFrame(raf);
-      if (state !== 'run' || !visible || document.hidden) return;
-      const dt = Math.min(0.034, (now - last) / 1000);
-      last = now;
-      update(dt);
+    // ---------- loop ----------
+    function animating() {
+      return state === 'run' || parts.length > 0 || pops.length > 0 || night !== nightT || Math.abs(sq) > 0 || shake > 0
+        || (state === 'over' && deathT < 1) || (!reduced && state !== 'paused');
+    }
+    function tick(now: number) {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      // idle scenery only needs ~30fps
+      if (state !== 'run' && now - lastDraw < 30) { raf = requestAnimationFrame(tick); return; }
+      const dt = Math.min(1 / 30, (now - last) / 1000);
+      last = now; lastDraw = now;
+      step(dt);
       draw();
-      if (state === 'run') raf = requestAnimationFrame(loop);
+      if (animating()) raf = requestAnimationFrame(tick);
+    }
+    function kick() {
+      if (raf || !visible || document.hidden || !loaded) return;
+      last = performance.now(); lastDraw = 0;
+      raf = requestAnimationFrame(tick);
     }
 
-    // idle breathing (cheap: one frame every 400ms) so the sleeping blink shows
-    setInterval(() => { if (state === 'idle' && visible) draw(); }, 400);
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      W = Math.max(200, Math.round(r.width) || 560);
+      H = Math.round(r.height) || CANVAS_H;
+      G = H - GROUND_FROM_BOTTOM;
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      readCss();
+      draw();
+    }
+    new ResizeObserver(resize).observe(canvas);
 
-    const isJump = (k: string) => k === ' ' || k === 'ArrowUp' || k === 'w';
-    canvas.addEventListener('keydown', (e) => {
-      if (isJump(e.key)) { e.preventDefault(); if (!e.repeat) jump(); }
-      if (e.key === 'ArrowDown' || e.key === 's') { e.preventDefault(); ducking = true; if (y > 0) vy = Math.min(vy, -300); }
+    // ---------- input ----------
+    const JUMP = (e: KeyboardEvent) => e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W';
+    const DOWN = (e: KeyboardEvent) => e.key === 'ArrowDown' || e.key === 's' || e.key === 'S';
+    const editable = (t: EventTarget | null) => t instanceof HTMLElement && t !== canvas
+      && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY|AUDIO|VIDEO)$/.test(t.tagName));
+    const ours = (e: KeyboardEvent) => !e.ctrlKey && !e.metaKey && !e.altKey && !editable(e.target)
+      && (document.activeElement === canvas || (state === 'run' && visible));
+
+    document.addEventListener('keydown', (e) => {
+      if (!ours(e)) return;
+      if (JUMP(e)) { e.preventDefault(); if (!e.repeat) press(); }
+      else if (DOWN(e) && state === 'run') { e.preventDefault(); fastFall = true; holding = false; }
+      else if ((e.key === 'Escape' || e.key === 'p' || e.key === 'P') && state === 'run') { e.preventDefault(); pause(); }
     });
-    canvas.addEventListener('keyup', (e) => {
-      if (isJump(e.key)) holding = false;
-      if (e.key === 'ArrowDown' || e.key === 's') ducking = false;
+    document.addEventListener('keyup', (e) => {
+      if (JUMP(e)) release();
+      if (DOWN(e)) fastFall = false;
     });
-    canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); canvas.focus({ preventScroll: true }); jump(); });
-    canvas.addEventListener('pointerup', () => { holding = false; });
-    canvas.addEventListener('blur', () => { ducking = false; holding = false; });
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      canvas.focus({ preventScroll: true });
+      try { canvas.setPointerCapture(e.pointerId); } catch { /* fine */ }
+      press();
+    });
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('blur', () => { release(); fastFall = false; pause(); });
 
     new IntersectionObserver(([entry]) => {
       visible = !!entry?.isIntersecting;
-      if (visible && state === 'run') { last = performance.now(); loop(last); }
+      if (!visible) pause(); else kick();
     }).observe(canvas);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && state === 'run') { last = performance.now(); loop(last); }
-    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else kick(); });
 
-    draw();
+    readCss();
+    resize();
+    ready.then(() => {
+      loaded = true;
+      resize();
+      kick();
+      document.fonts?.ready.then(() => { readCss(); draw(); });
+    }).catch(() => { /* art failed to load: leave the canvas empty */ });
   }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.w-run')) mount(root);
 </script>
 
 <style>
   .w-run__canvas {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 480 / 130;
-    image-rendering: pixelated;
+    height: 190px; /* reserved, so nothing shifts while the art loads */
+    border-radius: 12px;
+    background: var(--soft, transparent);
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
   }
-  :where(.w-run__help) { margin: 0.4em 0 0; font-size: 0.8em; opacity: 0.8; }
+  :where(.w-run__help) { margin: 0.5em 0 0; font-size: 0.8em; opacity: 0.8; }
   :where(.w-run__help kbd) { font: inherit; padding: 0 0.3em; border: 1px solid currentColor; border-radius: 3px; }
+  .w-run__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 </style>
