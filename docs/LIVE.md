@@ -41,7 +41,8 @@ Storage buckets (public read): `gallery` (photos), `media` (blog images and diag
 ## Edge functions
 
 Both are deployed with `verify_jwt: false` and answer CORS for `https://paoloose.site`,
-`http://localhost:*` and `http://127.0.0.1:*`. Body and response are JSON. Errors:
+`http://localhost:*` and `http://127.0.0.1:*` (preflight and every response, errors included;
+allowed request headers: `content-type, apikey, x-admin-token, authorization, x-client-info`). Body and response are JSON. Errors:
 `{ "error": "message" }` with a 4xx/5xx status. IPs are only stored as salted sha256 hashes.
 
 ### `public` — `POST {SUPA_URL}/functions/v1/public`
@@ -72,11 +73,40 @@ Header `x-admin-token: <token>` on everything except `login`. Body `{ "action": 
 | `posts.delete` | `{ id }` | `{ ok: true }` |
 | `notes.list` / `notes.save` / `notes.delete` | same shape (`note`) | `{ notes }` / `{ note }` / `{ ok }` |
 | `gallery.list` / `gallery.save` / `gallery.delete` | same shape (`photo`); delete also removes the storage object | `{ photos }` / `{ photo }` / `{ ok }` |
-| `upload` | `{ bucket: "gallery" \| "media", filename, contentType }` | `{ path, signedUrl, token, publicUrl }` — client PUTs the file to `signedUrl` (Storage signed upload URL) |
+| `gallery.reorder` | `{ ids: string[] }` | `{ ok: true }`. Sets `sort` = index in `ids` for each id, in one statement |
+| `upload` | `{ bucket: "gallery" \| "media", filename, contentType }` | `{ path, signedUrl, token, publicUrl }` — see "Uploads" below |
+| `media.delete` | `{ path }` (a `path` returned by `upload`, bucket `media`) | `{ ok: true }` |
 | `guestbook.list` | — | `{ entries }` all, pending first |
 | `guestbook.moderate` | `{ id, approved }` | `{ entry }` |
 | `guestbook.delete` | `{ id }` | `{ ok: true }` |
 | `kv.set` | `{ key: "now_playing" \| "pet", value }` | `{ key, value }` |
+
+Behaviour details (as deployed):
+
+- `*.save` with an `id` is a partial update: only the fields present are written; unknown fields
+  (`created_at` on posts and photos, `updated_at`, …) are ignored. Without `id` it inserts.
+  `posts.save` re-derives the slug from the title when `slug` is sent empty, and makes any slug
+  unique by appending `-2`, `-3`, …. A slug change carries the post's `like:<slug>` counter over.
+- Lists: `posts.list` and `notes.list` newest `created_at` first; `gallery.list` by `sort`, then
+  newest; `guestbook.list` pending first, then newest (`ip_hash` is never returned).
+- Validation errors are 400 with a readable message; unknown ids 404; bad or expired token 401;
+  rate limits 429; bodies over 16 KB (`public`) or 1.5 MB (`admin`) 413.
+- Public: `poke` over its limit answers 429 `{ error, pokes }`; `like` on an already-liked post
+  answers 200 `{ likes, already: true }`; a filled honeypot answers `{ ok: true, pending: true }`
+  and stores nothing.
+
+### Uploads
+
+1. `upload` picks the final object path: `<16 random hex>/<sanitized filename>` (lowercase ASCII,
+   `[a-z0-9._-]`, at most ~100 chars, extension forced to match `contentType`). The client's
+   filename only seeds the readable part. Use the returned `path` and `publicUrl`; never rebuild them.
+2. The client sends a plain `PUT signedUrl` with the file as the raw body and a `content-type`
+   header (no multipart, no other headers). `signedUrl` already carries the upload token in its
+   query string; it is valid for 2 hours and for one upload (a second PUT gets 400 "Duplicate").
+3. `publicUrl` (`{SUPA_URL}/storage/v1/object/public/<bucket>/<path>`) serves the file right away.
+   Store `path` as `gallery.storage_path` for photos (so `gallery.delete` removes the object), and
+   call `media.delete { path }` to remove a blog image. Allowed types: jpeg, png, webp, gif, avif,
+   plus svg in `media`; 10 MB per file.
 
 ## Pages and features
 
