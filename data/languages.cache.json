@@ -1,4 +1,12 @@
 {
+  "fisirc/elenadb": {
+    "pushed": "2025-10-24T10:05:31Z",
+    "langs": [
+      "Go",
+      "Shell",
+      "Dockerfile"
+    ]
+  },
   "paoloose/202W0505": {
     "pushed": "2024-05-25T15:50:59Z",
     "langs": [
@@ -207,6 +215,14 @@
       "HTML"
     ]
   },
+  "paoloose/gifeed": {
+    "pushed": "2022-01-31T03:22:27Z",
+    "langs": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
+  },
   "paoloose/google-classroom-cli": {
     "pushed": "2026-09-14T01:45:03Z",
     "langs": [
@@ -296,6 +312,14 @@
       "TypeScript",
       "CSS",
       "JavaScript",
+      "HTML"
+    ]
+  },
+  "paoloose/productivigod": {
+    "pushed": "2022-02-17T06:26:02Z",
+    "langs": [
+      "JavaScript",
+      "SCSS",
       "HTML"
     ]
   },

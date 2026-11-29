@@ -10,7 +10,15 @@
     "taken_on": "June 2022",
     "sort": 0,
     "published": true,
-    "created_at": "2026-11-29T10:31:14.852752+00:00"
+    "created_at": "2026-11-29T10:31:14.852752+00:00",
+    "palette": [
+      "#682023",
+      "#210d11",
+      "#a13b41",
+      "#6d3232",
+      "#bbb1a7",
+      "#825957"
+    ]
   },
   {
     "id": "f6dafe50-8f68-46e5-bbaa-28c5f3d7aa86",
@@ -23,7 +31,78 @@
     "taken_on": "",
     "sort": 1,
     "published": true,
-    "created_at": "2026-11-29T10:31:16.967619+00:00"
+    "created_at": "2026-11-29T10:31:16.967619+00:00",
+    "palette": [
+      "#1a1912",
+      "#503025",
+      "#c3b6ae",
+      "#856b5d",
+      "#535449",
+      "#97948b"
+    ]
+  },
+  {
+    "id": "052936d4-34d7-42b5-b623-45b8b2ae8c44",
+    "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/2aa8466ed5dbf045/mx1qvy8v-e02f7f94-450d-4120-992c-6d07f724a43d.webp",
+    "storage_path": "2aa8466ed5dbf045/mx1qvy8v-e02f7f94-450d-4120-992c-6d07f724a43d.webp",
+    "width": 1200,
+    "height": 1600,
+    "alt": "",
+    "caption": "",
+    "taken_on": "November 2026",
+    "sort": 2,
+    "published": true,
+    "created_at": "2026-11-29T11:17:36.988721+00:00",
+    "palette": [
+      "#211710",
+      "#604131",
+      "#745d50",
+      "#c24d18",
+      "#cf885b",
+      "#d2c7b9"
+    ]
+  },
+  {
+    "id": "d16510e4-58ad-4555-9e07-ae002ec46c32",
+    "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/3b36678fb459d2d2/mx1qvug6-4f563fec-bbb4-4e26-af9f-6f08907d33f9.webp",
+    "storage_path": "3b36678fb459d2d2/mx1qvug6-4f563fec-bbb4-4e26-af9f-6f08907d33f9.webp",
+    "width": 1200,
+    "height": 1600,
+    "alt": "",
+    "caption": "",
+    "taken_on": "November 2026",
+    "sort": 3,
+    "published": true,
+    "created_at": "2026-11-29T11:17:33.089144+00:00",
+    "palette": [
+      "#170e09",
+      "#432e22",
+      "#664d3d",
+      "#917765",
+      "#b69f8f",
+      "#ead7cc"
+    ]
+  },
+  {
+    "id": "7938e00b-f372-4278-aa28-f93167da3edc",
+    "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/bc084d2a756fcabf/mx1qw19r-979b9de6-8d6d-44fc-8b8e-c3beaed2892f.webp",
+    "storage_path": "bc084d2a756fcabf/mx1qw19r-979b9de6-8d6d-44fc-8b8e-c3beaed2892f.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "",
+    "caption": "",
+    "taken_on": "November 2026",
+    "sort": 4,
+    "published": true,
+    "created_at": "2026-11-29T11:17:40.128734+00:00",
+    "palette": [
+      "#120f0d",
+      "#443625",
+      "#6a5a4e",
+      "#9b8674",
+      "#bbb5ae",
+      "#6e8013"
+    ]
   },
   {
     "id": "18ba8c3c-069a-4c3d-bdb0-c58402922505",
@@ -34,9 +113,17 @@
     "alt": "A hallway with a red mural of polar bears",
     "caption": "",
     "taken_on": "February 2026",
-    "sort": 2,
+    "sort": 5,
     "published": true,
-    "created_at": "2026-11-29T10:31:20.059352+00:00"
+    "created_at": "2026-11-29T10:31:20.059352+00:00",
+    "palette": [
+      "#948169",
+      "#513329",
+      "#b19a7e",
+      "#695b4b",
+      "#7f6751",
+      "#d5bf9e"
+    ]
   },
   {
     "id": "28cf5a53-64e9-4d98-bcb9-9bfe4279e259",
@@ -47,9 +134,17 @@
     "alt": "Toy figures around a red bucket on a checkered floor",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 3,
+    "sort": 6,
     "published": true,
-    "created_at": "2026-11-29T10:31:21.78099+00:00"
+    "created_at": "2026-11-29T10:31:21.78099+00:00",
+    "palette": [
+      "#aa9e94",
+      "#3d2625",
+      "#e2d2c4",
+      "#564e48",
+      "#93756a",
+      "#c1b2a3"
+    ]
   },
   {
     "id": "bbdca3fb-8238-49ae-9e26-22a4ee2d0d62",
@@ -60,9 +155,17 @@
     "alt": "Colorful ribbons and paper decorations hanging from branches",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 4,
+    "sort": 7,
     "published": true,
-    "created_at": "2026-11-29T10:31:23.503604+00:00"
+    "created_at": "2026-11-29T10:31:23.503604+00:00",
+    "palette": [
+      "#9e8465",
+      "#91674a",
+      "#543e44",
+      "#d1bc9a",
+      "#b7aa95",
+      "#963b3a"
+    ]
   },
   {
     "id": "7b5f5f68-0d90-4070-8de8-2711e3ef0e41",
@@ -73,9 +176,17 @@
     "alt": "An old painting of ships at sea in a gold frame",
     "caption": "",
     "taken_on": "November 2025",
-    "sort": 5,
+    "sort": 8,
     "published": true,
-    "created_at": "2026-11-29T10:31:25.601236+00:00"
+    "created_at": "2026-11-29T10:31:25.601236+00:00",
+    "palette": [
+      "#bf997a",
+      "#2e2117",
+      "#774c24",
+      "#553b23",
+      "#a97e57",
+      "#d8ac8a"
+    ]
   },
   {
     "id": "57f8d02c-3127-489d-93a3-d8859a327056",
@@ -86,9 +197,17 @@
     "alt": "A carved wooden statue of a saint",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 6,
+    "sort": 9,
     "published": true,
-    "created_at": "2026-11-29T10:31:27.672092+00:00"
+    "created_at": "2026-11-29T10:31:27.672092+00:00",
+    "palette": [
+      "#190e06",
+      "#4b2f14",
+      "#af9469",
+      "#3e230b",
+      "#775934",
+      "#d4c3a3"
+    ]
   },
   {
     "id": "9165a834-795a-4557-bade-9289fd74a77f",
@@ -99,9 +218,17 @@
     "alt": "Shelves of bottles in a dim bar",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 7,
+    "sort": 10,
     "published": true,
-    "created_at": "2026-11-29T10:31:29.591942+00:00"
+    "created_at": "2026-11-29T10:31:29.591942+00:00",
+    "palette": [
+      "#372f24",
+      "#211a14",
+      "#150f0c",
+      "#2d2218",
+      "#4a443b",
+      "#777363"
+    ]
   },
   {
     "id": "65974a61-f4a2-44fa-8ecf-485ebb663c96",
@@ -112,9 +239,17 @@
     "alt": "A black shirt with a yellow patch, laid on a bed",
     "caption": "",
     "taken_on": "January 2026",
-    "sort": 8,
+    "sort": 11,
     "published": true,
-    "created_at": "2026-11-29T10:31:31.220402+00:00"
+    "created_at": "2026-11-29T10:31:31.220402+00:00",
+    "palette": [
+      "#312b2e",
+      "#2b2629",
+      "#191619",
+      "#bfa093",
+      "#dbb795",
+      "#4c3f3f"
+    ]
   },
   {
     "id": "4fc29286-3129-40e1-a821-f4795a544a1a",
@@ -125,9 +260,17 @@
     "alt": "A green floor painted with Santa Claus and the number 75",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 9,
+    "sort": 12,
     "published": true,
-    "created_at": "2026-11-29T10:31:33.260237+00:00"
+    "created_at": "2026-11-29T10:31:33.260237+00:00",
+    "palette": [
+      "#3b4734",
+      "#cbb59c",
+      "#b39d80",
+      "#74684b",
+      "#2f3829",
+      "#504535"
+    ]
   },
   {
     "id": "b1bf7360-2046-4fd7-8add-52b284959b78",
@@ -138,9 +281,17 @@
     "alt": "A white bicycle parked under a tree",
     "caption": "",
     "taken_on": "June 2026",
-    "sort": 10,
+    "sort": 13,
     "published": true,
-    "created_at": "2026-11-29T10:31:35.285456+00:00"
+    "created_at": "2026-11-29T10:31:35.285456+00:00",
+    "palette": [
+      "#545657",
+      "#181a19",
+      "#f4f5f9",
+      "#3b3c3c",
+      "#302b2c",
+      "#c6c6c9"
+    ]
   },
   {
     "id": "6621f156-2af0-41cd-bc4c-1adcfba09aa9",
@@ -151,9 +302,17 @@
     "alt": "A statue on top of an old building against the sky",
     "caption": "",
     "taken_on": "December 2025",
-    "sort": 11,
+    "sort": 14,
     "published": true,
-    "created_at": "2026-11-29T10:31:37.623283+00:00"
+    "created_at": "2026-11-29T10:31:37.623283+00:00",
+    "palette": [
+      "#917d58",
+      "#6a6c72",
+      "#6e7c97",
+      "#575654",
+      "#b2a898",
+      "#969187"
+    ]
   },
   {
     "id": "eec7d5a5-e123-4bed-9c46-47021a930946",
@@ -164,9 +323,17 @@
     "alt": "A street with pink colonial houses",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 12,
+    "sort": 15,
     "published": true,
-    "created_at": "2026-11-29T10:31:39.647083+00:00"
+    "created_at": "2026-11-29T10:31:39.647083+00:00",
+    "palette": [
+      "#96b6e7",
+      "#3c2f3a",
+      "#59575d",
+      "#9a9bab",
+      "#7b666a",
+      "#a3c5f4"
+    ]
   },
   {
     "id": "9c186c82-f3c8-49a5-b846-ee3e9ee705ef",
@@ -177,9 +344,17 @@
     "alt": "A street under a tree with pink flowers and hanging ribbons",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 13,
+    "sort": 16,
     "published": true,
-    "created_at": "2026-11-29T10:31:41.240794+00:00"
+    "created_at": "2026-11-29T10:31:41.240794+00:00",
+    "palette": [
+      "#26262e",
+      "#706b78",
+      "#4d343f",
+      "#594952",
+      "#8294b6",
+      "#9aaecc"
+    ]
   },
   {
     "id": "36fb723f-d535-4b12-b805-d5507247032d",
@@ -190,9 +365,17 @@
     "alt": "Someone walking across a plaza with palm trees",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 14,
+    "sort": 17,
     "published": true,
-    "created_at": "2026-11-29T10:31:43.960167+00:00"
+    "created_at": "2026-11-29T10:31:43.960167+00:00",
+    "palette": [
+      "#868e9a",
+      "#262f3d",
+      "#495c78",
+      "#829dc5",
+      "#a0b9d0",
+      "#6e7e96"
+    ]
   },
   {
     "id": "671f50b2-7993-4072-a28a-0c85bf018592",
@@ -203,9 +386,17 @@
     "alt": "Jacaranda trees in bloom over a plaza",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 15,
+    "sort": 18,
     "published": true,
-    "created_at": "2026-11-29T10:31:46.267318+00:00"
+    "created_at": "2026-11-29T10:31:46.267318+00:00",
+    "palette": [
+      "#414964",
+      "#2e324f",
+      "#4b5570",
+      "#9bb7e3",
+      "#576685",
+      "#778bad"
+    ]
   },
   {
     "id": "d544707e-416e-4b8a-b56a-14ba5bb51e2d",
@@ -216,9 +407,17 @@
     "alt": "A pink axolotl in a blue tank",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 16,
+    "sort": 19,
     "published": true,
-    "created_at": "2026-11-29T10:31:48.266489+00:00"
+    "created_at": "2026-11-29T10:31:48.266489+00:00",
+    "palette": [
+      "#0f2c57",
+      "#124e9d",
+      "#493150",
+      "#105eac",
+      "#dd72bf",
+      "#805a81"
+    ]
   },
   {
     "id": "78922fd3-ca48-4dc8-ae7f-4ccdfdf6e1c5",
@@ -229,9 +428,17 @@
     "alt": "A lit-up sculpture by the water at night",
     "caption": "",
     "taken_on": "December 2025",
-    "sort": 17,
+    "sort": 20,
     "published": true,
-    "created_at": "2026-11-29T10:31:49.762841+00:00"
+    "created_at": "2026-11-29T10:31:49.762841+00:00",
+    "palette": [
+      "#233447",
+      "#253e59",
+      "#151f28",
+      "#434f59",
+      "#85888b",
+      "#323f50"
+    ]
   },
   {
     "id": "b653b12d-382f-481f-b6a0-e2be035a4bd4",
@@ -242,9 +449,38 @@
     "alt": "A city seen from a rooftop under a cloudy sky",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 18,
+    "sort": 21,
     "published": true,
-    "created_at": "2026-11-29T10:31:52.212313+00:00"
+    "created_at": "2026-11-29T10:31:52.212313+00:00",
+    "palette": [
+      "#8d9bb1",
+      "#27282c",
+      "#a3b0c4",
+      "#4c4e53",
+      "#c3cddc",
+      "#6e7581"
+    ]
+  },
+  {
+    "id": "317dcc38-9201-4bf0-a60f-2f4c38fd8c88",
+    "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/49f0824a350669ca/mx1qw638-f0750a66-22a7-4038-babd-a336fe38672e.webp",
+    "storage_path": "49f0824a350669ca/mx1qw638-f0750a66-22a7-4038-babd-a336fe38672e.webp",
+    "width": 1200,
+    "height": 1600,
+    "alt": "",
+    "caption": "",
+    "taken_on": "November 2026",
+    "sort": 22,
+    "published": true,
+    "created_at": "2026-11-29T11:17:45.852693+00:00",
+    "palette": [
+      "#25262a",
+      "#9eadbc",
+      "#3e454c",
+      "#70747c",
+      "#e2e9ed",
+      "#93505d"
+    ]
   },
   {
     "id": "b745e9f8-4911-4ea7-8f77-f7e610479627",
@@ -255,9 +491,17 @@
     "alt": "A park with a van and a cyclist on a cloudy day",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 19,
+    "sort": 23,
     "published": true,
-    "created_at": "2026-11-29T10:31:53.866597+00:00"
+    "created_at": "2026-11-29T10:31:53.866597+00:00",
+    "palette": [
+      "#26272b",
+      "#b1b5ba",
+      "#878485",
+      "#5a5a5b",
+      "#404144",
+      "#d4d5d6"
+    ]
   },
   {
     "id": "b59ae2b4-e12e-4a0c-8b9c-054207dfdcc4",
@@ -268,9 +512,38 @@
     "alt": "A plush toy on the deck of a gray warship",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 20,
+    "sort": 24,
     "published": true,
-    "created_at": "2026-11-29T10:31:55.823489+00:00"
+    "created_at": "2026-11-29T10:31:55.823489+00:00",
+    "palette": [
+      "#605e5b",
+      "#36302e",
+      "#afaeae",
+      "#bdbbbc",
+      "#c6c4c3",
+      "#888481"
+    ]
+  },
+  {
+    "id": "05dd6bcc-43d0-4917-8e3d-2bfd791d44c8",
+    "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/ce2418ab920f2636/mx1qw808-80a6a8ab-722a-4d77-80d8-9fa60c9955e0.webp",
+    "storage_path": "ce2418ab920f2636/mx1qw808-80a6a8ab-722a-4d77-80d8-9fa60c9955e0.webp",
+    "width": 1200,
+    "height": 1600,
+    "alt": "",
+    "caption": "",
+    "taken_on": "November 2026",
+    "sort": 25,
+    "published": true,
+    "created_at": "2026-11-29T11:17:48.694124+00:00",
+    "palette": [
+      "#fefefd",
+      "#999391",
+      "#64605d",
+      "#3f403e",
+      "#847c79",
+      "#bdb5ad"
+    ]
   },
   {
     "id": "f118835f-19c5-4f3d-a71d-f1739abedb62",
@@ -281,9 +554,17 @@
     "alt": "A red figure on a rock sculpture in front of a building",
     "caption": "",
     "taken_on": "February 2026",
-    "sort": 21,
+    "sort": 26,
     "published": true,
-    "created_at": "2026-11-29T10:31:58.280106+00:00"
+    "created_at": "2026-11-29T10:31:58.280106+00:00",
+    "palette": [
+      "#232121",
+      "#a39a97",
+      "#3c3937",
+      "#e0dadd",
+      "#efe7e8",
+      "#665c5b"
+    ]
   },
   {
     "id": "52e62b2e-437b-4bbb-a9ee-55d2e81ef1f5",
@@ -294,9 +575,17 @@
     "alt": "A tangle of colorful wires on a breadboard",
     "caption": "",
     "taken_on": "",
-    "sort": 22,
+    "sort": 27,
     "published": true,
-    "created_at": "2026-11-29T10:31:59.79135+00:00"
+    "created_at": "2026-11-29T10:31:59.79135+00:00",
+    "palette": [
+      "#81776a",
+      "#42393a",
+      "#786557",
+      "#5d5f5a",
+      "#8e8d87",
+      "#aaa8a1"
+    ]
   },
   {
     "id": "b407fe71-3f78-416f-bb73-e77b3824fea7",
@@ -307,9 +596,17 @@
     "alt": "A small box with a cartoon on a tiled floor",
     "caption": "",
     "taken_on": "June 2026",
-    "sort": 23,
+    "sort": 28,
     "published": true,
-    "created_at": "2026-11-29T10:32:01.842069+00:00"
+    "created_at": "2026-11-29T10:32:01.842069+00:00",
+    "palette": [
+      "#5f5952",
+      "#4c4843",
+      "#322e29",
+      "#564f49",
+      "#a4826a",
+      "#6a6d5c"
+    ]
   },
   {
     "id": "28875ad1-2714-4da7-abce-fddaf784d855",
@@ -320,9 +617,17 @@
     "alt": "A plush toy in a bike basket, with purple flowers",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 24,
+    "sort": 29,
     "published": true,
-    "created_at": "2026-11-29T10:32:03.452208+00:00"
+    "created_at": "2026-11-29T10:32:03.452208+00:00",
+    "palette": [
+      "#131313",
+      "#454442",
+      "#6d6d68",
+      "#a3a399",
+      "#88877f",
+      "#c8c7b9"
+    ]
   },
   {
     "id": "01499688-f5ba-44ac-90e9-12f40caf1c9a",
@@ -333,9 +638,17 @@
     "alt": "A white hallway with a shiny floor",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 25,
+    "sort": 30,
     "published": true,
-    "created_at": "2026-11-29T10:32:04.989161+00:00"
+    "created_at": "2026-11-29T10:32:04.989161+00:00",
+    "palette": [
+      "#716b60",
+      "#2e2b25",
+      "#211f1a",
+      "#888175",
+      "#a09a90",
+      "#44413b"
+    ]
   },
   {
     "id": "e8a56d2d-ec67-49d0-868d-51a19c9fa254",
@@ -346,9 +659,38 @@
     "alt": "A wall covered in chalk drawings",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 26,
+    "sort": 31,
     "published": true,
-    "created_at": "2026-11-29T10:32:06.719109+00:00"
+    "created_at": "2026-11-29T10:32:06.719109+00:00",
+    "palette": [
+      "#7e7c79",
+      "#212121",
+      "#3f3d3c",
+      "#323231",
+      "#5f5b58",
+      "#aeaeae"
+    ]
+  },
+  {
+    "id": "fb46cd22-ab94-44f4-88fc-0e7e829d6efa",
+    "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/f5b22044f37a8041/mx1qw3po-334d90d4-40bf-48bd-ab76-bf90df3ec23c.webp",
+    "storage_path": "f5b22044f37a8041/mx1qw3po-334d90d4-40bf-48bd-ab76-bf90df3ec23c.webp",
+    "width": 1200,
+    "height": 1600,
+    "alt": "",
+    "caption": "",
+    "taken_on": "November 2026",
+    "sort": 32,
+    "published": true,
+    "created_at": "2026-11-29T11:17:43.293502+00:00",
+    "palette": [
+      "#787470",
+      "#363332",
+      "#f5f9f7",
+      "#77b7fa",
+      "#b4c5c5",
+      "#5e91ae"
+    ]
   },
   {
     "id": "099590f5-c72b-4ea2-b8de-32404d0febc6",
@@ -359,9 +701,17 @@
     "alt": "Someone in a hoodie at a boxing gym",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 27,
+    "sort": 33,
     "published": true,
-    "created_at": "2026-11-29T10:32:08.265732+00:00"
+    "created_at": "2026-11-29T10:32:08.265732+00:00",
+    "palette": [
+      "#54514d",
+      "#242425",
+      "#373734",
+      "#463d3b",
+      "#72706b",
+      "#a3a79d"
+    ]
   },
   {
     "id": "c1f4deef-6232-445d-a9c7-3287f44251a0",
@@ -372,9 +722,17 @@
     "alt": "A wall covered in colorful posters and graffiti",
     "caption": "",
     "taken_on": "June 2026",
-    "sort": 28,
+    "sort": 34,
     "published": true,
-    "created_at": "2026-11-29T10:32:10.189951+00:00"
+    "created_at": "2026-11-29T10:32:10.189951+00:00",
+    "palette": [
+      "#3a3534",
+      "#211b1e",
+      "#4f504e",
+      "#7d7b73",
+      "#979692",
+      "#69615a"
+    ]
   },
   {
     "id": "d7f5ff3d-5a2a-4215-ab8b-46091b76c239",
@@ -385,9 +743,17 @@
     "alt": "A cat curled up in a bag",
     "caption": "",
     "taken_on": "January 2026",
-    "sort": 29,
+    "sort": 35,
     "published": true,
-    "created_at": "2026-11-29T10:32:12.026423+00:00"
+    "created_at": "2026-11-29T10:32:12.026423+00:00",
+    "palette": [
+      "#0d0f14",
+      "#5c5958",
+      "#817f79",
+      "#3c3838",
+      "#312a2b",
+      "#a4abaf"
+    ]
   },
   {
     "id": "ca30ba72-a599-4402-b6ec-7ff777c0af57",
@@ -398,9 +764,17 @@
     "alt": "A laptop with a terminal open on a desk",
     "caption": "",
     "taken_on": "May 2026",
-    "sort": 30,
+    "sort": 36,
     "published": true,
-    "created_at": "2026-11-29T10:32:13.877895+00:00"
+    "created_at": "2026-11-29T10:32:13.877895+00:00",
+    "palette": [
+      "#0b0a0c",
+      "#4d4842",
+      "#b4b0a8",
+      "#272526",
+      "#14141a",
+      "#74706a"
+    ]
   },
   {
     "id": "ceff4396-01ce-4f3f-bab0-e6bb35f9d837",
@@ -411,9 +785,17 @@
     "alt": "Light coming through the slats of a dark staircase",
     "caption": "",
     "taken_on": "May 2026",
-    "sort": 31,
+    "sort": 37,
     "published": true,
-    "created_at": "2026-11-29T10:32:15.657992+00:00"
+    "created_at": "2026-11-29T10:32:15.657992+00:00",
+    "palette": [
+      "#0d0c12",
+      "#33363c",
+      "#17181d",
+      "#202126",
+      "#505356",
+      "#8d8d89"
+    ]
   },
   {
     "id": "0f6f44d7-79f6-452c-967d-8c7512e1697d",
@@ -424,9 +806,17 @@
     "alt": "A seafront at dusk with lights along the shore",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 32,
+    "sort": 38,
     "published": true,
-    "created_at": "2026-11-29T10:32:17.410849+00:00"
+    "created_at": "2026-11-29T10:32:17.410849+00:00",
+    "palette": [
+      "#37393a",
+      "#241410",
+      "#333537",
+      "#32302f",
+      "#3f3d39",
+      "#373737"
+    ]
   },
   {
     "id": "e03adbf5-ba5c-4e6b-adde-a9487e49386d",
@@ -437,9 +827,17 @@
     "alt": "A monitor full of colored squares next to a terminal",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 33,
+    "sort": 39,
     "published": true,
-    "created_at": "2026-11-29T10:32:18.960066+00:00"
+    "created_at": "2026-11-29T10:32:18.960066+00:00",
+    "palette": [
+      "#483236",
+      "#09090f",
+      "#4c5256",
+      "#140f14",
+      "#281516",
+      "#656f6d"
+    ]
   },
   {
     "id": "26587ae4-5dcc-49c4-82d1-e3978e732048",
@@ -450,9 +848,17 @@
     "alt": "Plastic chairs under a tree at night",
     "caption": "",
     "taken_on": "May 2026",
-    "sort": 34,
+    "sort": 40,
     "published": true,
-    "created_at": "2026-11-29T10:32:20.886666+00:00"
+    "created_at": "2026-11-29T10:32:20.886666+00:00",
+    "palette": [
+      "#2f2e2a",
+      "#0b0a08",
+      "#191815",
+      "#23201c",
+      "#454441",
+      "#79797d"
+    ]
   },
   {
     "id": "94cc9030-728f-4355-9e7e-680c372dab05",
@@ -463,9 +869,17 @@
     "alt": "A laptop glowing on a desk in the dark",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 35,
+    "sort": 41,
     "published": true,
-    "created_at": "2026-11-29T10:32:22.248731+00:00"
+    "created_at": "2026-11-29T10:32:22.248731+00:00",
+    "palette": [
+      "#010102",
+      "#34333a",
+      "#0c0a09",
+      "#1a1816",
+      "#282426",
+      "#4f4f56"
+    ]
   },
   {
     "id": "e0b78865-094a-4482-8cec-c45603e74e35",
@@ -476,9 +890,17 @@
     "alt": "A bicycle parked on a street at night",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 36,
+    "sort": 42,
     "published": true,
-    "created_at": "2026-11-29T10:32:24.10463+00:00"
+    "created_at": "2026-11-29T10:32:24.10463+00:00",
+    "palette": [
+      "#1d1a15",
+      "#0d0b09",
+      "#13100d",
+      "#29241c",
+      "#121213",
+      "#454239"
+    ]
   },
   {
     "id": "fa1e1c67-5253-4589-99c6-0cec425bd4b8",
@@ -489,9 +911,17 @@
     "alt": "A screen showing a sunset in a dark room",
     "caption": "",
     "taken_on": "March 2026",
-    "sort": 37,
+    "sort": 43,
     "published": true,
-    "created_at": "2026-11-29T10:32:25.600256+00:00"
+    "created_at": "2026-11-29T10:32:25.600256+00:00",
+    "palette": [
+      "#0a0b0e",
+      "#050508",
+      "#1f1f23",
+      "#020305",
+      "#010204",
+      "#73778d"
+    ]
   },
   {
     "id": "4f56cf74-ae89-4b0a-8bae-7f528b959ab6",
@@ -502,9 +932,17 @@
     "alt": "A computer with a terminal and RGB lights in the dark",
     "caption": "",
     "taken_on": "January 2024",
-    "sort": 38,
+    "sort": 44,
     "published": true,
-    "created_at": "2026-11-29T10:32:27.103317+00:00"
+    "created_at": "2026-11-29T10:32:27.103317+00:00",
+    "palette": [
+      "#050303",
+      "#0f0806",
+      "#241612",
+      "#1d0e0b",
+      "#140d0b",
+      "#493634"
+    ]
   },
   {
     "id": "c7ea043a-40a3-423d-a6b1-6de40ed5a1d1",
@@ -515,8 +953,16 @@
     "alt": "Ships lit in red at night by the water",
     "caption": "",
     "taken_on": "April 2026",
-    "sort": 39,
+    "sort": 45,
     "published": true,
-    "created_at": "2026-11-29T10:32:28.541059+00:00"
+    "created_at": "2026-11-29T10:32:28.541059+00:00",
+    "palette": [
+      "#08070c",
+      "#1a1a25",
+      "#130f1a",
+      "#010204",
+      "#020409",
+      "#3a3231"
+    ]
   }
 ]

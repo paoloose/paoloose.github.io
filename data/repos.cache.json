@@ -1,5 +1,20 @@
 [
   {
+    "name": "paoloose.github.io",
+    "full_name": "paoloose/paoloose.github.io",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/paoloose.github.io",
+    "homepage": "https://paoloose.site",
+    "description": "Personal website",
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-29T10:10:29Z",
+    "created_at": "2023-08-27T02:50:29Z",
+    "fork": false
+  },
+  {
     "name": "platanus-hack-26-chile-arcade",
     "full_name": "paoloose/platanus-hack-26-chile-arcade",
     "owner": {
@@ -75,29 +90,14 @@
     "fork": false
   },
   {
-    "name": "paoloose.github.io",
-    "full_name": "paoloose/paoloose.github.io",
-    "owner": {
-      "login": "paoloose"
-    },
-    "html_url": "https://github.com/paoloose/paoloose.github.io",
-    "homepage": "https://paoloose.site",
-    "description": "Personal website",
-    "language": "Astro",
-    "stargazers_count": 0,
-    "pushed_at": "2026-10-22T20:05:51Z",
-    "created_at": "2023-08-27T02:50:29Z",
-    "fork": false
-  },
-  {
     "name": "aulaquipu",
     "full_name": "paoloose/aulaquipu",
     "owner": {
       "login": "paoloose"
     },
     "html_url": "https://github.com/paoloose/aulaquipu",
-    "homepage": null,
-    "description": null,
+    "homepage": "",
+    "description": "Peer tutoring platform with AI coaching support, inspired by Gather virtual office",
     "language": "TypeScript",
     "stargazers_count": 0,
     "pushed_at": "2026-10-18T13:59:40Z",
