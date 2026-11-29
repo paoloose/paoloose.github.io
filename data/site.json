@@ -3,10 +3,9 @@
   "fullName": "Paolo Flores",
   "handle": "paoloose",
   "url": "https://paoloose.site",
-  "tagline": "Software engineer",
+  "tagline": "Software engineer & builder",
   "bio": [
-    "I'm a software engineer from Peru.",
-    "I like understanding how things work under the hood: databases, compilers, containers, clusters. Sometimes I build my own versions just to find out."
+    "Building all kinds of software and lately experimenting with AI agents. Mostly self-taught by breaking things. I'm also into systems! Databases, graphics pipelines, compilers, container orchestration, and software that scales massively"
   ],
   "location": "Peru",
   "timezone": "America/Lima",

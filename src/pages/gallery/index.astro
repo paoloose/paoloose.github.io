@@ -6,11 +6,11 @@ const photos = await getGallery();
 const { show_dates } = await getGallerySettings();
 const dates = show_dates ? undefined : 'off';
 ---
-<Layout title="Gallery" description="Photos, now and then.">
+<Layout title="Gallery" description="Photos I took of the world :P">
   <section class="pg pg--wide" data-live>
     <header class="pg__head">
       <h1>Gallery</h1>
-      <p class="pg__lede">Photos, now and then.</p>
+      <p class="pg__lede">Photos I took of the world :P</p>
     </header>
     <ul class="gal" data-gal data-dates={dates}>
       {photos.map((p, i) => (

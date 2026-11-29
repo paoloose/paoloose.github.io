@@ -10,7 +10,7 @@ const playing = Boolean(np.title);
     {playing ? (
       np.url ? <a class="w-np__title" href={np.url} rel="noopener">{np.title}</a> : <span class="w-np__title">{np.title}</span>
     ) : <span class="w-np__title">Nothing right now</span>}
-    <span class="w-np__artist">{playing ? np.artist : 'Just the hum of my laptop fan'}</span>
+    <span class="w-np__artist">{playing ? np.artist : 'bleh'}</span>
   </p>
 </div>
 <script>
@@ -27,7 +27,7 @@ const playing = Boolean(np.title);
       title.className = 'w-np__title';
       title.textContent = playing ? np.title! : 'Nothing right now';
       if (title instanceof HTMLAnchorElement) { title.href = url; title.rel = 'noopener'; }
-      const artist = Object.assign(document.createElement('span'), { className: 'w-np__artist', textContent: playing ? np.artist ?? '' : 'Just the hum of my laptop fan' });
+      const artist = Object.assign(document.createElement('span'), { className: 'w-np__artist', textContent: playing ? np.artist ?? '' : 'bleh' });
       text.replaceChildren(title, artist);
       root.classList.toggle('w-np--idle', !playing);
     }
