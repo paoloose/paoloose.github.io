@@ -1,16 +1,29 @@
-import type { Photo } from '../../supa';
+import { rest, type Photo } from '../../supa';
 import { call, upload } from '../api';
 import { prepareImage, isImage, type Format } from '../image';
+import { palette, placeFor } from '../palette';
 import { h, toast, errMsg, confirmDialog, store, debounce } from '../ui';
 import type { View } from './types';
 
 const OPTS = 'admin:gallery:opts';
 interface Opts { downscale: boolean; format: Format; publish: boolean }
+const MAX_SIDE = 1800;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** "March 2026" from a camera filename (PXL_20260321_…, IMG_20260321…, 2026-03-21 …), else from the file's date. */
+function takenOn(f: File) {
+  const m = f.name.match(/(20\d\d)[-_]?(0[1-9]|1[0-2])[-_]?([0-3]\d)/);
+  if (m) return `${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+  const d = new Date(f.lastModified || Date.now());
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
 
 export function galleryView(): View {
   const el = h('section', { class: 'view' });
   let photos: Photo[] = [];
-  const opts: Opts = { downscale: true, format: 'image/jpeg', publish: false, ...store.get<Opts>(OPTS) };
+  const opts: Opts = { downscale: true, format: 'image/webp', publish: false, ...store.get<Opts>(OPTS) };
+  // gallery uploads are always re-encoded, which drops EXIF (GPS included), so "keep original" is not offered
+  if (opts.format === 'keep') opts.format = 'image/webp';
   const pending = new Map<string, ReturnType<typeof debounce>>();
   let inflight = 0;
 
@@ -18,7 +31,7 @@ export function galleryView(): View {
   const pick = h('button', { type: 'button', class: 'btn btn--primary' }, 'Add photos');
   const down = h('input', { type: 'checkbox', checked: opts.downscale });
   const fmt = h('select', { class: 'input input--inline', 'aria-label': 'Format' },
-    new Option('JPEG', 'image/jpeg'), new Option('WebP', 'image/webp'), new Option('Keep original', 'keep'));
+    new Option('WebP', 'image/webp'), new Option('JPEG', 'image/jpeg'));
   fmt.value = opts.format;
   const pub = h('input', { type: 'checkbox', checked: opts.publish });
   const progress = h('ul', { class: 'uploads', 'aria-live': 'polite' });
@@ -26,12 +39,28 @@ export function galleryView(): View {
   const drop = h('div', { class: 'drop' },
     h('div', { class: 'drop__row' }, pick, h('span', { class: 'muted' }, 'or drop images here')),
     h('div', { class: 'drop__opts' },
-      h('label', { class: 'check' }, down, ' Downscale to 2400 px'),
+      h('label', { class: 'check' }, down, ` Downscale to ${MAX_SIDE} px`),
       h('label', { class: 'check' }, 'Format ', fmt),
       h('label', { class: 'check' }, pub, ' Publish right away')),
     progress, file);
 
-  el.append(h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, 'Gallery'), h('p', { class: 'vhead__note muted' }, 'Drag to reorder, or use the arrows.')), drop, grid);
+  // gallery-wide setting: show "taken on" dates on the public page (kv.gallery)
+  const dates = h('input', { type: 'checkbox', class: 'switch', disabled: true });
+  rest<{ value: { show_dates?: boolean } }[]>('kv?select=value&key=eq.gallery')
+    .then((r) => { dates.checked = r[0]?.value?.show_dates !== false; dates.disabled = false; })
+    .catch(() => { dates.checked = true; dates.disabled = false; });
+  dates.addEventListener('change', async () => {
+    dates.disabled = true;
+    try {
+      await call('kv.set', { key: 'gallery', value: { show_dates: dates.checked } });
+      toast(dates.checked ? 'Dates are shown on the gallery' : 'Dates are hidden on the gallery');
+    } catch (e) { dates.checked = !dates.checked; toast(`Could not save. ${errMsg(e)}`, 'err'); }
+    finally { dates.disabled = false; }
+  });
+
+  el.append(h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, 'Gallery'),
+    h('p', { class: 'vhead__note muted' }, 'New photos are placed next to the most similar colors. Drag or use the arrows to adjust.'),
+    h('label', { class: 'switch-wrap' }, dates, h('span', { class: 'switch-text' }, 'Show dates on the gallery'))), drop, grid);
 
   const saveOpts = () => { opts.downscale = down.checked; opts.format = fmt.value as Format; opts.publish = pub.checked; store.set(OPTS, opts); };
   for (const i of [down, fmt, pub]) i.addEventListener('change', saveOpts);
@@ -44,29 +73,35 @@ export function galleryView(): View {
   async function addFiles(files: File[]) {
     const imgs = files.filter(isImage);
     if (!imgs.length) return;
-    let sort = Math.max(0, ...photos.map((p) => p.sort)) + 10;
+    let placed = 0;
     for (const f of imgs) {
       const li = h('li', {}, `${f.name}: preparing…`);
       progress.append(li);
       try {
-        const p = await prepareImage(f, opts.downscale ? 2400 : 0, opts.format);
+        const p = await prepareImage(f, opts.downscale ? MAX_SIDE : 0, opts.format);
+        const bmp = await createImageBitmap(p.blob);
+        const colors = palette(bmp);
+        bmp.close();
         li.textContent = `${f.name}: uploading ${(p.blob.size / 1024 / 1024).toFixed(1)} MB…`;
         const u = await upload('gallery', p.blob, p.filename);
-        const year = String(new Date(f.lastModified || Date.now()).getFullYear());
+        const at = placeFor(colors, photos);
         const r = await call<{ photo: Photo }>('gallery.save', {
-          photo: { url: u.publicUrl, storage_path: u.path, width: p.width, height: p.height, alt: '', caption: '', taken_on: year, sort, published: opts.publish },
+          photo: { url: u.publicUrl, storage_path: u.path, width: p.width, height: p.height, alt: '', caption: '', taken_on: takenOn(f), sort: at, published: opts.publish, palette: colors },
         });
-        sort += 10;
-        photos.push(r.photo);
+        photos.splice(at, 0, r.photo);
+        await call('gallery.reorder', { ids: photos.map((x) => x.id) });
+        photos.forEach((x, i) => { x.sort = i; });
+        placed++;
         li.remove();
         paint();
+        grid.children[at]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
       } catch (e) {
         li.textContent = `${f.name}: failed. ${errMsg(e)}`;
         li.className = 'is-err';
         setTimeout(() => li.remove(), 9000);
       }
     }
-    toast(imgs.length > 1 ? 'Photos added. Add alt text before publishing.' : 'Photo added. Add alt text before publishing.');
+    if (placed) toast(placed > 1 ? 'Photos added by color. Add alt text before publishing.' : 'Photo added by color. Add alt text before publishing.');
   }
 
   const persist = (p: Photo, card?: HTMLElement) => {
@@ -93,8 +128,12 @@ export function galleryView(): View {
     if (to < 0 || to >= photos.length || from === to) return;
     const [p] = photos.splice(from, 1);
     photos.splice(to, 0, p!);
-    // renumber, then save only the rows whose sort changed
-    photos.forEach((x, i) => { const s = (i + 1) * 10; if (x.sort !== s) { x.sort = s; persist(x); } });
+    // one call renumbers everything (sort = position)
+    photos.forEach((x, i) => { x.sort = i; });
+    inflight++;
+    call('gallery.reorder', { ids: photos.map((x) => x.id) })
+      .catch((e) => toast(`Could not save the order. ${errMsg(e)}`, 'err'))
+      .finally(() => { inflight--; });
     paint();
     (grid.children[to]?.querySelector(`[data-dir="${from < to ? 'next' : 'prev'}"]`) as HTMLElement | null)?.focus();
   };

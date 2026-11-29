@@ -4,10 +4,10 @@
 // rewritten when their content actually changes, so local builds don't dirty git.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { rest, type Post, type Note, type Photo, type GuestEntry, type NowPlaying, type Pet } from './supa';
+import { rest, type Post, type Note, type Photo, type GuestEntry, type NowPlaying, type Pet, type GallerySettings } from './supa';
 
 export type { Post, Note, Photo, GuestEntry, NowPlaying, Pet };
-export interface Kv { now_playing: NowPlaying; pet: Pet }
+export interface Kv { now_playing: NowPlaying; pet: Pet; gallery: GallerySettings }
 
 const file = (name: string) => new URL(`data/${name}`, pathToFileURL(process.cwd() + '/'));
 const TIMEOUT = 8000;
@@ -71,14 +71,15 @@ export const getGuestbook = memo(() => live<GuestEntry[]>(
   'guestbook_public?select=*&order=created_at.desc', 'guestbook.cache.json', [],
 ));
 
-const KV_DEFAULT: Kv = { now_playing: { title: '', artist: '', url: '' }, pet: { name: 'Tortu', last_fed: '' } };
+const KV_DEFAULT: Kv = { now_playing: { title: '', artist: '', url: '' }, pet: { name: 'Tortu', last_fed: '' }, gallery: { show_dates: true } };
 const getKv = memo(() => live<Kv>('kv?select=key,value', 'kv.cache.json', KV_DEFAULT, (rows: { key: string; value: any }[]) => {
   const kv = Object.fromEntries(rows.map((r) => [r.key, r.value]));
-  return { now_playing: { ...KV_DEFAULT.now_playing, ...kv.now_playing }, pet: { ...KV_DEFAULT.pet, ...kv.pet } };
+  return { now_playing: { ...KV_DEFAULT.now_playing, ...kv.now_playing }, pet: { ...KV_DEFAULT.pet, ...kv.pet }, gallery: { ...KV_DEFAULT.gallery, ...kv.gallery } };
 }));
 
 export const getNowPlaying = async () => (await getKv()).now_playing;
 export const getPet = async () => (await getKv()).pet;
+export const getGallerySettings = async () => (await getKv()).gallery;
 
 /** Counters at build time ({ visits, pokes, feeds, 'like:<slug>' }). Not cached: they are only a first paint. */
 export const getCounters = memo(async (): Promise<Record<string, number>> => {

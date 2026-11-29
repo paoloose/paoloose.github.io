@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getGallery } from '../../lib/live';
+import { getGallery, getGallerySettings } from '../../lib/live';
 const photos = await getGallery();
+const { show_dates } = await getGallerySettings();
+const dates = show_dates ? undefined : 'off';
 ---
 <Layout title="Gallery" description="Photos, now and then.">
   <section class="pg pg--wide">
@@ -9,7 +11,7 @@ const photos = await getGallery();
       <h1>Gallery</h1>
       <p class="pg__lede">Photos, now and then.</p>
     </header>
-    <ul class="gal" data-gal>
+    <ul class="gal" data-gal data-dates={dates}>
       {photos.map((p, i) => (
         <li style={`--r: ${p.width / p.height}`}>
           <figure>
@@ -27,7 +29,7 @@ const photos = await getGallery();
     {photos.length > 6 && <a class="to-top" href="#main">Back to top ↑</a>}
   </section>
 
-  <dialog class="lb" aria-label="Photo">
+  <dialog class="lb" aria-label="Photo" data-dates={dates}>
     <figure class="lb__fig">
       <img class="lb__img" alt="" />
       <figcaption class="lb__cap"><span class="lb__text"></span> <span class="lb__date meta"></span> <span class="lb__pos meta"></span></figcaption>
@@ -39,7 +41,7 @@ const photos = await getGallery();
 </Layout>
 
 <script>
-  import { fresh } from '../../lib/live-client';
+  import { fresh, kv } from '../../lib/live-client';
   type Photo = { id: string; url: string; width: number; height: number; alt: string; caption: string; taken_on: string };
 
   const grid = document.querySelector<HTMLElement>('[data-gal]')!;
@@ -77,6 +79,12 @@ const photos = await getGallery();
     }));
     document.querySelector<HTMLElement>('.pg__empty')!.hidden = list.length > 0;
   }
+
+  // dates can be switched off from the admin (kv.gallery.show_dates)
+  kv().then((v) => {
+    const off = v?.gallery?.show_dates === false;
+    for (const el of [grid, dlg]) if (off) el.dataset.dates = 'off'; else delete el.dataset.dates;
+  });
 
   fresh<Photo[]>('gallery?select=id,url,width,height,alt,caption,taken_on&published=eq.true&order=sort.asc,created_at.desc').then((list) => {
     if (!list) return;
@@ -135,14 +143,16 @@ const photos = await getGallery();
   .gal img { display: block; width: 100%; height: auto; transition: scale 0.5s ease, opacity 0.3s; }
   .gal a:hover img { scale: 1.02; }
   .gal figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.8rem; margin-top: 0.5rem; font-size: 0.95rem; }
-  .gal figcaption .meta { font-style: normal; padding-top: 0.2em; }
+  .gal figcaption .meta { padding-top: 0.2em; }
+  .gal[data-dates='off'] .meta, .lb[data-dates='off'] .lb__date { display: none; }
+  .gal[data-dates='off'] figcaption:not(:has(span:not(.meta))) { display: none; }
 
   .lb { width: min(92vw, calc(80vh * var(--r, 1.5)), 1400px); max-width: none; max-height: 94vh; padding: 0; border: 0; background: transparent; color: #eee; overflow: visible; }
   .lb::backdrop { background: rgb(10 10 10 / 0.95); }
   .lb__fig { margin: 0; }
   .lb__img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 2px; }
   .lb__cap { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: baseline; margin-top: 0.7rem; }
-  .lb__cap .meta { color: #b8b2aa; font-style: normal; }
+  .lb__cap .meta { color: #b8b2aa; }
   .lb__pos { margin-left: auto; }
   .lb__btn { position: fixed; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 50%; background: rgb(20 20 20 / 0.6); color: #eee; font: 1.2rem/1 var(--serif); cursor: pointer; }
   .lb__btn:hover { background: rgb(60 60 60 / 0.8); }

@@ -13,7 +13,9 @@ export interface Note { id: string; body_html: string; created_at: string; publi
 export interface Photo {
   id: string; url: string; storage_path: string | null; width: number; height: number;
   alt: string; caption: string; taken_on: string; sort: number; published: boolean; created_at: string;
+  palette?: string[]; // #rrggbb, most common first
 }
+export interface GallerySettings { show_dates: boolean }
 export interface GuestEntry { id: string; name: string; website: string | null; message: string; created_at: string }
 export interface NowPlaying { title: string; artist: string; url: string }
 export interface Pet { name: string; last_fed: string }

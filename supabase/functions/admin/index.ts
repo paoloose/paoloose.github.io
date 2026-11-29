@@ -256,6 +256,13 @@ async function savePhoto(p: Record<string, unknown>) {
   if (has(p, 'taken_on')) row.taken_on = text(p.taken_on, 'taken_on', 60);
   if (has(p, 'sort')) row.sort = int(p.sort, 'sort', -1_000_000, 1_000_000);
   if (has(p, 'published')) row.published = bool(p.published, 'published');
+  if (has(p, 'palette')) {
+    // a few #rrggbb colors, most common first; the admin uses them to place new photos by color
+    if (!Array.isArray(p.palette) || p.palette.length > 8 || !p.palette.every((c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))) {
+      throw bad('palette must be up to 8 #rrggbb colors');
+    }
+    row.palette = (p.palette as string[]).map((c) => c.toLowerCase());
+  }
   if (selfId && !Object.keys(row).length) throw bad('nothing to save');
   const r = selfId
     ? await db.from('gallery').update(row).eq('id', selfId).select('*').maybeSingle()
@@ -318,7 +325,8 @@ function kvValue(key: string, v: unknown) {
     const lastFed = isoOrNull(o.last_fed, 'last_fed') ?? new Date().toISOString();
     return { name, last_fed: lastFed };
   }
-  throw bad('key must be now_playing or pet');
+  if (key === 'gallery') return { show_dates: bool(o.show_dates, 'show_dates') };
+  throw bad('key must be now_playing, pet or gallery');
 }
 
 // --- router ----------------------------------------------------------------------

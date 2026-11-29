@@ -24,14 +24,15 @@ say so in your final report instead of silently diverging.
 |---|---|---|
 | `posts` | `id uuid pk`, `slug text unique`, `title text`, `summary text`, `content_html text` (source of truth, produced by the admin editor), `cover_url text null`, `tags text[] default '{}'`, `published bool default false`, `published_at timestamptz null`, `created_at`, `updated_at` | rows where `published` |
 | `notes` | `id uuid pk`, `body_html text` (short, inline formatting + links only), `created_at timestamptz` (editable, used as the note date), `published bool default true` | rows where `published` |
-| `gallery` | `id uuid pk`, `url text` (absolute storage URL or site-relative path), `storage_path text null`, `width int`, `height int`, `alt text`, `caption text`, `taken_on text` (free text like "2026" or "March 2026"), `sort int default 0`, `published bool default true`, `created_at` | rows where `published` |
+| `gallery` | `id uuid pk`, `url text` (absolute storage URL or site-relative path), `storage_path text null`, `width int`, `height int`, `alt text`, `caption text`, `taken_on text` (free text like "2026" or "March 2026"), `sort int default 0`, `published bool default true`, `palette text[]` (up to 8 `#rrggbb`, most common first), `created_at` | rows where `published` |
 | `guestbook` | `id uuid pk`, `name text`, `website text null`, `message text`, `approved bool default false`, `ip_hash text`, `created_at` | via view `guestbook_public` (id, name, website, message, created_at) where `approved` |
 | `counters` | `key text pk`, `value bigint` | all rows. Keys: `visits`, `pokes`, `feeds`, `like:<post slug>` |
-| `kv` | `key text pk`, `value jsonb`, `updated_at` | keys `now_playing`, `pet` only |
+| `kv` | `key text pk`, `value jsonb`, `updated_at` | keys `now_playing`, `pet`, `gallery` only |
 | `admin_secret` | single row (`id int pk check (id = 1)`), `password_hash text` (pgcrypto bcrypt), `updated_at` | none |
 | `admin_sessions` | `token_hash text pk` (sha256 hex of the token), `expires_at`, `created_at` | none |
 | `rate_hits` | `bucket text`, `ip_hash text`, `at timestamptz` | none |
 
+`kv.gallery` = `{ "show_dates": true }` (the gallery page hides "taken on" dates when false).
 `kv.now_playing` = `{ "title": "", "artist": "", "url": "" }` (empty title = nothing playing).
 `kv.pet` = `{ "name": "Tortu", "last_fed": "<iso>" }`. Hunger is derived client-side:
 hours since `last_fed` → `full` (< 6h), `ok` (< 24h), `hungry` (≥ 24h).
@@ -79,7 +80,7 @@ Header `x-admin-token: <token>` on everything except `login`. Body `{ "action": 
 | `guestbook.list` | — | `{ entries }` all, pending first |
 | `guestbook.moderate` | `{ id, approved }` | `{ entry }` |
 | `guestbook.delete` | `{ id }` | `{ ok: true }` |
-| `kv.set` | `{ key: "now_playing" \| "pet", value }` | `{ key, value }` |
+| `kv.set` | `{ key: "now_playing" \| "pet" \| "gallery", value }` | `{ key, value }` |
 
 Behaviour details (as deployed):
 
@@ -120,7 +121,9 @@ Behaviour details (as deployed):
 - `/guestbook/` page: approved entries + sign form (pending until approved). Linked in the nav.
 - `/blog/` list, `/blog/<slug>/` posts (build time), `/blog/post/?s=<slug>` client-rendered
   fallback for posts published after the last build. Like button on posts.
-- `/gallery/` from `gallery`.
+- `/gallery/` from `gallery`. The admin computes each upload's palette in the browser and inserts it
+  next to the photo with the closest palette (then `gallery.reorder`), so the gallery stays ordered by color.
+  Gallery uploads are always re-encoded (WebP by default, 1800 px), which strips EXIF and GPS.
 - `/admin/`: master password → token in `sessionStorage`. Rich editor (Tiptap) for posts and
   notes, gallery manager, guestbook moderation, now playing, password change. `noindex`.
 
