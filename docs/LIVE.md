@@ -32,7 +32,7 @@ say so in your final report instead of silently diverging.
 | `admin_sessions` | `token_hash text pk` (sha256 hex of the token), `expires_at`, `created_at` | none |
 | `rate_hits` | `bucket text`, `ip_hash text`, `at timestamptz` | none |
 
-`kv.gallery` = `{ "show_dates": true }` (the gallery page hides "taken on" dates when false).
+`kv.gallery` = `{ "show_dates": false }` (dates are hidden unless this is true; off by default).
 `kv.now_playing` = `{ "title": "", "artist": "", "url": "" }` (empty title = nothing playing).
 `kv.pet` = `{ "name": "Tortu", "last_fed": "<iso>" }`. Hunger is derived client-side:
 hours since `last_fed` → `full` (< 6h), `ok` (< 24h), `hungry` (≥ 24h).

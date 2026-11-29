@@ -7,5 +7,5 @@ drop policy if exists "public read public kv keys" on public.kv;
 create policy "public read public kv keys" on public.kv
   for select to anon, authenticated using (key in ('now_playing', 'pet', 'gallery'));
 
-insert into public.kv (key, value) values ('gallery', '{"show_dates": true}')
+insert into public.kv (key, value) values ('gallery', '{"show_dates": false}')
   on conflict (key) do nothing;

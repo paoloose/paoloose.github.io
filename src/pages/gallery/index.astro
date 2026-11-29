@@ -82,7 +82,7 @@ const dates = show_dates ? undefined : 'off';
 
   // dates can be switched off from the admin (kv.gallery.show_dates)
   kv().then((v) => {
-    const off = v?.gallery?.show_dates === false;
+    const off = v?.gallery?.show_dates !== true;
     for (const el of [grid, dlg]) if (off) el.dataset.dates = 'off'; else delete el.dataset.dates;
   });
 

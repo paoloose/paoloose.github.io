@@ -71,7 +71,7 @@ export const getGuestbook = memo(() => live<GuestEntry[]>(
   'guestbook_public?select=*&order=created_at.desc', 'guestbook.cache.json', [],
 ));
 
-const KV_DEFAULT: Kv = { now_playing: { title: '', artist: '', url: '' }, pet: { name: 'Tortu', last_fed: '' }, gallery: { show_dates: true } };
+const KV_DEFAULT: Kv = { now_playing: { title: '', artist: '', url: '' }, pet: { name: 'Tortu', last_fed: '' }, gallery: { show_dates: false } };
 const getKv = memo(() => live<Kv>('kv?select=key,value', 'kv.cache.json', KV_DEFAULT, (rows: { key: string; value: any }[]) => {
   const kv = Object.fromEntries(rows.map((r) => [r.key, r.value]));
   return { now_playing: { ...KV_DEFAULT.now_playing, ...kv.now_playing }, pet: { ...KV_DEFAULT.pet, ...kv.pet }, gallery: { ...KV_DEFAULT.gallery, ...kv.gallery } };

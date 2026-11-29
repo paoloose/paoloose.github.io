@@ -47,8 +47,8 @@ export function galleryView(): View {
   // gallery-wide setting: show "taken on" dates on the public page (kv.gallery)
   const dates = h('input', { type: 'checkbox', class: 'switch', disabled: true });
   rest<{ value: { show_dates?: boolean } }[]>('kv?select=value&key=eq.gallery')
-    .then((r) => { dates.checked = r[0]?.value?.show_dates !== false; dates.disabled = false; })
-    .catch(() => { dates.checked = true; dates.disabled = false; });
+    .then((r) => { dates.checked = r[0]?.value?.show_dates === true; dates.disabled = false; })
+    .catch(() => { dates.checked = false; dates.disabled = false; });
   dates.addEventListener('change', async () => {
     dates.disabled = true;
     try {
