@@ -1,12 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getGallery, getGallerySettings } from '../../lib/live';
+import Skeleton from '../../components/Skeleton.astro';
 const photos = await getGallery();
 const { show_dates } = await getGallerySettings();
 const dates = show_dates ? undefined : 'off';
 ---
 <Layout title="Gallery" description="Photos, now and then.">
-  <section class="pg pg--wide">
+  <section class="pg pg--wide" data-live>
     <header class="pg__head">
       <h1>Gallery</h1>
       <p class="pg__lede">Photos, now and then.</p>
@@ -25,7 +26,8 @@ const dates = show_dates ? undefined : 'off';
         </li>
       ))}
     </ul>
-    <p class="pg__empty" hidden={photos.length > 0}>No photos yet.</p>
+    <Skeleton kind="tiles" count={6} />
+    <p class="pg__empty live-empty" hidden={photos.length > 0}>No photos yet.</p>
     {photos.length > 6 && <a class="to-top" href="#main">Back to top ↑</a>}
   </section>
 
@@ -41,7 +43,7 @@ const dates = show_dates ? undefined : 'off';
 </Layout>
 
 <script>
-  import { fresh, kv } from '../../lib/live-client';
+  import { fresh, kv, track } from '../../lib/live-client';
   type Photo = { id: string; url: string; width: number; height: number; alt: string; caption: string; taken_on: string };
 
   const grid = document.querySelector<HTMLElement>('[data-gal]')!;
@@ -86,7 +88,7 @@ const dates = show_dates ? undefined : 'off';
     for (const el of [grid, dlg]) if (off) el.dataset.dates = 'off'; else delete el.dataset.dates;
   });
 
-  fresh<Photo[]>('gallery?select=id,url,width,height,alt,caption,taken_on&published=eq.true&order=sort.asc,created_at.desc').then((list) => {
+  track(document.querySelector('[data-live]'), fresh<Photo[]>('gallery?select=id,url,width,height,alt,caption,taken_on&published=eq.true&order=sort.asc,created_at.desc')).then((list) => {
     if (!list) return;
     photos = list;
     render(list);

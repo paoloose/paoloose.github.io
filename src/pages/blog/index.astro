@@ -2,11 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import { getPosts } from '../../lib/live';
 import { fmtDay } from '../../lib/format';
+import Skeleton from '../../components/Skeleton.astro';
 const posts = await getPosts();
 ---
 <Layout title="Blog" description="Notes on databases, compilers, containers and clusters.">
   <link slot="head" rel="alternate" type="application/rss+xml" title="Paolo Flores, blog" href="/blog/rss.xml" />
-  <section class="pg">
+  <section class="pg" data-live>
     <header class="pg__head">
       <h1>Blog</h1>
       <p class="pg__lede">Longer notes on the layers underneath. <a href="/blog/rss.xml">RSS</a></p>
@@ -21,17 +22,18 @@ const posts = await getPosts();
         </li>
       ))}
     </ol>
-    <p class="pg__empty" hidden={posts.length > 0}>No posts yet. The turtle is still typing.</p>
+    <Skeleton kind="rows" count={3} />
+    <p class="pg__empty live-empty" hidden={posts.length > 0}>No posts yet. The turtle is still typing.</p>
   </section>
 </Layout>
 <script>
-  import { fresh } from '../../lib/live-client';
+  import { fresh, track } from '../../lib/live-client';
   import { fmtDay } from '../../lib/format';
   type P = { slug: string; title: string; summary: string; tags: string[]; published_at: string | null; created_at: string };
   const list = document.querySelector<HTMLElement>('[data-posts]')!;
   const built = new Set<string>(JSON.parse(list.dataset.built || '[]'));
   const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}) => Object.assign(document.createElement(tag), props);
-  fresh<P[]>('posts?select=slug,title,summary,tags,published_at,created_at&published=eq.true&order=published_at.desc.nullslast,created_at.desc').then((posts) => {
+  track(document.querySelector('[data-live]'), fresh<P[]>('posts?select=slug,title,summary,tags,published_at,created_at&published=eq.true&order=published_at.desc.nullslast,created_at.desc')).then((posts) => {
     if (!posts) return;
     list.replaceChildren(...posts.map((p) => {
       const d = p.published_at ?? p.created_at;

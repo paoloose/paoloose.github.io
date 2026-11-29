@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { getGuestbook } from '../../lib/live';
 import { fmtDay } from '../../lib/format';
+import Skeleton from '../../components/Skeleton.astro';
 const entries = await getGuestbook();
 const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new URL(u).protocol) ? u : null; } catch { return null; } };
 ---
@@ -39,6 +40,7 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
       <noscript><p class="pg__empty">Signing needs JavaScript, sorry.</p></noscript>
     </form>
 
+    <div class="gb__live" data-live>
     <h2 class="gb__title" hidden={entries.length === 0}>Signatures</h2>
     <ol class="gb" data-gb>
       {entries.map((e) => {
@@ -51,11 +53,14 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
         );
       })}
     </ol>
+    <Skeleton kind="rows" count={3} />
+    <span class="live-empty" hidden={entries.length > 0}></span>
+    </div>
   </section>
 </Layout>
 
 <script>
-  import { fresh } from '../../lib/live-client';
+  import { fresh, track } from '../../lib/live-client';
   import { fn } from '../../lib/supa';
   import { fmtDay } from '../../lib/format';
   type Entry = { id: string; name: string; website: string | null; message: string; created_at: string };
@@ -78,8 +83,9 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
       return li;
     }));
     title.hidden = entries.length === 0;
+    document.querySelector<HTMLElement>('.gb__live .live-empty')!.hidden = entries.length > 0;
   }
-  fresh<Entry[]>('guestbook_public?select=id,name,website,message,created_at&order=created_at.desc').then((e) => e && render(e));
+  track(document.querySelector('.gb__live'), fresh<Entry[]>('guestbook_public?select=id,name,website,message,created_at&order=created_at.desc')).then((e) => e && render(e));
 
   const form = document.querySelector<HTMLFormElement>('.sign')!;
   const status = form.querySelector<HTMLElement>('.sign__status')!;

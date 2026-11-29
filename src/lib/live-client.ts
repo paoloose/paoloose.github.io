@@ -25,6 +25,12 @@ export async function act<T = Record<string, unknown>>(action: string, body: Rec
   try { return await fn<T>('public', action, body); } catch { return null; }
 }
 
+/** Marks a [data-live] block as loading until `p` settles (theme.css shows a skeleton instead of its empty message). */
+export function track<T>(root: Element | null, p: Promise<T>): Promise<T> {
+  root?.setAttribute('aria-busy', 'true');
+  return p.finally(() => { root?.removeAttribute('aria-busy'); root?.setAttribute('data-settled', ''); });
+}
+
 export const store = {
   get(area: 'local' | 'session', key: string): string | null {
     try { return (area === 'local' ? localStorage : sessionStorage).getItem(key); } catch { return null; }

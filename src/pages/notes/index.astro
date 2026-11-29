@@ -2,10 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { getNotes } from '../../lib/live';
 import { fmtDay } from '../../lib/format';
+import Skeleton from '../../components/Skeleton.astro';
 const notes = await getNotes();
 ---
 <Layout title="Notes" description="Short notes, newest first.">
-  <section class="pg">
+  <section class="pg" data-live>
     <header class="pg__head">
       <h1>Notes</h1>
       <p class="pg__lede">Small things, too short for a post. Newest first.</p>
@@ -15,15 +16,16 @@ const notes = await getNotes();
         <li><time class="meta" datetime={n.created_at}>{fmtDay(n.created_at)}</time><p set:html={n.body_html} /></li>
       ))}
     </ol>
-    <p class="pg__empty" hidden={notes.length > 0}>Nothing here yet. The turtle is thinking.</p>
+    <Skeleton kind="rows" count={4} />
+    <p class="pg__empty live-empty" hidden={notes.length > 0}>Nothing here yet. The turtle is thinking.</p>
     {notes.length > 12 && <a class="to-top" href="#main">Back to top ↑</a>}
   </section>
 </Layout>
 <script>
-  import { fresh } from '../../lib/live-client';
+  import { fresh, track } from '../../lib/live-client';
   import { fmtDay } from '../../lib/format';
   type Note = { id: string; body_html: string; created_at: string };
-  fresh<Note[]>('notes?select=id,body_html,created_at&published=eq.true&order=created_at.desc').then((notes) => {
+  track(document.querySelector('[data-live]'), fresh<Note[]>('notes?select=id,body_html,created_at&published=eq.true&order=created_at.desc')).then((notes) => {
     if (!notes) return;
     document.querySelector('[data-all-notes]')!.replaceChildren(...notes.map((n) => {
       const li = document.createElement('li');

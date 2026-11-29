@@ -6,6 +6,6 @@ const { fallback = 'dark' } = Astro.props as { fallback?: 'dark' | 'light' | 'sy
   (() => {
     let t = localStorage.getItem('theme');
     if (t !== 'dark' && t !== 'light') t = fallback === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : fallback;
-    document.documentElement.classList.add(t);
+    document.documentElement.classList.add(t, 'js');
   })();
 </script>

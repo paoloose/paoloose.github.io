@@ -2,26 +2,28 @@
 /** Latest posts from the `posts` table (build time, then refreshed in the browser). Hooks: .w-blog, .w-blog__empty */
 import { getPosts } from '../../lib/live';
 import { fmtShort } from '../../lib/format';
+import Skeleton from '../Skeleton.astro';
 const { limit = 4 } = Astro.props as { limit?: number };
 const all = await getPosts();
 const posts = all.slice(0, limit);
 ---
-<div class="w-blog" data-blog={limit} data-built={JSON.stringify(all.map((p) => p.slug))}>
+<div class="w-blog" data-live data-blog={limit} data-built={JSON.stringify(all.map((p) => p.slug))}>
   <ul class="w-blog__list" hidden={!posts.length}>
     {posts.map((p) => (
       <li><a href={`/blog/${p.slug}/`}>{p.title}</a> <time datetime={p.published_at}>{fmtShort(p.published_at ?? p.created_at)}</time></li>
     ))}
   </ul>
-  <p class="w-blog__empty" hidden={posts.length > 0}>No posts yet. The turtle is still typing.</p>
+  <Skeleton count={2} />
+  <p class="w-blog__empty live-empty" hidden={posts.length > 0}>No posts yet. The turtle is still typing.</p>
   <a class="w-blog__all" href="/blog/">All posts →</a>
 </div>
 <script>
-  import { fresh } from '../../lib/live-client';
+  import { fresh, track } from '../../lib/live-client';
   import { fmtShort } from '../../lib/format';
   type P = { slug: string; title: string; published_at: string | null; created_at: string };
   for (const root of document.querySelectorAll<HTMLElement>('[data-blog]')) {
     const built = new Set<string>(JSON.parse(root.dataset.built || '[]'));
-    fresh<P[]>(`posts?select=slug,title,published_at,created_at&published=eq.true&order=published_at.desc.nullslast&limit=${Number(root.dataset.blog) || 4}`).then((posts) => {
+    track(root, fresh<P[]>(`posts?select=slug,title,published_at,created_at&published=eq.true&order=published_at.desc.nullslast&limit=${Number(root.dataset.blog) || 4}`)).then((posts) => {
       if (!posts) return;
       const list = root.querySelector<HTMLElement>('.w-blog__list')!;
       list.replaceChildren(...posts.map((p) => {

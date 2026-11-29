@@ -3,11 +3,12 @@
  * Hooks: .w-notes, .w-notes__date, .w-notes__body, .w-notes__empty */
 import { getNotes } from '../../lib/live';
 import { fmtShort } from '../../lib/format';
+import Skeleton from '../Skeleton.astro';
 const { limit = 5, more = false } = Astro.props as { limit?: number; more?: boolean };
 const all = await getNotes();
 const notes = all.slice(0, limit);
 ---
-<div class="w-notes" data-notes={limit}>
+<div class="w-notes" data-notes={limit} data-live>
   <ol class="w-notes__list">
     {notes.map((n) => (
       <li>
@@ -16,16 +17,17 @@ const notes = all.slice(0, limit);
       </li>
     ))}
   </ol>
-  <p class="w-notes__empty" hidden={notes.length > 0}>Nothing here yet. The turtle is thinking.</p>
+  <Skeleton count={3} />
+  <p class="w-notes__empty live-empty" hidden={notes.length > 0}>Nothing here yet. The turtle is thinking.</p>
   {more && <a class="w-notes__more" href="/notes/" hidden={all.length <= limit}>Older notes →</a>}
 </div>
 <script>
-  import { fresh } from '../../lib/live-client';
+  import { fresh, track } from '../../lib/live-client';
   import { fmtShort } from '../../lib/format';
   type Note = { id: string; body_html: string; created_at: string };
   for (const root of document.querySelectorAll<HTMLElement>('[data-notes]')) {
     const limit = Number(root.dataset.notes) || 5;
-    fresh<Note[]>(`notes?select=id,body_html,created_at&published=eq.true&order=created_at.desc&limit=${limit + 1}`).then((all) => {
+    track(root, fresh<Note[]>(`notes?select=id,body_html,created_at&published=eq.true&order=created_at.desc&limit=${limit + 1}`)).then((all) => {
       if (!all) return;
       const notes = all.slice(0, limit);
       const more = root.querySelector<HTMLElement>('.w-notes__more');
