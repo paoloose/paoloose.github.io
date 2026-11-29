@@ -52,8 +52,18 @@ const path = Astro.url.pathname;
           if (![...el.classList].some((c) => c.startsWith('astro-'))) el.classList.add(...cls);
         }
       };
+      // links to other sites open in a new tab (also the ones live refresh adds: posts, notes, guestbook)
+      const external = (root: Element) => {
+        const links = root.matches('a[href]') ? [root] : root.querySelectorAll('a[href]');
+        for (const a of links as Iterable<HTMLAnchorElement>) {
+          if (!/^https?:$/.test(a.protocol) || a.host === location.host) continue;
+          a.target = '_blank';
+          a.relList.add('noopener', 'noreferrer');
+        }
+      };
+      external(document.body);
       new MutationObserver((records) => {
-        for (const r of records) for (const n of r.addedNodes) if (n instanceof Element) adopt(n);
+        for (const r of records) for (const n of r.addedNodes) if (n instanceof Element) { adopt(n); external(n); }
       }).observe(document.body, { childList: true, subtree: true });
     </script>
 
