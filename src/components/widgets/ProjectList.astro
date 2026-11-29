@@ -10,7 +10,8 @@ const { limit = Infinity, pinnedOnly = false, offset = 0, maxTags = 5, items } =
   limit?: number; pinnedOnly?: boolean; offset?: number; maxTags?: number; items?: Project[];
 };
 const all = items ?? (await getProjects()).filter((p) => !pinnedOnly || p.pinned);
-const list = all.slice(offset, offset + limit);
+const HIDDEN_LANGS = new Set(['HTML', 'JavaScript']);
+const list = all.slice(offset, offset + limit).map((p) => ({ ...p, languages: p.languages.filter((l) => !HIDDEN_LANGS.has(l)) }));
 ---
 <ul class="w-plist">
   {list.map((p) => (

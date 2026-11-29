@@ -3,10 +3,10 @@
   "fullName": "Paolo Flores",
   "handle": "paoloose",
   "url": "https://paoloose.site",
-  "tagline": "Average programming enjoyer",
+  "tagline": "Software engineer",
   "bio": [
     "I'm a software engineer from Peru.",
-    "I like poking at the layers underneath: databases, compilers, containers, clusters. Sometimes I build things just to see how they work."
+    "I like understanding how things work under the hood: databases, compilers, containers, clusters. Sometimes I build my own versions just to find out."
   ],
   "location": "Peru",
   "timezone": "America/Lima",
@@ -42,10 +42,6 @@
     {
       "label": "About",
       "href": "/about/"
-    },
-    {
-      "label": "Projects",
-      "href": "/projects/"
     },
     {
       "label": "Gallery",

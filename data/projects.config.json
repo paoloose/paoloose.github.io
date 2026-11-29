@@ -81,7 +81,7 @@
   "default_category": "misc",
   "overrides": {
     "maridbel": {
-      "blurb": "A toy database in Rust. Named after my mom, Maribel."
+      "blurb": "An OLTP database in Rust, built following the CMU database systems course. Named after my mom, Maribel."
     },
     "fisijam-raycaster": {
       "badge": "Game jam winner"

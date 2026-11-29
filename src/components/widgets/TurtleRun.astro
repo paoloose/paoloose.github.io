@@ -197,6 +197,16 @@
     let rot = 0, deathT = 0, deadY = 0, deadVy = 0;
     let speed = 0, runT = 0, dist = 0, score = 0, nextSpawn = 0, scroll = 0, clock = 0;
     let obs: Ob[] = [], parts: Part[] = [];
+    let killer: Name = 'snail';
+    const CAUSE: Partial<Record<Name, string[]>> = {
+      snail: ['Lost a race to a snail.', 'Outpaced by a snail. Awkward.'],
+      lady: ['Ladybug: 1, turtle: 0.', 'Tripped over a ladybug.'],
+      ant: ['An ant got you. One ant.', 'Ant-agonized.'],
+      mushroom: ['That mushroom was not a jump pad.', 'Bonked a mushroom.'],
+      cactus: ['Hugged a cactus. Regrets.', 'Cactus: undefeated.'],
+      butterfly: ['Distracted by a butterfly.', 'Butterfly effect.'],
+    };
+    let causeLine = '';
     let hudPulse = 0, beatBest = false, dustT = 0, lastMilestone = 0;
     let hi = 0;
     try { hi = Number(localStorage.getItem(HI_KEY)) || 0; } catch { /* storage blocked */ }
@@ -280,7 +290,7 @@
       nextSpawn = speed * gapT + extra + (d.fly ? 40 : 0) + (d.n === 'cactus' ? 20 : 0);
     }
 
-    function hitTest(): boolean {
+    function hitTest(): Ob | null {
       const b = bbox('turtle', true), s = PLAYER_SIZE;
       const tw = (b.x2 - b.x1) * s, th = (b.y2 - b.y1) * s;
       const sx = 1 + sq, sy = 1 - sq;
@@ -291,12 +301,13 @@
         const ob = o.d.fly ? G - o.d.fly + o.h / 2 + Math.sin(o.t * 3) * 6 : G + 2;
         const ol = o.x - o.w / 2 + o.w * ins, or = o.x + o.w / 2 - o.w * ins;
         const ot = ob - o.h + o.h * ins, obb = ob - o.h * ins * 0.4;
-        if (L < or && Rr > ol && top < obb && bottom > ot) return true;
+        if (L < or && Rr > ol && top < obb && bottom > ot) return o;
       }
-      return false;
+      return null;
     }
 
     function die() {
+      const c = CAUSE[killer] ?? ['Ouch.']; causeLine = c[Math.floor(Math.random() * c.length)]!;
       state = 'over'; deathT = 0; deadY = y; deadVy = 330; holding = false;
       puff(px(), G - y - 18, 10, 1.6, 1.4);
       burst('star', px(), G - y - 26, 5);
@@ -352,7 +363,8 @@
           burst('spark', px(), G - y - 30, 7);
           hudPulse = 1;
         }
-        if (hitTest()) die();
+        const hit = hitTest();
+        if (hit) { killer = hit.d.n; die(); }
       } else if (state === 'over') {
         deathT += dt;
         // flip onto the shell with a little hop
@@ -398,7 +410,7 @@
       const k = reduced ? 1 : clamp(t, 0, 1);
       if (k <= 0) return;
       const s = reduced ? 1 : 0.94 + 0.06 * easeOutBack(k);
-      const cw = Math.min(300, W - 40), ch = 34 + 24 * lines.length + 24;
+      const cw = Math.min(340, W - 32), ch = 34 + 24 * lines.length + 24;
       const cx = W / 2, cy = Math.min((G - 6) / 2 + 4, 12 + ch / 2);
       ctx.save();
       ctx.globalAlpha = k;
@@ -412,7 +424,7 @@
       ctx.beginPath(); ctx.roundRect(-cw / 2 + 0.5, -ch / 2 + 0.5, cw - 1, ch - 1, 12); ctx.stroke();
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = css.fg;
-      ctx.font = `600 23px ${css.serif}`;
+      ctx.font = `700 ${title.length > 22 ? 19 : 22}px ${css.serif}`;
       ctx.fillText(title, 0, -ch / 2 + 36);
       lines.forEach((l, i) => { ctx.font = l.font; ctx.fillStyle = l.color; ctx.fillText(l.text, 0, -ch / 2 + 36 + 26 + i * 23); });
       ctx.restore();
@@ -597,18 +609,13 @@
       ctx.restore();
 
       // overlays
-      if (state === 'idle') {
-        ctx.textAlign = 'center';
-        ctx.font = `500 17px ${css.serif}`;
-        ctx.fillStyle = css.fg;
-        label('Press space or tap to play', W / 2, Math.round(G * 0.52));
-      } else if (state === 'paused') {
+      if (state === 'paused') {
         card('Paused', [{ text: 'Press space or tap to continue', font: `15px ${css.serif}`, color: css.muted }], 1);
       } else if (state === 'over') {
         const nb = hi > startHi && startHi > 0;
-        card('Game over', [
-          { text: nb ? `${pad(score)} · new best` : `score ${pad(score)}   best ${pad(hi)}`, font: `400 12.5px ${css.mono}`, color: nb ? css.green : css.muted },
-          { text: 'Press space or tap to retry', font: `15px ${css.serif}`, color: css.muted },
+        card(nb ? 'New best!' : causeLine, [
+          { text: nb ? `${score} points, previous best ${startHi}` : `${score} points · best ${hi}`, font: `400 12.5px ${css.mono}`, color: nb ? css.green : css.muted },
+          { text: 'Space or tap to go again', font: `14px ${css.serif}`, color: css.muted },
         ], (deathT - 0.3) / 0.35);
       }
     }
@@ -706,6 +713,7 @@
     background: var(--soft, transparent);
     cursor: pointer;
     touch-action: manipulation;
+    outline: none;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }

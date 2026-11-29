@@ -1,4 +1,4 @@
-/* serif/same-house: same palette and bones as the old paoloose.site, set in Newsreader. */
+/* serif/same-house: same palette and bones as the old paoloose.site, set in Liberation Serif. */
 @view-transition { navigation: auto; }
 
 :root {
@@ -10,7 +10,7 @@
   --chip: #ebe8e3;
   --chip-fg: #2b2724;
   --soft: #f4f1ec;
-  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --serif: 'Liberation Serif', 'Times New Roman', Times, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --measure: 76rem;
   --green: #239a3b;     /* from the classic GitHub chart: #c6e48b #7bc96f #239a3b #196127 */

@@ -8,10 +8,8 @@ import ProjectList from '../components/widgets/ProjectList.astro';
 import TurtleRun from '../components/widgets/TurtleRun.astro';
 import NowPlaying from '../components/widgets/NowPlaying.astro';
 import Clock from '../components/widgets/Clock.astro';
-import Friends from '../components/widgets/Friends.astro';
 import Notes from '../components/widgets/Notes.astro';
 import BlogList from '../components/widgets/BlogList.astro';
-import Blinkies from '../components/widgets/Blinkies.astro';
 
 const projects = await getProjects();
 const pinned = projects.filter((p) => p.pinned);
@@ -42,17 +40,15 @@ const rest = projects.filter((p) => !p.pinned);
         <ProjectList items={pinned} />
         {rest.length > 0 && (
           <details class="more">
-            <summary><span class="more__open">Show {rest.length} more</span><span class="more__close">Show fewer</span></summary>
+            <summary><span class="more__open">Show more</span><span class="more__close">Show fewer</span></summary>
             <ProjectList items={rest} maxTags={4} />
           </details>
         )}
-        <p class="block__after"><a href="/projects/">All projects, sorted by topic →</a></p>
       </section>
 
-      <section class="block game" id="game">
-        <h2 class="n-head">Turtle run</h2>
-        <p class="game__intro">A small game for slow afternoons. Jump over the bugs.</p>
+      <section class="game" id="game" aria-label="Turtle run, a small game">
         <TurtleRun />
+        <p class="game__label">turtle run</p>
       </section>
     </div>
 
@@ -73,11 +69,6 @@ const rest = projects.filter((p) => !p.pinned);
         <h2 class="n-head">Writing</h2>
         <BlogList limit={4} />
       </section>
-      <section class="side__sec">
-        <h2 class="n-head">Friends</h2>
-        <Friends />
-      </section>
-      <section class="side__sec side__stickers"><Blinkies /></section>
     </aside>
   </div>
 </Layout>
@@ -97,7 +88,7 @@ const rest = projects.filter((p) => !p.pinned);
   .side :global(.w-np__eq) { color: var(--green); }
   .side :global(.w-clock__label) { color: var(--muted); }
   .side :global(.w-clock__digits) { font-family: var(--mono); font-weight: 500; }
-  .side :global(.w-clock__guess) { color: var(--muted); opacity: 1; }
+  .side :global(.w-clock__guess) { display: none; }
   .side :global(.w-notes__list li) { grid-template-columns: 3.1rem 1fr; }
   .side :global(.w-notes__date) { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); opacity: 1; padding-top: 0.2em; }
   .side :global(.w-notes__empty) { color: var(--muted); }
@@ -125,10 +116,7 @@ const rest = projects.filter((p) => !p.pinned);
   .profile__links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.9rem; margin-top: 12px !important; }
   .profile__links a { display: inline-flex; align-items: center; gap: 0.4em; }
 
-  /* the old chart image, revealed left to right the first time it shows up */
   .chart { margin: 2.6rem 0 2.4rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
-  .chart :global(.ghc__img) { clip-path: inset(0 0 0 0); transition: clip-path 1.4s cubic-bezier(.6, 0, .2, 1); }
-  .chart :global(.ghc:not(.is-in) .ghc__img) { clip-path: inset(0 100% 0 0); }
 
   .block { border-top: 1px solid var(--rule); padding: 0.2rem 0 1rem; margin-bottom: 2.5rem; }
   .block h2 { font-size: 1.45rem; margin: 1.5rem 0; }
@@ -161,7 +149,8 @@ const rest = projects.filter((p) => !p.pinned);
   .more[open] :global(.w-plist) { animation: open 0.35s ease-out; }
   @keyframes open { from { opacity: 0; translate: 0 -6px; } }
 
-  .game__intro { margin: -0.8rem 0 1.2rem; color: var(--muted); }
+  .game { margin: 1rem 0 2.5rem; }
+  .game__label { margin: 0.4rem 0 0; font: 0.72rem var(--mono); color: var(--muted); letter-spacing: 0.04em; max-width: 560px; text-align: right; }
   .game :global(.w-run) { --run-ink: var(--fg); --run-font: 'IBM Plex Mono', monospace; max-width: 560px; }
   .dark .game :global(.w-run) { --run-outline: #e5e3e0; }
 
@@ -177,7 +166,6 @@ const rest = projects.filter((p) => !p.pinned);
     .block :global(.w-plist__meta) { margin-left: 0; width: 100%; order: 3; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .chart :global(.ghc .ghc__img) { clip-path: none !important; transition: none; }
     .profile__pic img { transition: none; }
   }
 </style>
