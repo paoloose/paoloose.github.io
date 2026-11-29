@@ -127,10 +127,13 @@ Behaviour details (as deployed):
 ## Post HTML (what the editor emits and the public CSS must style)
 
 `h2 h3 h4 p strong em s code a ul ol li blockquote hr img figure figcaption table thead tbody
-tr th td pre>code.language-<lang> aside` plus `figure.diagram` containing a raw inline `<svg>`
+tr th td pre>code.language-<lang> aside div.fact` plus `figure.diagram` containing a raw inline `<svg>`
 (diagrams use `currentColor` and `var(--…)` so they follow the theme). Code is highlighted on
 the public page at build/render time with highlight.js class names (`hljs-*`).
 
 `<aside>` is a side note: no classes, inline content only (`strong em s code a` and text), placed
 between blocks at the top level. The public blog renders it as a margin note on wide screens and
 as an inline aside on narrow ones.
+
+`<div class="fact">` is a fun fact: same inline-only content as `aside`, between blocks at the top level.
+The public page renders it as a small card with the Blobmoji turtle and a "Fun fact" label.

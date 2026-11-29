@@ -82,6 +82,7 @@ export function block(n: PMNode): string {
       return `<blockquote>\n${kids.join('\n')}\n</blockquote>`;
     }
     case 'sideNote': { const s = inline(n); return s ? `<aside>${s}</aside>` : ''; }
+    case 'funFact': { const s = inline(n); return s ? `<div class="fact">${s}</div>` : ''; }
     case 'horizontalRule': return '<hr>';
     case 'codeBlock': {
       const lang = String(n.attrs.language ?? '').trim().replace(/[^\w+#.-]/g, '');

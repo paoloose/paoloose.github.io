@@ -196,6 +196,9 @@ textarea.input { resize: vertical; }
 .prose blockquote { margin-left: 0; margin-right: 0; padding-left: 1.1rem; border-left: 2px solid var(--rule); color: var(--ink-2); }
 .prose aside { margin-left: 1.4rem; padding: 0.15rem 0 0.15rem 0.9rem; border-left: 1px dashed var(--rule); color: var(--muted); font-size: 0.95em; }
 .prose aside::before { content: 'Side note'; display: block; font: 500 0.64rem/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; font-style: normal; opacity: 0.8; }
+.prose .fact { position: relative; padding: 1.6rem 1rem 0.8rem 3.6rem; border: 1px solid var(--rule); border-radius: 10px; }
+.prose .fact::before { content: ''; position: absolute; left: 0.85rem; top: 0.85rem; width: 2rem; height: 2rem; background: url('/mascot/turtle.svg') center / contain no-repeat; transform: scaleX(-1); }
+.prose .fact::after { content: 'Fun fact'; position: absolute; left: 3.6rem; top: 0.55rem; font: 500 0.64rem/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2em auto; width: 40%; }
 .prose code { font-size: 0.86em; padding: 0.08em 0.3em; border-radius: 4px; background: var(--chip); }
 .prose pre { padding: 0.9rem 1rem; border-radius: 6px; background: var(--soft); border: 1px solid var(--rule); overflow-x: auto; font: 0.84rem/1.55 var(--mono); tab-size: 2; }

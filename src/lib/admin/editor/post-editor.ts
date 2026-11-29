@@ -5,7 +5,7 @@ import Code from '@tiptap/extension-code';
 import { Table, TableRow, TableHeader, TableCell } from '@tiptap/extension-table';
 import { Placeholder } from '@tiptap/extensions';
 import { lowlight } from './hl';
-import { CodeBlock, Diagram, FigureImage, SideNote } from './nodes';
+import { CodeBlock, Diagram, FigureImage, FunFact, SideNote } from './nodes';
 import { docToHtml } from './serialize';
 import { extractSvgs, sanitizeSvg, DIAGRAM_TEMPLATE } from './svg';
 import { h, modal, promptDialog, toast, errMsg } from '../ui';
@@ -56,6 +56,7 @@ export function postExtensions(): AnyExtension[] {
     FigureImage.configure({ editAlt }),
     Diagram.configure({ editSvg }),
     SideNote,
+    FunFact,
     Placeholder.configure({ placeholder: 'Write something good…' }),
   ];
 }
@@ -140,6 +141,7 @@ export function createPostEditor(mount: HTMLElement, opts: PostEditorOptions = {
       { label: '1. List', title: 'Numbered list (Ctrl+Shift+7)', run: (e) => e.chain().focus().toggleOrderedList().run(), active: (e) => e.isActive('orderedList') },
       { label: 'Quote', title: 'Blockquote (Ctrl+Shift+B)', run: (e) => e.chain().focus().toggleBlockquote().run(), active: (e) => e.isActive('blockquote') },
       { label: 'Side note', title: 'Side note, shown in the margin (Ctrl+Alt+N)', run: (e) => e.chain().focus().toggleSideNote().run(), active: (e) => e.isActive('sideNote') },
+      { label: 'Fun fact', title: 'Fun fact, shown with the turtle', run: (e) => e.chain().focus().toggleFunFact().run(), active: (e) => e.isActive('funFact') },
     ],
     [
       { label: 'Code', title: 'Code block (Ctrl+Alt+C)', cls: 'tb__mono', run: (e) => e.chain().focus().toggleCodeBlock({ language: 'text' }).run(), active: (e) => e.isActive('codeBlock') },

@@ -9,6 +9,7 @@ import { LANGUAGES } from './hl';
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
     sideNote: { toggleSideNote: () => ReturnType };
+    funFact: { toggleFunFact: () => ReturnType };
   }
 }
 
@@ -186,6 +187,19 @@ export const SideNote = Node.create({
     return { toggleSideNote: () => ({ commands }) => commands.toggleNode(this.name, 'paragraph') };
   },
   addKeyboardShortcuts() { return { 'Mod-Alt-n': () => this.editor.commands.toggleSideNote() }; },
+});
+
+/** A fun fact: `<div class="fact">` with inline content; the public page draws the turtle next to it. */
+export const FunFact = Node.create({
+  name: 'funFact',
+  group: 'block',
+  content: 'inline*',
+  defining: true,
+  parseHTML() { return [{ tag: 'div.fact', priority: 60 }]; },
+  renderHTML({ HTMLAttributes }) { return ['div', mergeAttributes(HTMLAttributes, { class: 'fact' }), 0]; },
+  addCommands() {
+    return { toggleFunFact: () => ({ commands }) => commands.toggleNode(this.name, 'paragraph') };
+  },
 });
 
 /** Code block with a language <select> above the code. */
