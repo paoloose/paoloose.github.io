@@ -36,9 +36,9 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
   .plist { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
   .plist > li { padding: 0.8rem 0 0.85rem; border-top: 1px solid var(--rule); }
   /* featured projects: a little drawing on the left (a touch dimmer in dark mode) */
-  .plist > li.has-icon { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .plist > li.has-icon { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: 1rem; align-items: start; }
   .has-icon > :not(.logo) { grid-column: 2; }
-  .logo { grid-row: 1 / span 3; width: 3.25rem; height: 3.25rem; margin-top: 0.15rem; transition: rotate 0.3s, scale 0.3s; }
+  .logo { grid-row: 1 / span 3; width: 4rem; height: 4rem; margin-top: 0.1rem; transition: rotate 0.3s, scale 0.3s; }
   li:hover .logo { rotate: -6deg; scale: 1.06; }
   :global(.dark) .logo { filter: brightness(0.88) contrast(1.05); }
   @media (prefers-reduced-motion: reduce) { .logo { transition: none; } }
