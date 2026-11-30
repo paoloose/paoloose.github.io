@@ -8,7 +8,7 @@ Project `oqfrpwwqyaczawlbmdbj`. The contract every page codes against is `docs/L
 supabase/
   migrations/
     20261128000100_live_schema.sql     tables, select-only RLS policies, grants, guestbook_public view
-    20261128000200_live_storage.sql    public buckets `gallery` and `media` (no storage policies)
+    20261128000200_live_storage.sql    public buckets `gallery` and `media` (no storage policies; `media` is legacy)
     20261128000300_live_functions.sql  password check/set, rate limit, counters (service_role only)
     20261128000400_live_pet.sql        pet feed, like-key bookkeeping trigger, gallery reorder
     20261128000500_live_lockdown.sql   revoke rpc access to the project's rls_auto_enable()
@@ -72,5 +72,5 @@ same algorithm as `$2b$`/`$2y$`. Never put the plaintext in SQL: it would end up
 
 - Expired sessions are purged on every login. Windowed `rate_hits` rows older than two days are
   purged now and then by `rate_hit()`; `like:<slug>` rows are kept forever (that is the
-  "1 like per ip per post" memory) and are removed when the post is deleted.
+  "1 like per ip per post" memory).
 - To reset the public counters: `update public.counters set value = 0 where key in ('visits','pokes','feeds');`

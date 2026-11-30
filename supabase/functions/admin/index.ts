@@ -6,7 +6,7 @@ const SUPA_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const db = createClient(SUPA_URL, SERVICE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
-const MAX_BODY = 1536 * 1024; // posts.save carries content_html up to ~1 MB
+const MAX_BODY = 64 * 1024; // notes and settings only; files go straight to storage
 const SESSION_DAYS = 7;
 
 // --- shared http helpers (kept in sync with ../public/index.ts) --------------------
@@ -141,18 +141,6 @@ function obj(v: unknown, field: string): Record<string, unknown> {
   return v as Record<string, unknown>;
 }
 
-function slugify(s: string) {
-  return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100).replace(/-+$/g, '') || 'post';
-}
-
-async function uniqueSlug(base: string, selfId: string | null) {
-  const rows = check(await db.from('posts').select('id, slug').like('slug', `${base}%`)) as { id: string; slug: string }[];
-  const taken = new Set(rows.filter((r) => r.id !== selfId).map((r) => r.slug));
-  if (!taken.has(base)) return base;
-  for (let i = 2; ; i++) if (!taken.has(`${base}-${i}`)) return `${base}-${i}`;
-}
-
 // --- sessions --------------------------------------------------------------------
 
 function b64url(bytes: Uint8Array) {
@@ -186,45 +174,6 @@ async function verifyPassword(req: Request, password: unknown) {
 }
 
 // --- content ---------------------------------------------------------------------
-
-const POST_LIST = 'id, slug, title, summary, cover_url, tags, published, published_at, created_at, updated_at';
-const POST_FULL = `${POST_LIST}, content_html`;
-
-async function savePost(p: Record<string, unknown>) {
-  const selfId = has(p, 'id') ? id(p.id) : null;
-  const cur = selfId
-    ? check(await db.from('posts').select('id, slug, title, published, published_at').eq('id', selfId).maybeSingle()) as
-      { id: string; slug: string; title: string; published: boolean; published_at: string | null } | null
-    : null;
-  if (selfId && !cur) throw new HttpError(404, 'no such post');
-
-  const row: Record<string, unknown> = {};
-  if (has(p, 'title') || !cur) row.title = text(p.title, 'title', 300).trim();
-  if (has(p, 'summary') || !cur) row.summary = text(p.summary, 'summary', 2000);
-  if (has(p, 'content_html') || !cur) row.content_html = text(p.content_html, 'content_html', 1_200_000);
-  if (has(p, 'cover_url')) row.cover_url = p.cover_url ? url(p.cover_url, 'cover_url', { relative: true }) : null;
-  if (has(p, 'tags')) {
-    if (!Array.isArray(p.tags) || p.tags.length > 30) throw bad('tags must be a list (max 30)');
-    row.tags = [...new Set(p.tags.map((t) => text(t, 'tag', 50).trim()).filter(Boolean))];
-  }
-  if (has(p, 'published')) row.published = bool(p.published, 'published');
-  if (has(p, 'published_at')) row.published_at = isoOrNull(p.published_at, 'published_at');
-
-  const title = (row.title as string | undefined) ?? cur?.title ?? '';
-  if (has(p, 'slug') || !cur) {
-    const given = text(p.slug, 'slug', 200).trim();
-    row.slug = await uniqueSlug(slugify(given || title), selfId);
-  }
-  const published = (row.published as boolean | undefined) ?? cur?.published ?? false;
-  const publishedAt = has(row, 'published_at') ? row.published_at : cur?.published_at ?? null;
-  if (published && !publishedAt) row.published_at = new Date().toISOString();
-
-  if (cur && !Object.keys(row).length) throw bad('nothing to save');
-  const q = cur ? db.from('posts').update(row).eq('id', cur.id) : db.from('posts').insert(row);
-  const r = await q.select(POST_FULL).single();
-  if (r.error?.code === '23505') throw new HttpError(409, 'that slug is taken, try again');
-  return { post: check(r) };
-}
 
 async function saveNote(n: Record<string, unknown>) {
   const selfId = has(n, 'id') ? id(n.id) : null;
@@ -274,12 +223,10 @@ async function savePhoto(p: Record<string, unknown>) {
 
 // --- uploads ---------------------------------------------------------------------
 
+// Only gallery photos are uploaded; blog images live next to their post in the repo.
 const BUCKET_TYPES: Record<string, Record<string, string>> = {
   gallery: { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif' },
-  media: { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif', 'image/svg+xml': 'svg' },
 };
-// What `upload` produces: <16 hex>/<sanitized name>. Anything else is refused by media.delete.
-const UPLOAD_PATH = /^[0-9a-f]{16}\/[a-z0-9][a-z0-9._-]{0,119}$/;
 
 function sanitizeFilename(name: string, ext: string) {
   const base = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -292,7 +239,7 @@ function sanitizeFilename(name: string, ext: string) {
 async function upload(b: Record<string, unknown>) {
   const bucket = text(b.bucket, 'bucket', 20);
   const types = BUCKET_TYPES[bucket];
-  if (!types) throw bad('bucket must be gallery or media');
+  if (!types) throw bad('bucket must be gallery');
   const contentType = text(b.contentType, 'contentType', 100).toLowerCase();
   const ext = types[contentType];
   if (!ext) throw bad(`contentType must be one of ${Object.keys(types).join(', ')}`);
@@ -360,18 +307,6 @@ serve(async (req, b) => {
       return { ok: true };
     }
 
-    case 'posts.list':
-      return { posts: check(await db.from('posts').select(POST_LIST).order('created_at', { ascending: false })) };
-    case 'posts.get': {
-      const post = check(await db.from('posts').select(POST_FULL).eq('id', id(b.id)).maybeSingle());
-      if (!post) throw new HttpError(404, 'no such post');
-      return { post };
-    }
-    case 'posts.save': return await savePost(obj(b.post, 'post'));
-    case 'posts.delete':
-      check(await db.from('posts').delete().eq('id', id(b.id)));
-      return { ok: true };
-
     case 'notes.list':
       return { notes: check(await db.from('notes').select('*').order('created_at', { ascending: false })) };
     case 'notes.save': return await saveNote(obj(b.note, 'note'));
@@ -397,12 +332,6 @@ serve(async (req, b) => {
     }
 
     case 'upload': return await upload(b);
-    case 'media.delete': {
-      const path = text(b.path, 'path', 200);
-      if (path.includes('..') || !UPLOAD_PATH.test(path)) throw bad('path must be one that upload returned');
-      await removeObject('media', path);
-      return { ok: true };
-    }
 
     case 'guestbook.list':
       return {

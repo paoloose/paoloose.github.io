@@ -4,11 +4,6 @@
 export const SUPA_URL = 'https://oqfrpwwqyaczawlbmdbj.supabase.co';
 export const SUPA_KEY = 'sb_publishable_rXaONL0gDErPMHFxClc8Og_ObWaWw0D';
 
-export interface Post {
-  id: string; slug: string; title: string; summary: string; content_html?: string;
-  cover_url: string | null; tags: string[]; published: boolean;
-  published_at: string | null; created_at: string; updated_at: string;
-}
 export interface Note { id: string; body_html: string; created_at: string; published: boolean }
 export interface Photo {
   id: string; url: string; storage_path: string | null; width: number; height: number;
@@ -20,7 +15,7 @@ export interface GuestEntry { id: string; name: string; website: string | null; 
 export interface NowPlaying { title: string; artist: string; url: string }
 export interface Pet { name: string; last_fed: string }
 
-/** GET a PostgREST path, e.g. rest('posts?select=slug,title&published=eq.true'). */
+/** GET a PostgREST path, e.g. rest('notes?select=id,body_html&published=eq.true'). */
 export async function rest<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
     ...init,

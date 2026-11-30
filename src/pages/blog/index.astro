@@ -1,8 +1,8 @@
 ---
 import Page from '../../layouts/Page.astro';
-import Live from '../../components/Live.astro';
+import PostList from '../../components/PostList.astro';
 ---
 <Page title="Blog" description="Notes on databases, compilers, containers and clusters.">
   <Fragment slot="lede">Longer notes on the layers underneath. <a href="/blog/rss.xml">RSS</a></Fragment>
-  <Live source="posts" empty="No posts yet. The turtle is still typing." />
+  <PostList />
 </Page>

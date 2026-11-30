@@ -1,28 +1,33 @@
 ---
-/**
- * A blog post. The build prints it with `post`; without it the article is an empty frame that
- * fillPost() (src/lib/post-client.ts) fills in the browser, for posts published after the last build.
- */
-import type { Post } from '../lib/supa';
-import { fmtDay, readingTime } from '../lib/format';
-import { tags } from '../lib/render';
+/** A blog post (src/content/blog): header, the MDX body with the post components, likes and neighbors. */
+import { render } from 'astro:content';
+import Fact from './prose/Fact.astro';
+import Diagram from './prose/Diagram.astro';
+import Table from './prose/Table.astro';
+import { postDate, type Post } from '../lib/blog';
+import { fmtDay } from '../lib/format';
 import '../styles/prose.css';
 
-interface Props { post?: Post; html?: string; likes?: number | undefined; newer?: Post | undefined; older?: Post | undefined; hidden?: boolean }
-const { post, html = '', likes, newer, older, hidden } = Astro.props;
-const date = post ? post.published_at ?? post.created_at : '';
+interface Props { post: Post; likes?: number | undefined; newer?: Post | undefined; older?: Post | undefined }
+const { post, likes, newer, older } = Astro.props;
+const { Content } = await render(post);
+const date = postDate(post);
+const words = (post.body ?? '').replace(/<[^>]+>|^import .*$/gm, ' ').split(/\s+/).filter(Boolean).length;
 ---
-<article class="post" data-slug={post?.slug} hidden={hidden}>
+<article class="post" data-slug={post.id}>
   <header class="post__head">
-    <h1>{post?.title}</h1>
-    <p class="post__summary" hidden={!post?.summary}>{post?.summary}</p>
+    <h1>{post.data.title}</h1>
+    <p class="post__summary">{post.data.summary}</p>
     <p class="post__meta">
-      <time class="meta" datetime={date}>{date && fmtDay(date)}</time>
-      <span class="meta post__time">{post && `${readingTime(html)} min read`}</span>
+      <time class="meta" datetime={date}>{fmtDay(date)}</time>
+      <span class="meta">{Math.max(1, Math.round(words / 220))} min read</span>
+      {post.data.draft && <span class="meta">draft</span>}
     </p>
-    <Fragment set:html={tags(post?.tags)} />
+    {post.data.tags.length > 0 && <ul class="tags" aria-label="Tags">{post.data.tags.map((t) => <li class="chip">{t}</li>)}</ul>}
   </header>
-  <div class="prose" set:html={html} />
+  <div class="prose">
+    <Content components={{ Fact, Diagram, table: Table }} />
+  </div>
   <footer class="post__end">
     <button type="button" class="like" aria-pressed="false">
       <svg class="like__heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 4.8 6.5 4.5c2-.2 3.6.9 4.5 2.4.9-1.5 2.5-2.6 4.5-2.4 3.5.3 5.5 3.9 4.1 7.2C19.5 16.4 12 21 12 21z" /></svg>
@@ -31,8 +36,8 @@ const date = post ? post.published_at ?? post.created_at : '';
     </button>
     {(older || newer) && (
       <nav class="post__nav" aria-label="More posts">
-        {older && <a class="is-older" href={`/blog/${older.slug}/`} rel="prev"><span>← Older</span><b>{older.title}</b></a>}
-        {newer && <a class="is-newer" href={`/blog/${newer.slug}/`} rel="next"><span>Newer →</span><b>{newer.title}</b></a>}
+        {older && <a class="is-older" href={`/blog/${older.id}/`} rel="prev"><span>← Older</span><b>{older.data.title}</b></a>}
+        {newer && <a class="is-newer" href={`/blog/${newer.id}/`} rel="next"><span>Newer →</span><b>{newer.data.title}</b></a>}
       </nav>
     )}
     <p class="post__back"><a href="/blog/">← All posts</a><a href="#main">Back to top ↑</a></p>
@@ -40,7 +45,6 @@ const date = post ? post.published_at ?? post.created_at : '';
 </article>
 
 <script>
-  import { initLike } from '../lib/post-client';
-  // a frame without a slug yet is initialized by whoever fills it in
+  import { initLike } from '../lib/like';
   for (const post of document.querySelectorAll<HTMLElement>('.post[data-slug]')) initLike(post);
 </script>

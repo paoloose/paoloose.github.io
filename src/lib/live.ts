@@ -5,10 +5,10 @@
 // made in /admin show up on the next reload.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { rest, type Post, type Note, type Photo, type GuestEntry, type NowPlaying, type Pet, type GallerySettings } from './supa';
+import { rest, type Note, type Photo, type GuestEntry, type NowPlaying, type Pet, type GallerySettings } from './supa';
 import { query, type Source, type Sources } from './sources';
 
-export type { Post, Note, Photo, GuestEntry, NowPlaying, Pet };
+export type { Note, Photo, GuestEntry, NowPlaying, Pet };
 export interface Kv { now_playing: NowPlaying; pet: Pet; gallery: GallerySettings }
 
 const TTL = import.meta.env.DEV ? 10_000 : Infinity;
@@ -57,7 +57,7 @@ async function live<T>(path: string, cache: string, fallback: T, shape: (raw: an
 }
 
 const loaders = {} as { [S in Source]: () => Promise<Sources[S][]> };
-for (const s of ['posts', 'notes', 'gallery', 'guestbook'] as const) {
+for (const s of ['notes', 'gallery', 'guestbook'] as const) {
   (loaders as Record<Source, () => Promise<unknown[]>>)[s] = memo(() => live(query(s, 'build'), s, []));
 }
 

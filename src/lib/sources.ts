@@ -1,16 +1,11 @@
 // The live tables the public pages read, shared by the build (src/lib/live.ts) and the browser
 // (src/components/Live.astro), so both ask Supabase the same question. Contract: docs/LIVE.md.
-import type { Post, Note, Photo, GuestEntry } from './supa';
+import type { Note, Photo, GuestEntry } from './supa';
 
-export interface Sources { posts: Post; notes: Note; gallery: Photo; guestbook: GuestEntry }
+export interface Sources { notes: Note; gallery: Photo; guestbook: GuestEntry }
 export type Source = keyof Sources;
 
 const SOURCES: Record<Source, { from: string; build: string; list: string }> = {
-  posts: {
-    from: 'posts?published=eq.true&order=published_at.desc.nullslast,created_at.desc',
-    build: '*',
-    list: 'id,slug,title,summary,tags,published_at,created_at',
-  },
   notes: {
     from: 'notes?published=eq.true&order=created_at.desc',
     build: '*',

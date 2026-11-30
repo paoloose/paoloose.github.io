@@ -27,6 +27,7 @@
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose img { display: block; height: auto; max-width: 100%; margin: 0 auto; border-radius: 3px; }
 .prose figure { margin: 2em 0; }
+.prose figcaption > p { margin: 0; }
 .prose figcaption { margin-top: 0.7em; text-align: center; font-size: 0.92rem; color: var(--muted); line-height: 1.45; text-wrap: balance; }
 
 /* inline code */
@@ -49,6 +50,8 @@
 .prose td code { white-space: nowrap; }
 
 /* fun facts: <div class="fact">, a small card with the Blobmoji turtle */
+.prose .fact > :last-child { margin-bottom: 0; }
+.prose .fact > :first-child { margin-top: 0; }
 .prose .fact { position: relative; padding: 1.75rem 1.1rem 0.9rem 4.1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--soft); font-size: 0.97rem; line-height: 1.5; }
 .prose .fact::before { content: ''; position: absolute; left: 0.95rem; top: 0.95rem; width: 2.3rem; height: 2.3rem; background: url('/mascot/turtle.svg') center / contain no-repeat; transform: scaleX(-1) rotate(-6deg); }
 .prose .fact::after { content: 'Fun fact'; position: absolute; left: 4.1rem; top: 0.7rem; font: 500 0.66rem/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
@@ -93,26 +96,18 @@
 }
 @media (prefers-reduced-motion: reduce) { .like__heart { transition: none; } }
 
-/* highlight.js classes, a quiet palette (build time output and the client fallback both use them) */
-:root {
-  --hl-com: #7c7670; --hl-kw: #7a3f8c; --hl-str: #2f6f3a; --hl-num: #9a4f1c; --hl-fn: #245a85;
-  --hl-type: #7a5a12; --hl-attr: #2c5f6e; --hl-meta: #8a6b2e; --hl-del: #a33a3a; --hl-add: #2f6f3a;
+/* code: Shiki's css-variables theme (astro.config.mjs), a quiet palette for each theme */
+.prose {
+  --astro-code-foreground: var(--fg); --astro-code-background: var(--soft);
+  --astro-code-token-comment: #7c7670; --astro-code-token-keyword: #7a3f8c; --astro-code-token-string: #2f6f3a;
+  --astro-code-token-string-expression: #2f6f3a; --astro-code-token-constant: #9a4f1c; --astro-code-token-function: #245a85;
+  --astro-code-token-parameter: var(--fg); --astro-code-token-punctuation: var(--fg); --astro-code-token-link: #2c5f6e;
 }
-:root.dark {
-  --hl-com: #8b847b; --hl-kw: #c9a3d9; --hl-str: #a6cf96; --hl-num: #e1ab83; --hl-fn: #93bde0;
-  --hl-type: #dcc286; --hl-attr: #8fc6cf; --hl-meta: #cfb07a; --hl-del: #e89a9a; --hl-add: #a6cf96;
+:root.dark .prose {
+  --astro-code-token-comment: #8b847b; --astro-code-token-keyword: #c9a3d9; --astro-code-token-string: #a6cf96;
+  --astro-code-token-string-expression: #a6cf96; --astro-code-token-constant: #e1ab83; --astro-code-token-function: #93bde0;
+  --astro-code-token-link: #8fc6cf;
 }
-.hljs-comment, .hljs-quote { color: var(--hl-com); }
-.hljs-keyword, .hljs-selector-tag, .hljs-built_in.hljs-keyword { color: var(--hl-kw); }
-.hljs-string, .hljs-regexp, .hljs-char, .hljs-addition, .hljs-template-tag { color: var(--hl-str); }
-.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: var(--hl-num); }
-.hljs-title, .hljs-section, .hljs-built_in, .hljs-function .hljs-title { color: var(--hl-fn); }
-.hljs-type, .hljs-class .hljs-title, .hljs-title.class_ { color: var(--hl-type); }
-.hljs-attr, .hljs-attribute, .hljs-name, .hljs-tag, .hljs-property, .hljs-selector-class, .hljs-variable.constant_ { color: var(--hl-attr); }
-.hljs-meta, .hljs-meta .hljs-keyword, .hljs-doctag { color: var(--hl-meta); }
-.hljs-variable.language_, .hljs-params { color: inherit; }
-.hljs-deletion { color: var(--hl-del); }
-.hljs-addition { color: var(--hl-add); }
-.hljs-emphasis { font-style: italic; }
-.hljs-strong { font-weight: 600; }
-.hljs-operator, .hljs-punctuation { color: inherit; }
+/* YAML keys come out as keywords; give them the quieter attribute color */
+.prose [data-language='yaml'] { --astro-code-token-keyword: #2c5f6e; }
+:root.dark .prose [data-language='yaml'] { --astro-code-token-keyword: #8fc6cf; }

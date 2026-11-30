@@ -1,0 +1,39 @@
+<svg aria-label="Derivative timing. When R completes the pair, the S∧R allowance lands before R's first stage. When S completes it, the allowance lands after S's g20 authorization gate, which follows the allow and deny stages." font-family="inherit" role="img" viewbox="0 0 480 330">
+<g fill="currentColor" font-size="15.5" font-weight="600" text-anchor="middle">
+<text x="122" y="22">R adopted, S active</text>
+<text x="358" y="22">S adopted, R active</text>
+</g>
+<g fill="none" opacity="0.5" stroke="currentColor" stroke-width="1.1">
+<path d="M122 66 L122 78 M122 106 L122 118 M122 146 L122 158 M122 186 L122 198 M122 226 L122 238 M358 66 L358 78 M358 106 L358 118 M358 146 L358 158 M358 186 L358 198 M358 226 L358 238 M358 266 L358 278"></path>
+</g>
+<g stroke="currentColor" stroke-width="1.25">
+<rect fill="currentColor" fill-opacity="0.14" height="28" rx="5" width="200" x="22" y="38"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="22" y="78"></rect>
+<rect fill="none" height="28" rx="14" stroke-dasharray="4 3" width="200" x="22" y="118"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="22" y="158"></rect>
+<rect fill="none" height="28" rx="14" stroke-dasharray="4 3" width="200" x="22" y="198"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="22" y="238"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="258" y="38"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="258" y="78"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="258" y="118"></rect>
+<rect fill="none" height="28" rx="14" stroke-dasharray="4 3" width="200" x="258" y="158"></rect>
+<rect fill="currentColor" fill-opacity="0.14" height="28" rx="5" width="200" x="258" y="198"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="258" y="238"></rect>
+<rect fill="none" height="28" rx="5" width="200" x="258" y="278"></rect>
+</g>
+<g fill="currentColor" font-size="15" text-anchor="middle">
+<text font-weight="600" x="122" y="57">S∧R allowance</text>
+<text x="122" y="97">10 · KEDA</text>
+<text x="122" y="137">gate · KEDA ready</text>
+<text x="122" y="177">20 · ScaledObjects</text>
+<text x="122" y="217">gate · lag visible</text>
+<text x="122" y="257">30 · dashboards</text>
+<text x="358" y="57">10 · scanner</text>
+<text x="358" y="97">20 · ALLOW policies</text>
+<text x="358" y="137">21 · deny by default</text>
+<text x="358" y="177">gate g20 · authz</text>
+<text font-weight="600" x="358" y="217">S∧R allowance</text>
+<text x="358" y="257">30 · STRICT mTLS</text>
+<text x="358" y="297">40 · verify images</text>
+</g>
+</svg>

@@ -24,8 +24,8 @@
 @keyframes skel { from { opacity: 0.45; } to { opacity: 1; } }
 
 /* full lists of text rows: between hairlines */
-.live:not(.live--compact) :is(.note, .post-row, .entry) { padding: 1rem 0; border-top: 1px solid var(--rule); }
-.live:not(.live--compact) :is(.note, .post-row, .entry):last-child { border-bottom: 1px solid var(--rule); }
+.live:not(.live--compact) :is(.note, .entry) { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.live:not(.live--compact) :is(.note, .entry):last-child { border-bottom: 1px solid var(--rule); }
 
 /* notes */
 .note { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.3rem 1.2rem; }
@@ -36,15 +36,6 @@
 .live--compact .note { grid-template-columns: 3.1rem 1fr; gap: 0.5em; }
 .live--compact .note > time { padding-top: 0.2em; white-space: nowrap; }
 .live--compact .note + .note { margin-top: 0.55em; }
-
-/* posts */
-.live:not(.live--compact) .post-row { padding: 1.4rem 0 1.5rem; }
-.post-row h2 { margin: 0.3rem 0 0.45rem; font-size: 1.4rem; }
-.post-row h2 a { text-decoration-color: transparent; }
-.post-row h2 a:hover { text-decoration-color: currentColor; }
-.post-row p { margin: 0 0 0.7rem; color: var(--muted); }
-.live--compact .post-row + .post-row { margin-top: 0.25em; }
-.live--compact .post-row time { white-space: nowrap; }
 
 /* guestbook */
 .entry__msg { margin: 0 0 0.35rem; white-space: pre-line; overflow-wrap: anywhere; }

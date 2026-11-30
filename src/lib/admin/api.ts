@@ -83,7 +83,7 @@ export async function logout() {
 interface Upload { path: string; signedUrl: string; token: string; publicUrl: string }
 
 /** Ask for a signed upload URL, PUT the file there, return where it lives. */
-export async function upload(bucket: 'gallery' | 'media', file: Blob, filename: string): Promise<Upload> {
+export async function upload(bucket: 'gallery', file: Blob, filename: string): Promise<Upload> {
   const type = file.type || 'application/octet-stream';
   const u = await call<Upload>('upload', { bucket, filename, contentType: type });
   const res = await fetch(u.signedUrl, {

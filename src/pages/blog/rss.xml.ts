@@ -1,18 +1,18 @@
 import type { APIRoute } from 'astro';
-import { load } from '../../lib/live';
+import { getPosts, postDate } from '../../lib/blog';
 import { esc } from '../../lib/format';
 
 export const GET: APIRoute = async ({ site }) => {
   const at = (path: string) => new URL(path, site).href;
-  const items = (await load('posts')).map((p) => {
-    const url = at(`/blog/${p.slug}/`);
+  const items = (await getPosts()).filter((p) => !p.data.draft).map((p) => {
+    const url = at(`/blog/${p.id}/`);
     return `    <item>
-      <title>${esc(p.title)}</title>
+      <title>${esc(p.data.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <pubDate>${new Date(p.published_at ?? p.created_at).toUTCString()}</pubDate>
-      <description>${esc(p.summary ?? '')}</description>
-${p.tags.map((t) => `      <category>${esc(t)}</category>`).join('\n')}
+      <pubDate>${new Date(postDate(p)).toUTCString()}</pubDate>
+      <description>${esc(p.data.summary)}</description>
+${p.data.tags.map((t) => `      <category>${esc(t)}</category>`).join('\n')}
     </item>`;
   }).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

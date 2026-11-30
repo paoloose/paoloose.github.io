@@ -1,0 +1,41 @@
+---
+/** Blog posts, newest first: full rows for /blog/, or titles and short dates for the home sidebar. */
+import { getPosts, postDate } from '../lib/blog';
+import { fmtDay, fmtShort } from '../lib/format';
+interface Props { limit?: number; compact?: boolean }
+const { limit, compact = false } = Astro.props;
+const posts = (await getPosts()).slice(0, limit);
+---
+{posts.length === 0 ? (
+  <p class="empty">No posts yet. The turtle is still typing.</p>
+) : (
+  <ol class:list={['posts', { 'posts--compact': compact }]}>
+    {posts.map((p) => {
+      const date = postDate(p);
+      const link = <a href={`/blog/${p.id}/`}>{p.data.title}</a>;
+      return compact ? (
+        <li>{link} <time class="meta" datetime={date}>{fmtShort(date)}</time>{p.data.draft && <span class="meta"> draft</span>}</li>
+      ) : (
+        <li>
+          <time class="meta" datetime={date}>{fmtDay(date)}</time>{p.data.draft && <span class="meta"> · draft</span>}
+          <h2>{link}</h2>
+          <p>{p.data.summary}</p>
+          {p.data.tags.length > 0 && <ul class="tags" aria-label="Tags">{p.data.tags.map((t) => <li class="chip">{t}</li>)}</ul>}
+        </li>
+      );
+    })}
+  </ol>
+)}
+
+<style>
+  .posts { margin: 0; padding: 0; list-style: none; }
+  .posts:not(.posts--compact) > li { padding: 1.4rem 0 1.5rem; border-top: 1px solid var(--rule); }
+  .posts:not(.posts--compact) > li:last-child { border-bottom: 1px solid var(--rule); }
+  h2 { margin: 0.3rem 0 0.45rem; font-size: 1.4rem; }
+  h2 a { text-decoration-color: transparent; }
+  h2 a:hover { text-decoration-color: currentColor; }
+  p { margin: 0 0 0.7rem; color: var(--muted); }
+  .posts--compact > li + li { margin-top: 0.25em; }
+  .posts--compact time { white-space: nowrap; }
+  .empty { margin: 0; color: var(--muted); }
+</style>

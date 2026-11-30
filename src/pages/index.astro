@@ -7,6 +7,7 @@ import TurtleRun from '../components/TurtleRun.astro';
 import NowPlaying from '../components/NowPlaying.astro';
 import Clock from '../components/Clock.astro';
 import Live from '../components/Live.astro';
+import PostList from '../components/PostList.astro';
 ---
 <Layout>
   <div class="page">
@@ -58,9 +59,8 @@ import Live from '../components/Live.astro';
       </section>
       <section>
         <h2 class="n-head">Writing</h2>
-        <Live source="posts" limit={4} compact empty="No posts yet. The turtle is still typing.">
-          <a class="live__more" href="/blog/">All posts →</a>
-        </Live>
+        <PostList limit={4} compact />
+        <a class="more" href="/blog/">All posts →</a>
       </section>
     </aside>
   </div>
@@ -106,6 +106,7 @@ import Live from '../components/Live.astro';
   .side { margin-top: 3rem; padding-left: 2rem; border-left: 1px solid var(--rule); font-size: 0.95rem; }
   .side section + section { margin-top: 1.5rem; }
   .side h2 { margin: 0 0 0.45rem; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+  .more { display: inline-block; margin-top: 0.5rem; font-size: 0.88rem; }
   @media (min-height: 860px) and (min-width: 1001px) { .side { position: sticky; top: 4.5rem; } }
 
   @media (max-width: 1000px) {

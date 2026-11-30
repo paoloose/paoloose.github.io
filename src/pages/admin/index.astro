@@ -3,7 +3,7 @@
 import AdminLayout from '../../components/admin/AdminLayout.astro';
 import ThemeToggle from '../../components/ThemeToggle.astro';
 const nav = [
-  ['posts', 'Posts'], ['notes', 'Notes'], ['gallery', 'Gallery'], ['guestbook', 'Guestbook'],
+  ['notes', 'Notes'], ['gallery', 'Gallery'], ['guestbook', 'Guestbook'],
   ['status', 'Now playing'], ['account', 'Account'],
 ] as const;
 ---
@@ -28,7 +28,7 @@ const nav = [
 
     <div class="shell" hidden>
       <aside class="side">
-        <a class="side__brand" href="#/posts"><span class="side__handle">@paoloose</span> <span class="side__sub mono">admin</span></a>
+        <a class="side__brand" href="#/notes"><span class="side__handle">@paoloose</span> <span class="side__sub mono">admin</span></a>
         <nav class="nav" aria-label="Sections">
           {nav.map(([k, label]) => (
             <a class="nav__link" href={`#/${k}`} data-nav={k}>

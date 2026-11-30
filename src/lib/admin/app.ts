@@ -1,8 +1,7 @@
 // /admin/ client app: login gate, hash router, global shortcuts.
 import { session, me, login, logout, onUnauthorized, call } from './api';
-import { $, toast, errMsg, confirmDialog } from './ui';
+import { $, errMsg, confirmDialog } from './ui';
 import type { View } from './views/types';
-import { postsList, postEdit } from './views/posts';
 import { notesView } from './views/notes';
 import { galleryView } from './views/gallery';
 import { guestbookView, statusView, accountView } from './views/misc';
@@ -19,8 +18,7 @@ const badge = $('.nav__badge');
 
 const setPending = (n: number) => { badge.textContent = n ? String(n) : ''; badge.hidden = !n; };
 
-const routes: Record<string, (p: string[]) => View> = {
-  posts: (p) => (p[0] ? postEdit(p[0]) : postsList()),
+const routes: Record<string, () => View> = {
   notes: () => notesView(),
   gallery: () => galleryView(),
   guestbook: () => guestbookView(setPending),
@@ -32,19 +30,19 @@ let current: View | null = null;
 let currentHash = '';
 
 function parse() {
-  const [name = 'posts', ...params] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  return routes[name] ? { name, params } : { name: 'posts', params: [] };
+  const [name = 'notes'] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  return routes[name] ? name : 'notes';
 }
 
 async function route() {
   if (current?.dirty?.() && location.hash !== currentHash) {
     const go = await confirmDialog('Leave without saving?', 'Your changes stay in a local draft on this device, so you can restore them later.', 'Leave', false);
-    if (!go) { history.replaceState(null, '', currentHash || '#/posts'); return; }
+    if (!go) { history.replaceState(null, '', currentHash || '#/notes'); return; }
   }
-  const { name, params } = parse();
+  const name = parse();
   current?.destroy?.();
-  current = routes[name]!(params);
-  currentHash = location.hash || '#/posts';
+  current = routes[name]!();
+  currentHash = location.hash || '#/notes';
   viewEl.replaceChildren(current.el);
   for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-nav]')) {
     if (a.dataset.nav === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -128,9 +126,3 @@ export async function boot() {
   }
 }
 
-if (import.meta.env.DEV) {
-  (window as unknown as Record<string, unknown>).__admin = {
-    roundTrip: async (html: string) => (await import('./editor/post-editor')).roundTrip(html),
-    toast,
-  };
-}

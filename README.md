@@ -6,6 +6,7 @@ My little home on the web: a static [Astro](https://astro.build) site on GitHub 
 ```sh
 npm ci && npm run dev     # http://localhost:4321, edits reload as you save
 npm run check             # types
+npm run new "Post title"  # a new blog post (a draft), open it in the dev server and write
 npm run build             # static site in dist/
 ```
 
@@ -18,14 +19,36 @@ npm run build             # static site in dist/
 | GitHub and LinkedIn links | `src/components/SocialLinks.astro` |
 | which projects show, pinned order, blurbs, badges | `src/components/Projects.astro` |
 | inner page shell (title + lede) | `src/layouts/Page.astro` |
-| posts, notes, photos, guestbook, now playing | `/admin/` (Supabase, see `docs/LIVE.md`) |
+| blog posts | `src/content/blog/<slug>/index.mdx` |
+| notes, photos, guestbook, now playing | `/admin/` (Supabase, see `docs/LIVE.md`) |
 
-Content is written in the `.astro` files themselves, so the dev server reloads on every save.
+Content is written in the `.astro` and `.mdx` files themselves, so the dev server reloads on every save.
+
+## Writing a post
+
+`npm run new "Title"` creates `src/content/blog/<slug>/index.mdx` as a draft (drafts only show in
+`npm run dev`). Write Markdown; keep images and diagrams in the same folder. Besides plain Markdown:
+
+```mdx
+import graph from './graph.svg?raw';
+
+<Fact>
+  A fun fact, in a card with the turtle.
+</Fact>
+
+<Diagram svg={graph}>
+  The caption. The SVG is inlined, so `currentColor` follows the theme.
+</Diagram>
+
+<aside>A side note, in the margin on wide screens.</aside>
+```
+
+Remove `draft: true` and push to publish. Likes are counted per slug, so don't rename a published post's folder.
 
 ## Live data
 
-Pages are printed at build time from Supabase, then refreshed in the browser, so changes made in
-`/admin/` show up without a deploy. Lists go through `src/components/Live.astro`: one query
+Notes, photos and the guestbook are printed at build time from Supabase, then refreshed in the
+browser, so changes made in `/admin/` show up without a deploy. Lists go through `src/components/Live.astro`: one query
 (`src/lib/sources.ts`) and one renderer (`src/lib/render.ts`) for both the build and the browser.
 `data/*.cache.json` are the committed fallbacks the build uses when Supabase or GitHub are down;
 builds rewrite them only when something changed. The site redeploys on every push to `main` and once a day.

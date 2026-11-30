@@ -1,0 +1,12 @@
+---
+/**
+ * <Diagram svg={raw}>caption</Diagram> in a post. `raw` is an SVG imported with `?raw`; it is inlined
+ * so it can use currentColor and the theme's CSS variables. The children are the caption.
+ */
+interface Props { svg: string }
+const { svg } = Astro.props;
+---
+<figure class="diagram">
+  <Fragment set:html={svg} />
+  {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
+</figure>

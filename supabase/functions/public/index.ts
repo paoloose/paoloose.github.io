@@ -97,6 +97,19 @@ const rateHit = (bucket: string, ip: string, max: number, windowSeconds: number)
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+// Posts are static files in the site's repo (src/content/blog), so a post exists when the site serves it.
+const SITE = 'https://paoloose.site';
+const seenPosts = new Map<string, number>(); // slug -> when it last answered 200
+async function postExists(slug: string) {
+  const at = seenPosts.get(slug);
+  if (at && Date.now() - at < 36e5) return true;
+  const res = await fetch(`${SITE}/blog/${slug}/`, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(5000) })
+    .catch(() => { throw new HttpError(503, 'could not reach the site, try again later'); });
+  if (res.status !== 200) return false;
+  seenPosts.set(slug, Date.now());
+  return true;
+}
+
 function validWebsite(s: string) {
   if (s.length > 200) return false;
   try { const u = new URL(s); return (u.protocol === 'http:' || u.protocol === 'https:') && !!u.hostname; }
@@ -132,9 +145,7 @@ serve(async (req, body) => {
     case 'like': {
       const slug = str(body.slug);
       if (!slug || slug.length > 120 || !SLUG.test(slug)) throw new HttpError(400, 'invalid slug');
-      const { data, error } = await db.from('posts').select('id').eq('slug', slug).eq('published', true).maybeSingle();
-      if (error) throw new HttpError(500, 'database error');
-      if (!data) throw new HttpError(404, 'no such post');
+      if (!(await postExists(slug))) throw new HttpError(404, 'no such post');
       const r = await bump(`like:${slug}`, `like:${slug}`, await ipHash(req), 1, null);
       return r.counted ? { likes: Number(r.value) } : { likes: Number(r.value), already: true };
     }

@@ -10,22 +10,12 @@ export const safeUrl = (u: string | null | undefined) => {
 };
 
 const time = (iso: string, fmt: (iso: string) => string) => `<time class="meta" datetime="${esc(iso)}">${fmt(iso)}</time>`;
-/** Tag chips, or nothing. */
-export const tags = (list: string[] = []) =>
-  list.length ? `<ul class="tags" aria-label="Tags">${list.map((t) => `<li class="chip">${esc(t)}</li>`).join('')}</ul>` : '';
 
 type Renderer<S extends Source> = (row: Sources[S], i: number, compact: boolean) => string;
 
 export const RENDER: { [S in Source]: Renderer<S> } = {
   notes: (n, _, compact) =>
     `<li class="note">${time(n.created_at, compact ? fmtShort : fmtDay)}<div class="note__body">${n.body_html}</div></li>`,
-
-  posts: (p, _, compact) => {
-    const when = p.published_at ?? p.created_at;
-    const link = `<a href="/blog/${encodeURIComponent(p.slug)}/">${esc(p.title)}</a>`;
-    if (compact) return `<li class="post-row">${link} ${time(when, fmtShort)}</li>`;
-    return `<li class="post-row">${time(when, fmtDay)}<h2>${link}</h2>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}${tags(p.tags)}</li>`;
-  },
 
   gallery: (p, i) => {
     const cap = (p.caption ? `<span class="photo__cap">${esc(p.caption)}</span>` : '') + (p.taken_on ? `<span class="meta photo__date">${esc(p.taken_on)}</span>` : '');

@@ -1,0 +1,60 @@
+<svg aria-label="Migration pipeline: plat adopt commits, one Argo CD sync runs PreSync precheck, then stages and gates by wave, then PostSync report. A failing precheck or gate goes to SyncFail, plat rollback, PreDelete guard, PostDelete undo, and ends RolledBack." font-family="inherit" role="img" viewbox="0 0 480 530">
+<defs>
+<marker id="m-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+</marker>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="1.25">
+<rect height="48" rx="6" width="240" x="30" y="14"></rect>
+<rect height="48" rx="6" width="240" x="30" y="88"></rect>
+<rect height="48" rx="6" width="240" x="30" y="162"></rect>
+<rect height="40" rx="6" width="240" x="30" y="236"></rect>
+<rect height="48" rx="20" width="240" x="30" y="300"></rect>
+<rect height="48" rx="6" width="240" x="30" y="374"></rect>
+<rect height="48" rx="6" width="166" x="300" y="300"></rect>
+<rect height="48" rx="6" width="166" x="300" y="374"></rect>
+<rect height="48" rx="6" width="166" x="300" y="448"></rect>
+<rect height="48" opacity="0.45" rx="6" width="240" x="30" y="448"></rect>
+</g>
+<g fill="none" marker-end="url(#m-arrow)" stroke="currentColor" stroke-width="1.25">
+<path d="M150 62 L150 86"></path>
+<path d="M150 136 L150 160"></path>
+<path d="M150 210 L150 234"></path>
+<path d="M150 276 L150 298"></path>
+<path d="M150 348 L150 372"></path>
+<path d="M383 348 L383 372"></path>
+<path d="M383 422 L383 446"></path>
+</g>
+<g fill="none" marker-end="url(#m-arrow)" opacity="0.45" stroke="currentColor" stroke-width="1.25">
+<path d="M150 422 L150 446"></path>
+</g>
+<g fill="none" marker-end="url(#m-arrow)" opacity="0.6" stroke="currentColor" stroke-width="1.25">
+<path d="M30 324 L14 324 L14 256 L28 256"></path>
+</g>
+<g fill="none" marker-end="url(#m-arrow)" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.25">
+<path d="M270 186 L383 186 L383 298"></path>
+<path d="M270 324 L298 324"></path>
+</g>
+<g fill="currentColor" text-anchor="middle">
+<text font-size="16" font-weight="600" x="150" y="35">plat adopt s</text>
+<text font-size="13.5" opacity="0.7" x="150" y="53">commits the enable file</text>
+<text font-size="16" x="150" y="109">One Argo CD sync</text>
+<text font-size="13.5" opacity="0.7" x="150" y="127">manual, at the pushed revision</text>
+<text font-size="16" x="150" y="183">PreSync · precheck</text>
+<text font-size="13.5" opacity="0.7" x="150" y="201">hard deps Ready, seams present</text>
+<text font-size="16" x="150" y="261">Stage · wave n</text>
+<text font-size="16" x="150" y="321">Gate Job · wave n+1</text>
+<text font-size="13.5" opacity="0.7" x="150" y="339">checks retried until timeout</text>
+<text font-size="16" x="150" y="395">PostSync · report</text>
+<text font-size="13.5" opacity="0.7" x="150" y="413">phase Ready, evidence stored</text>
+<text font-size="16" opacity="0.7" x="150" y="469">Derivatives completed</text>
+<text font-size="13.5" opacity="0.55" x="150" y="487">synced per declared timing</text>
+<text font-size="16" x="383" y="321">SyncFail hook</text>
+<text font-size="13.5" opacity="0.7" x="383" y="339">phase Failed</text>
+<text font-size="16" x="383" y="395">plat rollback</text>
+<text font-size="13.5" opacity="0.7" x="383" y="413">PreDelete guard</text>
+<text font-size="16" x="383" y="469">PostDelete undo</text>
+<text font-size="13.5" opacity="0.7" x="383" y="487">phase RolledBack</text>
+<text font-size="13.5" opacity="0.7" x="326" y="178">fail</text>
+</g>
+</svg>

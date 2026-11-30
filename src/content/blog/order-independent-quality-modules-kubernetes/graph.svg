@@ -1,0 +1,42 @@
+<svg aria-label="Module dependency graph: Base precedes O, M and R; M precedes S; M and O precede Rs; S and R softly precede Rs; the derivative S∧R depends on S and R." font-family="inherit" role="img" viewbox="0 0 480 372">
+<defs>
+<marker id="g-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+</marker>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="1.25">
+<rect height="38" rx="6" width="150" x="165" y="18"></rect>
+<rect height="38" rx="6" width="130" x="35" y="120"></rect>
+<rect height="38" rx="6" width="130" x="175" y="120"></rect>
+<rect height="38" rx="6" width="130" x="315" y="120"></rect>
+<rect height="38" rx="6" width="140" x="80" y="232"></rect>
+<rect height="38" rx="6" width="136" x="262" y="232"></rect>
+<path d="M380 336 L396 316 L452 316 L468 336 L452 356 L396 356 Z"></path>
+</g>
+<g fill="none" marker-end="url(#g-arrow)" stroke="currentColor" stroke-width="1.25">
+<path d="M205 56 L118 118"></path>
+<path d="M240 56 L240 118"></path>
+<path d="M275 56 L362 118"></path>
+<path d="M258 158 L314 230"></path>
+<path d="M222 158 L170 230"></path>
+<path d="M108 158 L132 230"></path>
+</g>
+<g fill="none" marker-end="url(#g-arrow)" opacity="0.6" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.1">
+<path d="M262 251 L222 251"></path>
+<path d="M345 158 L208 230"></path>
+</g>
+<g fill="none" opacity="0.75" stroke="currentColor" stroke-dasharray="1.5 3.5" stroke-width="1.1">
+<path d="M362 270 L398 316"></path>
+<path d="M428 158 L430 316"></path>
+</g>
+<g fill="currentColor" font-size="15" text-anchor="middle">
+<text x="240" y="42">Base platform</text>
+<text x="100" y="144"><tspan font-weight="600">O</tspan>  observability</text>
+<text x="240" y="144"><tspan font-weight="600">M</tspan>  mesh</text>
+<text x="380" y="144"><tspan font-weight="600">R</tspan>  elasticity</text>
+<text x="150" y="256"><tspan font-weight="600">Rs</tspan>  resilience</text>
+<text x="330" y="256"><tspan font-weight="600">S</tspan>  zero trust</text>
+<text font-weight="600" x="424" y="341">S∧R</text>
+</g>
+<text fill="currentColor" font-size="13" opacity="0.7" text-anchor="end" x="372" y="341">derivative</text>
+</svg>
