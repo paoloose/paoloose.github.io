@@ -17,6 +17,14 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
   return e;
 }
 
+/** A labelled control: <label class="field"><span class="field__label">…</span>control hint</label>. */
+export const field = (label: string, control: Node, opts: { hint?: string; mod?: string } = {}) =>
+  h('label', { class: `field${opts.mod ? ` field--${opts.mod}` : ''}` }, h('span', { class: 'field__label' }, label), control,
+    opts.hint ? h('span', { class: 'hint' }, opts.hint) : null);
+
+/** A view's title bar. */
+export const viewHead = (title: string, ...rest: Child[]) => h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, title), ...rest);
+
 export const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
 
 export function toast(msg: string, kind: 'ok' | 'err' | 'info' = 'ok') {

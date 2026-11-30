@@ -1,6 +1,6 @@
 import { rest, hunger, type NowPlaying, type Pet } from '../../supa';
 import { call, logout, session } from '../api';
-import { h, toast, errMsg, fmtDateTime, ago, confirmDialog } from '../ui';
+import { h, field, viewHead, toast, errMsg, fmtDateTime, ago, confirmDialog } from '../ui';
 import type { View } from './types';
 
 interface Entry { id: string; name: string; website: string | null; message: string; approved: boolean; created_at: string }
@@ -9,7 +9,7 @@ export function guestbookView(onCount: (n: number) => void): View {
   const el = h('section', { class: 'view' });
   const box = h('div', { 'aria-busy': 'true' }, h('p', { class: 'muted' }, 'Loading entries…'));
   let entries: Entry[] = [];
-  el.append(h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, 'Guestbook')), box);
+  el.append(viewHead('Guestbook'), box);
 
   const entry = (e: Entry) => {
     const toggle = h('button', { type: 'button', class: `btn btn--small${e.approved ? '' : ' btn--primary'}` }, e.approved ? 'Unapprove' : 'Approve');
@@ -63,13 +63,13 @@ export function statusView(): View {
 
   const form = h('form', { class: 'card stack' },
     h('h2', { class: 'card__title' }, 'Listening to'),
-    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Title'), title),
-    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Artist'), artist),
-    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Link'), url),
+    field('Title', title),
+    field('Artist', artist),
+    field('Link', url),
     npNote,
     h('div', { class: 'actions' }, clear, save));
   el.append(
-    h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, 'Now playing and pet')),
+    viewHead('Now playing and pet'),
     form,
     h('div', { class: 'card stack' }, h('h2', { class: 'card__title' }, 'Tortu, the shared pet'), petBox),
     h('div', { class: 'card stack' }, h('h2', { class: 'card__title' }, 'Counters'), counters));
@@ -134,9 +134,9 @@ export function accountView(): View {
   const s = session();
   const form = h('form', { class: 'card stack' },
     h('h2', { class: 'card__title' }, 'Change the password'),
-    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Current password'), cur),
-    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'New password'), next, h('span', { class: 'hint' }, 'At least 12 characters.')),
-    h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'New password, again'), again),
+    field('Current password', cur),
+    field('New password', next, { hint: 'At least 12 characters.' }),
+    field('New password, again', again),
     h('p', { class: 'hint' }, 'Other sessions are logged out when it changes.'),
     h('div', { class: 'actions' }, btn));
   form.addEventListener('submit', async (e) => {
@@ -150,7 +150,7 @@ export function accountView(): View {
     finally { btn.disabled = false; }
   });
   el.append(
-    h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, 'Account')),
+    viewHead('Account'),
     h('div', { class: 'card stack' },
       h('h2', { class: 'card__title' }, 'This session'),
       h('p', {}, s ? `Logged in until ${fmtDateTime(s.expires_at)}. The token lives in this tab only.` : 'Not logged in.'),

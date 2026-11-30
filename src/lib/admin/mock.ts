@@ -1,5 +1,6 @@
 // DEV ONLY (`/admin/?mock`): an in-memory stand-in for the `admin` edge function, so the UI can be
 // exercised and screenshotted before the backend is deployed. Never bundled in production builds.
+export {};
 const now = Date.now();
 const iso = (hAgo: number) => new Date(now - hAgo * 36e5).toISOString();
 const id = () => crypto.randomUUID();
@@ -49,7 +50,7 @@ const db = {
   ],
 };
 
-type Body = Record<string, any>;
+type Req = Record<string, any>;
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
 const save = <T extends { id: string }>(list: T[], item: Partial<T>, extra: (x: T) => void = () => {}) => {
   let row = item.id ? list.find((x) => x.id === item.id) : undefined;
@@ -59,7 +60,7 @@ const save = <T extends { id: string }>(list: T[], item: Partial<T>, extra: (x: 
   return row;
 };
 
-function admin(b: Body, token: string | null) {
+function admin(b: Req, token: string | null) {
   if (b.action === 'login') return b.password ? json({ token: 'mock-token', expires_at: new Date(now + 7 * 864e5).toISOString() }) : json({ error: 'bad password' }, 401);
   if (token !== 'mock-token') return json({ error: 'unauthorized' }, 401);
   const strip = ({ content_html, ...p }: any) => p;

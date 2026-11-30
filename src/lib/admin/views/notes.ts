@@ -1,6 +1,6 @@
 import type { Note } from '../../supa';
 import { call } from '../api';
-import { h, toast, errMsg, fmtDateTime, toLocalInput, fromLocalInput, confirmDialog, store, debounce } from '../ui';
+import { h, field, viewHead, toast, errMsg, fmtDateTime, toLocalInput, fromLocalInput, confirmDialog, store, debounce } from '../ui';
 import type { View } from './types';
 import type { NoteEditor } from '../editor/note-editor';
 
@@ -22,10 +22,10 @@ export function notesView(): View {
   const list = h('div', { class: 'notes', 'aria-busy': 'true' }, h('p', { class: 'muted' }, 'Loading notes…'));
 
   el.append(
-    h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, 'Notes')),
+    viewHead('Notes'),
     h('div', { class: 'composer card' }, mode, mount,
       h('div', { class: 'composer__foot' },
-        h('label', { class: 'field field--inline' }, h('span', { class: 'field__label' }, 'Date'), date),
+        field('Date', date, { mod: 'inline' }),
         h('label', { class: 'switch-wrap' }, pub, h('span', { class: 'switch-text' }, 'Published')),
         h('span', { class: 'grow' }), cancel, submit)),
     list);

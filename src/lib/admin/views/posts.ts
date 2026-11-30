@@ -1,7 +1,7 @@
 import type { Post } from '../../supa';
 import { call, upload } from '../api';
 import { prepareImage } from '../image';
-import { h, toast, errMsg, fmtDate, fmtDateTime, toLocalInput, fromLocalInput, slugify, confirmDialog, modal, store, debounce, ago } from '../ui';
+import { h, field, viewHead, toast, errMsg, fmtDate, fmtDateTime, toLocalInput, fromLocalInput, slugify, confirmDialog, modal, store, debounce, ago } from '../ui';
 import type { View } from './types';
 import type { PostEditor } from '../editor/post-editor';
 
@@ -40,8 +40,7 @@ export function postsList(): View {
     }));
   };
   el.append(
-    h('header', { class: 'vhead' },
-      h('h1', { class: 'vhead__title' }, 'Posts'),
+    viewHead('Posts',
       h('div', { class: 'vhead__actions' }, h('a', { class: 'btn btn--primary', href: '#/posts/new' }, 'New post'))),
     tabs, list);
   call<{ posts: Post[] }>('posts.list').then((r) => { posts = r.posts ?? []; paint(); })
@@ -84,9 +83,6 @@ export function postEdit(idParam: string): View {
   const info = h('p', { class: 'hint' });
   const edMount = h('div', { class: 'ed-wrap' }, h('p', { class: 'muted ed-loading' }, 'Loading editor…'));
 
-  const field = (label: string, input: HTMLElement, hint?: string) =>
-    h('label', { class: 'field' }, h('span', { class: 'field__label' }, label), input, hint ? h('span', { class: 'hint' }, hint) : null);
-
   el.append(
     h('header', { class: 'vhead vhead--sticky' },
       h('a', { class: 'back', href: '#/posts' }, '← Posts'),
@@ -98,10 +94,10 @@ export function postEdit(idParam: string): View {
       h('aside', { class: 'edit__side', 'aria-label': 'Post details' },
         h('div', { class: 'field field--row' }, h('span', { class: 'field__label' }, 'Published'),
           h('label', { class: 'switch-wrap' }, published, h('span', { class: 'switch-text' }, 'Visible on the site'))),
-        field('Date', pubAt, 'Set when first published if left empty.'),
-        field('Slug', slug, 'Lowercase, dashes. Follows the title until you edit it.'),
+        field('Date', pubAt, { hint: 'Set when first published if left empty.' }),
+        field('Slug', slug, { hint: 'Lowercase, dashes. Follows the title until you edit it.' }),
         field('Summary', summary),
-        field('Tags', tags, 'Comma separated.'),
+        field('Tags', tags, { hint: 'Comma separated.' }),
         h('div', { class: 'field' }, h('span', { class: 'field__label' }, 'Cover image'), cover,
           h('div', { class: 'cover' }, coverImg, h('div', { class: 'cover__btns' }, coverUp, coverDel)), coverFile),
         info)),

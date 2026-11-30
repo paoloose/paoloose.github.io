@@ -2,7 +2,7 @@ import { rest, type Photo } from '../../supa';
 import { call, upload } from '../api';
 import { prepareImage, isImage, type Format } from '../image';
 import { palette, placeFor } from '../palette';
-import { h, toast, errMsg, confirmDialog, store, debounce } from '../ui';
+import { h, field, viewHead, toast, errMsg, confirmDialog, store, debounce } from '../ui';
 import type { View } from './types';
 
 const OPTS = 'admin:gallery:opts';
@@ -58,7 +58,7 @@ export function galleryView(): View {
     finally { dates.disabled = false; }
   });
 
-  el.append(h('header', { class: 'vhead' }, h('h1', { class: 'vhead__title' }, 'Gallery'),
+  el.append(viewHead('Gallery',
     h('p', { class: 'vhead__note muted' }, 'New photos are placed next to the most similar colors. Drag or use the arrows to adjust.'),
     h('label', { class: 'switch-wrap' }, dates, h('span', { class: 'switch-text' }, 'Show dates on the gallery'))), drop, grid);
 
@@ -146,7 +146,7 @@ export function galleryView(): View {
     const input = (label: string, key: 'alt' | 'caption' | 'taken_on', ph: string) => {
       const inp = h('input', { class: 'input input--small', value: p[key] ?? '', placeholder: ph, 'aria-label': label });
       inp.addEventListener('input', () => { p[key] = inp.value; if (key === 'alt') c.classList.toggle('no-alt', !inp.value.trim()); persist(p, c); });
-      return h('label', { class: 'field field--tight' }, h('span', { class: 'field__label' }, label), inp);
+      return field(label, inp, { mod: 'tight' });
     };
     const pubBox = h('input', { type: 'checkbox', class: 'switch', checked: p.published });
     pubBox.addEventListener('change', () => {
