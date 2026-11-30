@@ -8,6 +8,7 @@ export interface Project {
   id: string;          // "maridbel", or "fisirc/elenadb" for other owners
   name: string;
   owner: string;
+  scope?: string | undefined; // shown before the name: the owner, for repos of other owners
   url: string;
   homepage: string | null;
   blurb: string;
@@ -27,7 +28,7 @@ export interface Curation {
   forks: string[];     // forks of mine worth showing (forks are hidden otherwise)
   pinned: string[];    // in this order, before everything else
   hideLanguages: string[];
-  overrides: Record<string, { name?: string; blurb?: string; badge?: string; icon?: string; homepage?: string }>;
+  overrides: Record<string, { name?: string; blurb?: string; badge?: string; icon?: string; homepage?: string; url?: string }>;
 }
 
 interface RawRepo {
@@ -117,7 +118,9 @@ export async function getProjects(c: Curation): Promise<Project[]> {
       const id = idOf(c, r);
       const o = c.overrides[id] ?? {};
       return {
-        id, name: o.name ?? r.name, owner: r.owner.login, url: r.html_url, homepage: o.homepage ?? (r.homepage || null),
+        id, name: o.name ?? r.name, owner: r.owner.login, url: o.url ?? r.html_url,
+        // a link of its own (an org page, say) names the project by itself
+        scope: r.owner.login.toLowerCase() !== c.user.toLowerCase() && !o.url ? r.owner.login : undefined, homepage: o.homepage ?? (r.homepage || null),
         blurb: o.blurb ?? r.description ?? '',
         languages: (langs[r.full_name]?.langs ?? (r.language ? [r.language] : [])).filter((l) => !hidden.has(l)),
         stars: r.stargazers_count, created: r.created_at.slice(0, 10), pushed: r.pushed_at.slice(0, 10),

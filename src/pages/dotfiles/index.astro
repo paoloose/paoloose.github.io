@@ -1,0 +1,124 @@
+---
+/**
+ * My desktop setup, from github.com/paoloose/dotfiles. Not a project: it's where I live.
+ * Screenshots are in src/assets/dotfiles (optimized at build time, full size on click).
+ */
+import { Image, getImage } from 'astro:assets';
+import { Code } from 'astro:components';
+import Page from '../../layouts/Page.astro';
+import '../../styles/prose.css';
+import desktop from '../../assets/dotfiles/2023-09-desktop.png';
+import laptop from '../../assets/dotfiles/2023-09-laptop.png';
+import apr from '../../assets/dotfiles/2023-04.png';
+import mar from '../../assets/dotfiles/2023-03.png';
+import jan from '../../assets/dotfiles/2023-01.png';
+
+const REPO = 'https://github.com/paoloose/dotfiles';
+
+const stack = [
+  ['Window manager', 'i3'],
+  ['OS', 'Debian trixie/sid'],
+  ['Terminal', 'kitty'],
+  ['Shell', 'zsh + powerlevel10k'],
+  ['Compositor', 'picom'],
+  ['Launcher', 'rofi'],
+  ['Status bar', 'i3status'],
+  ['Lock screen', 'betterlockscreen'],
+  ['Editor', 'micro'],
+];
+
+const shots = [
+  { src: laptop, caption: 'Laptop, September 2023', href: `${REPO}/tree/laptop` },
+  { src: apr, caption: 'April 2023' },
+  { src: mar, caption: 'March 2023' },
+  { src: jan, caption: 'January 2023, the first one' },
+];
+const full = async (src: ImageMetadata) => (await getImage({ src, format: 'webp', quality: 85 })).src;
+const hero = await full(desktop);
+const past = await Promise.all(shots.map(async (s) => ({ ...s, full: await full(s.src) })));
+
+const bare = `git init --bare ~/.dotfiles
+alias dotfiles='git --work-tree=$HOME --git-dir=$HOME/.dotfiles'
+dotfiles config --local status.showUntrackedFiles no
+
+dotfiles add .zshrc
+dotfiles commit -m 'add .zshrc'`;
+---
+<Page title="Dotfiles" wide>
+  <Fragment slot="lede">The desktop I live in: i3 on Debian, kept minimal and comfortable. All of it is <a href={REPO} rel="noopener">on GitHub</a>.</Fragment>
+
+  <figure class="hero">
+    <a href={hero}><Image src={desktop} alt="My i3 desktop: Rust code in the editor, neofetch in a terminal and a dark anime wallpaper" widths={[720, 1080, 1440]} sizes="(max-width: 64rem) 100vw, 64rem" loading="eager" /></a>
+    <figcaption>Desktop, September 2023</figcaption>
+  </figure>
+
+  <div class="cols">
+    <section class="stack" aria-labelledby="stack">
+      <h2 id="stack">The stack</h2>
+      <dl>
+        {stack.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="prose" aria-labelledby="things">
+      <h2 id="things">Small things I like</h2>
+      <ul>
+        <li><kbd>Super</kbd> <kbd>Shift</kbd> <kbd>M</kbd> opens a pets mode: pick a Tux, a cat or a neko and it sits on the desktop with a transparent background, keeping me company.</li>
+        <li><a href="https://github.com/rvaiya/keyd" rel="noopener">keyd</a> turns <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd> into arrows when Super or Alt+Ctrl is held, so window focus and word jumps never leave the home row.</li>
+        <li>rofi scripts for launching apps, picking emojis (<kbd>Super</kbd> <kbd>.</kbd>) and the clipboard history (<kbd>Super</kbd> <kbd>V</kbd>).</li>
+        <li>A window mode (<kbd>Super</kbd> <kbd>Ctrl</kbd> <kbd>M</kbd>) to make a window sticky, toggle its border, the gaps, or roll a new wallpaper.</li>
+        <li><a href="https://github.com/tsoding/boomer" rel="noopener">boomer</a> to zoom into the screen and xcolor to pick any color on it.</li>
+        <li>Every login greets me with "distractions are fleeting, but open source is forever".</li>
+      </ul>
+    </section>
+  </div>
+
+  <section aria-labelledby="past">
+    <h2 id="past">Over the years</h2>
+    <ul class="past">
+      {past.map((s) => (
+        <li>
+          <a href={s.full}><Image src={s.src} alt={`My desktop, ${s.caption}`} widths={[480, 720]} sizes="(max-width: 40rem) 100vw, 32rem" /></a>
+          <span>{s.href ? <a href={s.href} rel="noopener">{s.caption}</a> : s.caption}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prose steal" aria-labelledby="steal">
+    <h2 id="steal">Take them</h2>
+    <p>
+      The repo is my home folder, tracked as a bare git repo so there are no symlinks to manage.
+      The <a href={`${REPO}#setup`} rel="noopener">README</a> walks through a fresh Debian install,
+      and a <a href={`${REPO}/blob/main/.scripts/setup.sh`} rel="noopener">setup script</a> clones it all in place.
+      To start your own:
+    </p>
+    <Code code={bare} lang="sh" theme="css-variables" />
+  </section>
+</Page>
+
+<style>
+  h2, section.prose > h2 { margin: 0 0 1rem; font-size: 1.35rem; }
+  section { margin-top: 3rem; }
+  .hero { max-width: 64rem; margin: 0; }
+  .hero img, .past img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--rule); }
+  figcaption, .past span { margin-top: 0.55rem; font-size: 0.9rem; color: var(--muted); }
+  .past span a { color: inherit; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 40rem); gap: 0 3.5rem; }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .cols > .prose > ul { margin: 0; }
+  .cols > .prose > ul > li:first-child { margin-top: 0; }
+
+  dl { margin: 0; border-bottom: 1px solid var(--rule); }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--rule); }
+  dt { color: var(--muted); }
+  dd { margin: 0; text-align: right; }
+
+  kbd { padding: 0 0.35em; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; background: var(--soft); font: 0.78em var(--mono); white-space: nowrap; }
+
+  .past { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.6rem 1.4rem; max-width: 64rem; margin: 0; padding: 0; list-style: none; }
+  .past li { display: flex; flex-direction: column; }
+
+  .steal { max-width: 42rem; }
+</style>

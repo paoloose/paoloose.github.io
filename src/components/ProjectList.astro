@@ -11,7 +11,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
     <li class:list={{ 'has-icon': p.icon }}>
       {p.icon && <img class="logo" src={`/projects/${p.icon}.png`} width="160" height="160" alt="" loading="lazy" decoding="async" />}
       <div class="head">
-        <a class="name" href={p.url} rel="noopener">{p.owner !== 'paoloose' && <span class="owner">{p.owner}/</span>}{p.name}</a>
+        <a class="name" href={p.url} rel="noopener">{p.scope && <span class="owner">{p.scope}/</span>}{p.name}</a>
         {p.badge && <span class="badge">{p.badge}</span>}
         <span class="meta">
           {p.stars > 0 && <span class="stars" title={`${p.stars} stars`}><Icon name="star" size={11} /> {p.stars}</span>}
@@ -35,12 +35,12 @@ const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 <style>
   .plist { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
   .plist > li { padding: 0.8rem 0 0.85rem; border-top: 1px solid var(--rule); }
-  /* featured projects: a little drawing on the left (inverted in dark mode, they are grayscale) */
+  /* featured projects: a little drawing on the left (a touch dimmer in dark mode) */
   .plist > li.has-icon { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem; align-items: start; }
   .has-icon > :not(.logo) { grid-column: 2; }
   .logo { grid-row: 1 / span 3; width: 3.25rem; height: 3.25rem; margin-top: 0.15rem; transition: rotate 0.3s, scale 0.3s; }
   li:hover .logo { rotate: -6deg; scale: 1.06; }
-  :global(.dark) .logo { filter: invert(1); }
+  :global(.dark) .logo { filter: brightness(0.88) contrast(1.05); }
   @media (prefers-reduced-motion: reduce) { .logo { transition: none; } }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6em; }
   .name { font-size: 1.08rem; font-weight: 500; }
