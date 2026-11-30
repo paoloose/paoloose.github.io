@@ -17,7 +17,7 @@ npm run build             # static site in dist/
 | bio, tagline, picture | `src/pages/index.astro` |
 | nav, page title, meta | `src/layouts/Layout.astro` |
 | GitHub and LinkedIn links | `src/components/SocialLinks.astro` |
-| which projects show, pinned order, blurbs, badges | `src/components/Projects.astro` |
+| which projects show, pinned order, blurbs, badges, icons | `src/components/Projects.astro` (icons in `public/projects/`) |
 | inner page shell (title + lede) | `src/layouts/Page.astro` |
 | blog posts | `src/content/blog/<slug>/index.mdx` |
 | notes, photos, guestbook, now playing | `/admin/` (Supabase, see `docs/LIVE.md`) |
@@ -27,7 +27,7 @@ Content is written in the `.astro` and `.mdx` files themselves, so the dev serve
 ## Writing a post
 
 `npm run new "Title"` creates `src/content/blog/<slug>/index.mdx` as a draft (drafts only show in
-`npm run dev`). Write Markdown; keep images and diagrams in the same folder. Besides plain Markdown:
+`npm run dev`). Write Markdown; keep images and diagrams in the same folder (`![alt](./photo.png)` is resized to WebP at build time). Besides plain Markdown:
 
 ```mdx
 import graph from './graph.svg?raw';
@@ -43,7 +43,7 @@ import graph from './graph.svg?raw';
 <aside>A side note, in the margin on wide screens.</aside>
 ```
 
-Remove `draft: true` and push to publish. Likes are counted per slug, so don't rename a published post's folder.
+Remove `draft: true` and push to publish. Each post gets a social preview card at `/og/<slug>.png` (src/lib/og.ts). Likes are counted per slug, so don't rename a published post's folder.
 
 ## Live data
 

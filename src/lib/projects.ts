@@ -17,15 +17,17 @@ export interface Project {
   pushed: string;
   pinned: boolean;
   badge?: string | undefined;
+  icon?: string | undefined; // /projects/<icon>.png
 }
 
 export interface Curation {
   user: string;
   extra: string[];     // repos of other owners, "owner/name"
   exclude: string[];
+  forks: string[];     // forks of mine worth showing (forks are hidden otherwise)
   pinned: string[];    // in this order, before everything else
   hideLanguages: string[];
-  overrides: Record<string, { name?: string; blurb?: string; badge?: string }>;
+  overrides: Record<string, { name?: string; blurb?: string; badge?: string; icon?: string; homepage?: string }>;
 }
 
 interface RawRepo {
@@ -56,16 +58,20 @@ const slim = (r: RawRepo): RawRepo => ({
 });
 
 async function fetchRepos(user: string, extra: string[]): Promise<RawRepo[]> {
+  const cached = await readJson<RawRepo[]>('repos', []);
+  const fromCache = (full: string) => cached.find((r) => r.full_name.toLowerCase() === full.toLowerCase());
+  let own: RawRepo[];
   try {
-    const own = await gh<RawRepo[]>(`/users/${user}/repos?per_page=100&sort=pushed`);
-    const more = await Promise.all(extra.map((full) => gh<RawRepo>(`/repos/${full}`)));
-    const all = [...own, ...more].map(slim);
-    await writeJson('repos', all);
-    return all;
+    own = await gh<RawRepo[]>(`/users/${user}/repos?per_page=100&sort=pushed`);
   } catch (err) {
     console.warn(`[projects] using data/repos.cache.json (${(err as Error).message})`);
-    return readJson('repos', []);
+    return cached;
   }
+  // a repo of another owner that can't be fetched right now keeps its cached copy
+  const more = await Promise.all(extra.map((full) => gh<RawRepo>(`/repos/${full}`).catch(() => fromCache(full))));
+  const all = [...own, ...more.filter((r): r is RawRepo => !!r)].map(slim);
+  await writeJson('repos', all);
+  return all;
 }
 
 /** Languages per repo, re-fetched only for repos pushed since the last build and within the API budget. */
@@ -91,9 +97,9 @@ async function fetchLanguages(repos: RawRepo[]): Promise<LangCache> {
 // the network part is shared by every caller; only a change to the curation refetches it
 let raw: { key: string; p: Promise<{ repos: RawRepo[]; langs: LangCache }> } | undefined;
 function fetchAll(c: Curation) {
-  const key = JSON.stringify([c.user, c.extra, c.exclude]);
+  const key = JSON.stringify([c.user, c.extra, c.exclude, c.forks]);
   if (raw?.key !== key) raw = { key, p: (async () => {
-    const repos = (await fetchRepos(c.user, c.extra)).filter((r) => !r.fork && !c.exclude.includes(idOf(c, r)));
+    const repos = (await fetchRepos(c.user, c.extra)).filter((r) => (!r.fork || c.forks.includes(idOf(c, r))) && !c.exclude.includes(idOf(c, r)));
     return { repos, langs: await fetchLanguages(repos) };
   })() };
   return raw.p;
@@ -111,11 +117,11 @@ export async function getProjects(c: Curation): Promise<Project[]> {
       const id = idOf(c, r);
       const o = c.overrides[id] ?? {};
       return {
-        id, name: o.name ?? r.name, owner: r.owner.login, url: r.html_url, homepage: r.homepage || null,
+        id, name: o.name ?? r.name, owner: r.owner.login, url: r.html_url, homepage: o.homepage ?? (r.homepage || null),
         blurb: o.blurb ?? r.description ?? '',
         languages: (langs[r.full_name]?.langs ?? (r.language ? [r.language] : [])).filter((l) => !hidden.has(l)),
         stars: r.stargazers_count, created: r.created_at.slice(0, 10), pushed: r.pushed_at.slice(0, 10),
-        pinned: c.pinned.includes(id), badge: o.badge,
+        pinned: c.pinned.includes(id), badge: o.badge, icon: o.icon,
       };
     })
     .sort((a, b) => rank(a) - rank(b) || b.pushed.localeCompare(a.pushed));

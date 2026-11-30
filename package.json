@@ -18,7 +18,9 @@
     "@tiptap/pm": "^3.35.1",
     "@tiptap/starter-kit": "^3.35.1",
     "@types/node": "^26.6.5",
-    "astro": "^7.4.2"
+    "astro": "^7.4.2",
+    "satori": "^0.63.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

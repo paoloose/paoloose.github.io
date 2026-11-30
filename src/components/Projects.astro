@@ -1,33 +1,53 @@
 ---
 /**
  * My projects, straight from GitHub at build time (src/lib/projects.ts). Curate them here:
- * pinned ones show first, the rest sit behind "Show more".
+ * pinned ones show first (with their icon from public/projects/), the rest sit behind "Show more",
+ * or are all listed with `all` (the projects page).
  */
 import ProjectList from './ProjectList.astro';
 import { getProjects, type Curation } from '../lib/projects';
 
 const curation: Curation = {
   user: 'paoloose',
-  extra: ['fisirc/elenadb'],
+  extra: ['fisirc/elenadb', 'burrito-project/burrito-server', 'fisirc/nur-worker', 'fisibot/fisibot', 'fisirc/jessy'],
   exclude: [
     'paoloose', 'paoloose.github.io', 'pr-tests', 'sonarqube-test', 'personal-blog', 'unam-mobile-exercise1',
     'unam-mobile-exercise2', 'platanus-build-night-26-mx-paoloose', 'skills', 'cabezudo-dataset',
   ],
-  pinned: ['maridbel', 'fisirc/elenadb', 'docky', 'squeeze', 'local-share', 'sorthem'],
+  forks: ['urn'],
+  pinned: ['maridbel', 'fisirc/elenadb', 'burrito-project/burrito-server', 'fisirc/nur-worker', 'urn', 'docky', 'squeeze', 'local-share'],
   hideLanguages: ['HTML', 'JavaScript'],
   overrides: {
-    maridbel: { blurb: 'An OLTP database in Rust, built following the CMU database systems course. Named after my mom, Maribel.' },
+    maridbel: { icon: 'maridbel', blurb: 'An OLTP database in Rust, built following the CMU database systems course. Named after my mom, Maribel.' },
+    'fisirc/elenadb': { icon: 'elenadb' },
+    'burrito-project/burrito-server': {
+      name: 'burrito', icon: 'burrito', homepage: 'https://burrito-project.github.io/docs/overview.html',
+      blurb: "Real-time tracking for my university's bus: a Rust server, a C++ client riding on the bus and a Dart app for students.",
+    },
+    'fisirc/nur-worker': {
+      name: 'nur', icon: 'nur',
+      blurb: 'A serverless platform that runs functions as WebAssembly for lightning-fast cold starts. Workers and builder in Rust.',
+    },
+    urn: { icon: 'urn', blurb: 'A speedrun split timer for Linux. I kept this fork going: split icons, themes, Wayland hotkeys. LibreSplit took over since.' },
+    docky: { icon: 'docky' },
+    squeeze: { icon: 'squeeze' },
+    'local-share': { icon: 'local-share' },
+    'fisibot/fisibot': { blurb: 'The Discord bot of my faculty\'s student server.' },
+    'fisirc/jessy': { blurb: 'A JSON parser written live in a Discord call, for my birthday.' },
     'fisijam-raycaster': { badge: 'Game jam winner' },
     shallenge: { badge: '#99 on the leaderboard' },
   },
 };
 
+const { all = false } = Astro.props as { all?: boolean };
 const projects = await getProjects(curation);
 const pinned = projects.filter((p) => p.pinned);
 const rest = projects.filter((p) => !p.pinned);
 ---
 <ProjectList items={pinned} />
-{rest.length > 0 && (
+{all && rest.length > 0 && <h2 class="rest">Everything else</h2>}
+{all && <ProjectList items={rest} maxTags={4} small />}
+{!all && rest.length > 0 && (
   <details class="more">
     <summary><span class="more__open">Show more</span><span class="more__close">Show fewer</span></summary>
     <ProjectList items={rest} maxTags={4} small />
@@ -36,6 +56,7 @@ const rest = projects.filter((p) => !p.pinned);
 
 <style>
   .more { margin-top: 1.1rem; }
+  .rest { margin: 2.5rem 0 1rem; font-size: 1.35rem; }
   summary { display: inline-flex; align-items: center; gap: 0.5em; color: var(--muted); cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; border: 1px solid var(--rule); border-radius: 50%; font: 0.85em var(--mono); transition: rotate 0.25s; }

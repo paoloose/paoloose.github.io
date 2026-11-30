@@ -6,17 +6,18 @@ import Footer from '../components/Footer.astro';
 import '../styles/fonts.css';
 import '../styles/theme.css';
 
-interface Props { title?: string | undefined; description?: string | undefined; noindex?: boolean | undefined }
-const { title, description = 'Software engineer & builder. Databases, real-time systems, compilers and clusters.', noindex = false } = Astro.props;
+interface Props { title?: string | undefined; description?: string | undefined; noindex?: boolean | undefined; image?: string | undefined }
+const { title, description = 'Software engineer & builder. Databases, real-time systems, compilers and clusters.', noindex = false, image: imagePath } = Astro.props;
 
 const nav = [
+  { label: 'Projects', href: '/projects/' },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Guestbook', href: '/guestbook/' },
   { label: 'Blog', href: '/blog/' },
 ];
 const fullTitle = title ? `${title} · Paolo Flores` : 'Paolo Flores · @paoloose';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL('/images/avatar-art.jpg', Astro.site);
+const image = new URL(imagePath ?? '/images/avatar-art.jpg', Astro.site);
 const path = Astro.url.pathname;
 ---
 <!doctype html>
@@ -37,7 +38,7 @@ const path = Astro.url.pathname;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={imagePath ? 'summary_large_image' : 'summary'} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

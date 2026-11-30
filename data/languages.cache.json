@@ -1,9 +1,37 @@
 {
+  "burrito-project/burrito-server": {
+    "pushed": "2025-04-10T16:44:31Z",
+    "langs": [
+      "Rust",
+      "PLpgSQL",
+      "Dockerfile"
+    ]
+  },
+  "fisibot/fisibot": {
+    "pushed": "2023-06-03T21:40:28Z",
+    "langs": [
+      "TypeScript",
+      "JavaScript"
+    ]
+  },
   "fisirc/elenadb": {
     "pushed": "2025-10-24T10:05:31Z",
     "langs": [
       "Go",
       "Shell",
+      "Dockerfile"
+    ]
+  },
+  "fisirc/jessy": {
+    "pushed": "2025-01-04T07:12:55Z",
+    "langs": [
+      "Rust"
+    ]
+  },
+  "fisirc/nur-worker": {
+    "pushed": "2025-11-03T05:04:05Z",
+    "langs": [
+      "Rust",
       "Dockerfile"
     ]
   },
@@ -422,6 +450,14 @@
     "pushed": "2025-02-12T16:31:42Z",
     "langs": [
       "TypeScript"
+    ]
+  },
+  "paoloose/urn": {
+    "pushed": "2026-01-18T22:57:04Z",
+    "langs": [
+      "C",
+      "Makefile",
+      "CSS"
     ]
   },
   "paoloose/usb-trigger": {

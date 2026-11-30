@@ -12,6 +12,6 @@ interface Props { post: Entry; newer?: Entry | undefined; older?: Entry | undefi
 const { post, newer, older } = Astro.props;
 const likes = (await getCounters())[`like:${post.id}`];
 ---
-<Layout title={post.data.title} description={post.data.summary}>
+<Layout title={post.data.title} description={post.data.summary} image={`/og/${post.id}.png`}>
   <Post post={post} likes={likes} newer={newer} older={older} />
 </Layout>

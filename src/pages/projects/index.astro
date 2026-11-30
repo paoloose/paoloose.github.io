@@ -1,0 +1,11 @@
+---
+import Page from '../../layouts/Page.astro';
+import Projects from '../../components/Projects.astro';
+---
+<Page title="Projects" lede="Things I built, from databases to a bus tracker. Straight from GitHub." wide>
+  <div class="col"><Projects all /></div>
+</Page>
+
+<style>
+  .col { max-width: 52rem; }
+</style>

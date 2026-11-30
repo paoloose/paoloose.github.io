@@ -1348,5 +1348,65 @@
     "pushed_at": "2025-10-24T10:05:31Z",
     "created_at": "2024-05-25T19:06:59Z",
     "fork": false
+  },
+  {
+    "name": "burrito-server",
+    "full_name": "burrito-project/burrito-server",
+    "owner": {
+      "login": "burrito-project"
+    },
+    "html_url": "https://github.com/burrito-project/burrito-server",
+    "homepage": "",
+    "description": "The Burrito API is the project's core and the communication bridge between the bus and users application.",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2025-04-10T16:44:31Z",
+    "created_at": "2024-08-08T17:59:08Z",
+    "fork": false
+  },
+  {
+    "name": "nur-worker",
+    "full_name": "fisirc/nur-worker",
+    "owner": {
+      "login": "fisirc"
+    },
+    "html_url": "https://github.com/fisirc/nur-worker",
+    "homepage": null,
+    "description": "Worker component for the Nur architecture",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2025-11-03T05:04:05Z",
+    "created_at": "2025-06-05T17:45:52Z",
+    "fork": false
+  },
+  {
+    "name": "fisibot",
+    "full_name": "fisibot/fisibot",
+    "owner": {
+      "login": "fisibot"
+    },
+    "html_url": "https://github.com/fisibot/fisibot",
+    "homepage": "",
+    "description": "Discord Bot for the FISI UNMSM server",
+    "language": "TypeScript",
+    "stargazers_count": 5,
+    "pushed_at": "2023-06-03T21:40:28Z",
+    "created_at": "2022-10-24T03:35:37Z",
+    "fork": false
+  },
+  {
+    "name": "jessy",
+    "full_name": "fisirc/jessy",
+    "owner": {
+      "login": "fisirc"
+    },
+    "html_url": "https://github.com/fisirc/jessy",
+    "homepage": "",
+    "description": "JSON parser made in a Discord session for @paoloose's birthday",
+    "language": "Rust",
+    "stargazers_count": 1,
+    "pushed_at": "2025-01-04T07:12:55Z",
+    "created_at": "2025-01-04T06:42:34Z",
+    "fork": false
   }
 ]
