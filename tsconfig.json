@@ -1,14 +1,5 @@
 {
   "extends": "astro/tsconfigs/strictest",
-  "compilerOptions": {
-    "baseUrl": ".",
-    "resolveJsonModule": true,
-    "paths": {
-      "@lib/*": ["src/lib/*"],
-      "@widgets/*": ["src/components/widgets/*"],
-      "@components/*": ["src/components/*"],
-      "@layouts/*": ["src/layouts/*"],
-      "@styles/*": ["src/styles/*"]
-    }
-  }
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "supabase/functions"]
 }

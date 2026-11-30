@@ -1,22 +1,32 @@
 // Build-time access to the live data in Supabase (contract: docs/LIVE.md).
-// Same idea as projects.ts: fetch at build, keep a committed JSON cache in /data,
-// and fall back to it when Supabase is down or not seeded yet. Caches are only
-// rewritten when their content actually changes, so local builds don't dirty git.
+// Each source is fetched once per build and written to a committed JSON cache in /data, which is
+// what the build falls back to when Supabase is down. Caches are only rewritten when they change,
+// so local builds don't dirty git. In dev, answers are reused for a few seconds only, so edits
+// made in /admin show up on the next reload.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { rest, type Post, type Note, type Photo, type GuestEntry, type NowPlaying, type Pet, type GallerySettings } from './supa';
+import { query, type Source, type Sources } from './sources';
 
 export type { Post, Note, Photo, GuestEntry, NowPlaying, Pet };
 export interface Kv { now_playing: NowPlaying; pet: Pet; gallery: GallerySettings }
 
-const file = (name: string) => new URL(`data/${name}`, pathToFileURL(process.cwd() + '/'));
-const TIMEOUT = 8000;
-const get = <T>(path: string) => rest<T>(path, { signal: AbortSignal.timeout(TIMEOUT) });
+const TTL = import.meta.env.DEV ? 10_000 : Infinity;
+const file = (name: string) => new URL(`data/${name}.cache.json`, pathToFileURL(process.cwd() + '/'));
+const get = <T>(path: string) => rest<T>(path, { signal: AbortSignal.timeout(8000) });
+
+/** f(), remembered for TTL (forever in a build). */
+function memo<T>(f: () => Promise<T>) {
+  let p: Promise<T> | undefined, at = 0;
+  return () => {
+    if (!p || Date.now() - at > TTL) { p = f(); at = Date.now(); }
+    return p;
+  };
+}
 
 async function readCache<T>(name: string, fallback: T): Promise<T> {
   try { return JSON.parse(await readFile(file(name), 'utf8')) as T; } catch { return fallback; }
 }
-
 async function writeCache(name: string, value: unknown) {
   const next = JSON.stringify(value, null, 2) + '\n';
   const prev = await readFile(file(name), 'utf8').catch(() => '');
@@ -25,8 +35,7 @@ async function writeCache(name: string, value: unknown) {
 
 // kv always holds now_playing and pet once the database is seeded, so an empty kv
 // means "nothing there yet": keep using the committed caches instead of rendering blanks.
-let seededMemo: Promise<boolean> | undefined;
-const seeded = () => (seededMemo ??= get<{ key: string }[]>('kv?select=key&limit=1')
+const seeded = memo(() => get<{ key: string }[]>('kv?select=key&limit=1')
   .then((rows) => {
     if (!rows.length) console.warn('[live] Supabase is not seeded yet, using data/*.cache.json');
     return rows.length > 0;
@@ -47,39 +56,24 @@ async function live<T>(path: string, cache: string, fallback: T, shape: (raw: an
   return readCache(cache, fallback);
 }
 
-const memo = <T>(f: () => Promise<T>) => { let p: Promise<T> | undefined; return () => (p ??= f()); };
+const loaders = {} as { [S in Source]: () => Promise<Sources[S][]> };
+for (const s of ['posts', 'notes', 'gallery', 'guestbook'] as const) {
+  (loaders as Record<Source, () => Promise<unknown[]>>)[s] = memo(() => live(query(s, 'build'), s, []));
+}
 
-/** Published posts, newest first, with content_html. */
-export const getPosts = memo(() => live<Post[]>(
-  'posts?select=*&published=eq.true&order=published_at.desc.nullslast,created_at.desc', 'posts.cache.json', [],
-));
-
-export const getPost = async (slug: string) => (await getPosts()).find((p) => p.slug === slug);
-
-/** Published notes (microblog), newest first. */
-export const getNotes = memo(() => live<Note[]>(
-  'notes?select=*&published=eq.true&order=created_at.desc', 'notes.cache.json', [],
-));
-
-/** Published photos: sort ascending, then newest first. */
-export const getGallery = memo(() => live<Photo[]>(
-  'gallery?select=*&published=eq.true&order=sort.asc,created_at.desc', 'gallery.cache.json', [],
-));
-
-/** Approved guestbook entries, newest first. */
-export const getGuestbook = memo(() => live<GuestEntry[]>(
-  'guestbook_public?select=*&order=created_at.desc', 'guestbook.cache.json', [],
-));
+/** Every published row of a source, in display order. */
+export const load = <S extends Source>(s: S): Promise<Sources[S][]> => loaders[s]();
 
 const KV_DEFAULT: Kv = { now_playing: { title: '', artist: '', url: '' }, pet: { name: 'Tortu', last_fed: '' }, gallery: { show_dates: false } };
-const getKv = memo(() => live<Kv>('kv?select=key,value', 'kv.cache.json', KV_DEFAULT, (rows: { key: string; value: any }[]) => {
+/** The public kv keys, each filled in with its defaults. */
+export const getKv = memo(() => live<Kv>('kv?select=key,value', 'kv', KV_DEFAULT, (rows: { key: string; value: any }[]) => {
   const kv = Object.fromEntries(rows.map((r) => [r.key, r.value]));
-  return { now_playing: { ...KV_DEFAULT.now_playing, ...kv.now_playing }, pet: { ...KV_DEFAULT.pet, ...kv.pet }, gallery: { ...KV_DEFAULT.gallery, ...kv.gallery } };
+  return {
+    now_playing: { ...KV_DEFAULT.now_playing, ...kv.now_playing },
+    pet: { ...KV_DEFAULT.pet, ...kv.pet },
+    gallery: { ...KV_DEFAULT.gallery, ...kv.gallery },
+  };
 }));
-
-export const getNowPlaying = async () => (await getKv()).now_playing;
-export const getPet = async () => (await getKv()).pet;
-export const getGallerySettings = async () => (await getKv()).gallery;
 
 /** Counters at build time ({ visits, pokes, feeds, 'like:<slug>' }). Not cached: they are only a first paint. */
 export const getCounters = memo(async (): Promise<Record<string, number>> => {

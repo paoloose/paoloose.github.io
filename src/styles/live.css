@@ -1,0 +1,57 @@
+/* Live lists (src/components/Live.astro) and the rows src/lib/render.ts prints into them.
+   Rows are plain HTML (set:html at build, innerHTML in the browser), so their styles live here, unscoped. */
+
+/* states: rows, empty, and "still loading and empty" (a skeleton instead of the empty message) */
+.live__list { margin: 0; padding: 0; list-style: none; }
+.live__empty, .skel { display: none; }
+.live__empty { margin: 0; color: var(--muted); }
+.live[data-empty] > :not(.live__empty, .skel) { display: none !important; }
+.live[data-empty] > .live__empty { display: block; }
+.js .live[data-empty]:not([data-settled]) > .live__empty { display: none; }
+.js .live[data-empty]:not([data-settled]) > .skel { display: grid; }
+.live__more { display: inline-block; margin-top: 0.5rem; font-size: 0.88rem; }
+
+.skel i { display: block; width: var(--w); border-radius: 4px; background: var(--chip); animation: skel 1.4s ease-in-out infinite alternate; }
+.skel i:nth-child(2) { animation-delay: 0.15s; }
+.skel i:nth-child(3) { animation-delay: 0.3s; }
+.skel i:nth-child(4) { animation-delay: 0.45s; }
+.skel--lines { gap: 0.55rem; padding: 0.2rem 0 0.4rem; }
+.skel--lines i { height: 0.8rem; }
+.skel--rows { gap: 1.6rem; }
+.skel--rows i { height: 3.2rem; }
+.skel--tiles { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.2rem; }
+.skel--tiles i { width: 100%; aspect-ratio: 4 / 3; border-radius: 3px; }
+@keyframes skel { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* full lists of text rows: between hairlines */
+.live:not(.live--compact) :is(.note, .post-row, .entry) { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.live:not(.live--compact) :is(.note, .post-row, .entry):last-child { border-bottom: 1px solid var(--rule); }
+
+/* notes */
+.note { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.3rem 1.2rem; }
+.note > time { padding-top: 0.35em; }
+.note__body { overflow-wrap: anywhere; }
+.note__body > :first-child { margin-top: 0; }
+.note__body > :last-child { margin-bottom: 0; }
+.live--compact .note { grid-template-columns: 3.1rem 1fr; gap: 0.5em; }
+.live--compact .note > time { padding-top: 0.2em; white-space: nowrap; }
+.live--compact .note + .note { margin-top: 0.55em; }
+
+/* posts */
+.live:not(.live--compact) .post-row { padding: 1.4rem 0 1.5rem; }
+.post-row h2 { margin: 0.3rem 0 0.45rem; font-size: 1.4rem; }
+.post-row h2 a { text-decoration-color: transparent; }
+.post-row h2 a:hover { text-decoration-color: currentColor; }
+.post-row p { margin: 0 0 0.7rem; color: var(--muted); }
+.live--compact .post-row + .post-row { margin-top: 0.25em; }
+.live--compact .post-row time { white-space: nowrap; }
+
+/* guestbook */
+.entry__msg { margin: 0 0 0.35rem; white-space: pre-line; overflow-wrap: anywhere; }
+.entry__who { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+
+@media (max-width: 560px) {
+  .live:not(.live--compact) .note { grid-template-columns: 1fr; }
+  .live:not(.live--compact) .note > time { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .skel i { animation: none; opacity: 0.7; } }

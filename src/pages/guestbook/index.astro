@@ -1,98 +1,51 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { getGuestbook } from '../../lib/live';
-import { fmtDay } from '../../lib/format';
-import Skeleton from '../../components/Skeleton.astro';
-const entries = await getGuestbook();
-const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new URL(u).protocol) ? u : null; } catch { return null; } };
+import Page from '../../layouts/Page.astro';
+import Live from '../../components/Live.astro';
 ---
-<Layout title="Guestbook" description="Say hi. Leave a note for the next visitor.">
-  <section class="pg">
-    <header class="pg__head">
-      <h1>Guestbook</h1>
-      <p class="pg__lede">Say hi, leave a note for the next visitor. I read every one before it shows up.</p>
-    </header>
-
-    <form class="sign" novalidate>
-      <div class="sign__row">
-        <p class="sign__field">
-          <label for="gb-name">Name</label>
-          <input id="gb-name" name="name" required maxlength="40" autocomplete="nickname" />
-        </p>
-        <p class="sign__field">
-          <label for="gb-site">Website <span>(optional)</span></label>
-          <input id="gb-site" name="website" type="url" maxlength="200" inputmode="url" placeholder="https://" autocomplete="url" />
-        </p>
+<Page title="Guestbook" lede="Say hi, leave a note for the next visitor. I read every one before it shows up." description="Say hi. Leave a note for the next visitor.">
+  <form class="sign" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="gb-name">Name</label>
+        <input id="gb-name" name="name" required maxlength="40" autocomplete="nickname" />
       </div>
-      <p class="sign__field">
-        <label for="gb-msg">Message</label>
-        <textarea id="gb-msg" name="message" required maxlength="500" rows="4"></textarea>
-      </p>
-      <p class="sign__hp" aria-hidden="true">
-        <label for="gb-hp">Leave this empty</label>
-        <input id="gb-hp" name="hp" tabindex="-1" autocomplete="off" />
-      </p>
-      <p class="sign__foot">
-        <button type="submit">Sign the guestbook</button>
-        <span class="sign__count meta" aria-hidden="true">0/500</span>
-        <span class="sign__status" role="status" aria-live="polite"></span>
-      </p>
-      <noscript><p class="pg__empty">Signing needs JavaScript, sorry.</p></noscript>
-    </form>
-
-    <div class="gb__live" data-live>
-    <h2 class="gb__title" hidden={entries.length === 0}>Signatures</h2>
-    <ol class="gb" data-gb>
-      {entries.map((e) => {
-        const url = safeUrl(e.website);
-        return (
-          <li>
-            <p class="gb__msg">{e.message}</p>
-            <p class="gb__who">{url ? <a href={url} rel="nofollow ugc noopener">{e.name}</a> : <span>{e.name}</span>} <time class="meta" datetime={e.created_at}>{fmtDay(e.created_at)}</time></p>
-          </li>
-        );
-      })}
-    </ol>
-    <Skeleton kind="rows" count={3} />
-    <span class="live-empty" hidden={entries.length > 0}></span>
+      <div class="field">
+        <label for="gb-site">Website <span>(optional)</span></label>
+        <input id="gb-site" name="website" type="url" maxlength="200" inputmode="url" placeholder="https://" autocomplete="url" />
+      </div>
     </div>
-  </section>
-</Layout>
+    <div class="field">
+      <label for="gb-msg">Message</label>
+      <textarea id="gb-msg" name="message" required maxlength="500" rows="4"></textarea>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="gb-hp">Leave this empty</label>
+      <input id="gb-hp" name="hp" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="actions">
+      <button type="submit">Sign the guestbook</button>
+      <span class="count meta" aria-hidden="true">0/500</span>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+    <noscript><p class="status">Signing needs JavaScript, sorry.</p></noscript>
+  </form>
+
+  <Live source="guestbook">
+    <h2 slot="head">Signatures</h2>
+  </Live>
+</Page>
 
 <script>
-  import { fresh, track } from '../../lib/live-client';
   import { fn } from '../../lib/supa';
-  import { fmtDay } from '../../lib/format';
-  type Entry = { id: string; name: string; website: string | null; message: string; created_at: string };
-
-  const list = document.querySelector<HTMLElement>('[data-gb]')!;
-  const title = document.querySelector<HTMLElement>('.gb__title')!;
-  const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new URL(u).protocol) ? u : null; } catch { return null; } };
-
-  function render(entries: Entry[]) {
-    list.replaceChildren(...entries.map((e) => {
-      const li = document.createElement('li');
-      const msg = Object.assign(document.createElement('p'), { className: 'gb__msg', textContent: e.message });
-      const who = Object.assign(document.createElement('p'), { className: 'gb__who' });
-      const url = safeUrl(e.website);
-      const name = document.createElement(url ? 'a' : 'span');
-      name.textContent = e.name;
-      if (name instanceof HTMLAnchorElement) { name.href = url!; name.rel = 'nofollow ugc noopener'; }
-      who.append(name, ' ', Object.assign(document.createElement('time'), { className: 'meta', dateTime: e.created_at, textContent: fmtDay(e.created_at) }));
-      li.append(msg, who);
-      return li;
-    }));
-    title.hidden = entries.length === 0;
-    document.querySelector<HTMLElement>('.gb__live .live-empty')!.hidden = entries.length > 0;
-  }
-  track(document.querySelector('.gb__live'), fresh<Entry[]>('guestbook_public?select=id,name,website,message,created_at&order=created_at.desc')).then((e) => e && render(e));
+  import { safeUrl } from '../../lib/render';
 
   const form = document.querySelector<HTMLFormElement>('.sign')!;
-  const status = form.querySelector<HTMLElement>('.sign__status')!;
+  const status = form.querySelector<HTMLElement>('.status')!;
   const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const msg = form.querySelector<HTMLTextAreaElement>('#gb-msg')!;
-  const count = form.querySelector<HTMLElement>('.sign__count')!;
-  msg.addEventListener('input', () => { count.textContent = `${msg.value.length}/500`; });
+  const count = form.querySelector<HTMLElement>('.count')!;
+  const counted = () => { count.textContent = `${msg.value.length}/500`; };
+  msg.addEventListener('input', counted);
 
   const say = (text: string, bad = false) => { status.textContent = text; status.classList.toggle('is-bad', bad); };
 
@@ -116,7 +69,7 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
     try {
       await fn('public', 'sign', { name, website: website || undefined, message, hp: data.hp ?? '' });
       form.reset();
-      count.textContent = '0/500';
+      counted();
       say('Thanks! It’ll show up once I’ve read it.');
     } catch (err) {
       const s = (err as { status?: number }).status;
@@ -128,31 +81,25 @@ const safeUrl = (u: string | null) => { try { return u && /^https?:$/.test(new U
 </script>
 
 <style>
-  .sign { padding: 1.4rem 1.5rem 0.5rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--soft); margin-bottom: 3rem; }
-  .sign__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
-  .sign__field { margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
-  .sign label { font-size: 0.92rem; }
-  .sign label span { color: var(--muted); }
-  .sign input, .sign textarea { font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 0.45rem 0.6rem; width: 100%; }
-  .sign textarea { resize: vertical; min-height: 6.5rem; line-height: 1.45; }
-  .sign input:focus-visible, .sign textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
-  .sign [aria-invalid='true'] { border-color: #c0392b; }
-  .sign__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .sign__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0; }
-  .sign button { font: inherit; font-size: 0.95rem; padding: 0.4rem 1rem; border: 1px solid var(--fg); border-radius: 3px; background: var(--fg); color: var(--bg); cursor: pointer; }
-  .sign button:hover { background: color-mix(in srgb, var(--fg) 85%, var(--green)); }
-  .sign button:disabled { opacity: 0.6; cursor: progress; }
-  .sign__status { flex-basis: 100%; min-height: 1.5em; color: var(--muted); }
-  .sign__status.is-bad { color: color-mix(in srgb, #c0392b 75%, var(--fg)); }
-
-  .gb__title { font-size: 1.35rem; margin: 0 0 1rem; }
-  .gb { margin: 0; padding: 0; list-style: none; }
-  .gb li { padding: 1rem 0; border-top: 1px solid var(--rule); }
-  .gb li:last-child { border-bottom: 1px solid var(--rule); }
-  .gb__msg { margin: 0 0 0.35rem; white-space: pre-line; overflow-wrap: anywhere; }
-  .gb__who { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+  .sign { margin-bottom: 3rem; padding: 1.4rem 1.5rem 0.5rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--soft); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+  .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+  label { font-size: 0.92rem; }
+  label span { color: var(--muted); }
+  input, textarea { width: 100%; padding: 0.45rem 0.6rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--bg); color: var(--fg); font: inherit; font-size: 1rem; }
+  textarea { min-height: 6.5rem; line-height: 1.45; resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
+  [aria-invalid='true'] { border-color: #c0392b; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  button { padding: 0.4rem 1rem; border: 1px solid var(--fg); border-radius: 3px; background: var(--fg); color: var(--bg); font-size: 0.95rem; cursor: pointer; }
+  button:hover { background: color-mix(in srgb, var(--fg) 85%, var(--green)); }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  .status { flex-basis: 100%; min-height: 1.5em; margin: 0; color: var(--muted); }
+  .status.is-bad { color: color-mix(in srgb, #c0392b 75%, var(--fg)); }
+  h2 { margin: 0 0 1rem; font-size: 1.35rem; }
   @media (max-width: 560px) {
     .sign { padding: 1.1rem 1rem 1rem; }
-    .sign__row { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; }
   }
 </style>

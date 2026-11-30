@@ -1,10 +1,47 @@
 ---
+/**
+ * Not found. On GitHub Pages this also answers /blog/<slug>/ for posts published after the last build:
+ * it then fetches the post and shows it in place (the next build gives it a real page).
+ */
 import Layout from '../layouts/Layout.astro';
+import Post from '../components/Post.astro';
 ---
-<Layout title="Not found">
-  <section class="uc">
+<Layout title="Not found" noindex>
+  <script is:inline>
+    if (/^\/blog\/[^/]+\/?$/.test(location.pathname)) document.documentElement.classList.add('maybe-post');
+  </script>
+  <section class="nf">
     <h1>404</h1>
     <p>The turtle looked everywhere. This page isn't here.</p>
     <p><a href="/">← Back home</a></p>
   </section>
+  <Post hidden />
 </Layout>
+
+<script>
+  import { rest } from '../lib/supa';
+  import { fillPost } from '../lib/post-client';
+  import type { Post } from '../lib/supa';
+
+  const slug = /^\/blog\/([^/]+)\/?$/.exec(location.pathname)?.[1];
+  const done = () => document.documentElement.classList.remove('maybe-post');
+  if (!slug) done();
+  else rest<Post[]>(`posts?select=*&published=eq.true&slug=eq.${encodeURIComponent(decodeURIComponent(slug))}&limit=1`)
+    .then((rows) => {
+      const p = rows[0];
+      if (!p) return;
+      document.title = `${p.title} · Paolo Flores`;
+      fillPost(document.querySelector<HTMLElement>('.post')!, p);
+      document.querySelector<HTMLElement>('.nf')!.hidden = true;
+      document.querySelector('.top__nav a[href="/blog/"]')?.setAttribute('aria-current', 'page');
+    })
+    .catch(() => {})
+    .finally(done);
+</script>
+
+<style>
+  .nf { padding: 4rem 0; }
+  .nf h1 { margin: 1rem 0 0.4rem; font-size: 2.2rem; }
+  .nf p { color: var(--muted); }
+  :global(.maybe-post) .nf { visibility: hidden; }
+</style>

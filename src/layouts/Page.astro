@@ -1,0 +1,24 @@
+---
+/** Inner pages: a title, a quiet lede (prop or "lede" slot) and a readable column (or the full width). */
+import Layout from './Layout.astro';
+
+interface Props { title: string; lede?: string; description?: string; wide?: boolean; noindex?: boolean }
+const { title, lede, description = lede, wide = false, noindex } = Astro.props;
+---
+<Layout title={title} description={description} noindex={noindex}>
+  <div class:list={['pg', { 'pg--wide': wide }]}>
+    <header class="pg__head">
+      <h1>{title}</h1>
+      {(lede || Astro.slots.has('lede')) && <p class="pg__lede"><slot name="lede">{lede}</slot></p>}
+    </header>
+    <slot />
+  </div>
+</Layout>
+
+<style>
+  .pg { max-width: 44rem; padding: 3rem 0 0; }
+  .pg--wide { max-width: none; }
+  .pg__head { margin-bottom: 2.4rem; }
+  h1 { margin: 0 0 0.35rem; font-size: 2.3rem; letter-spacing: -0.01em; }
+  .pg__lede { margin: 0; color: var(--muted); font-size: 1.1rem; }
+</style>

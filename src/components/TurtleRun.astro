@@ -2,8 +2,7 @@
 /**
  * Turtle run: a small endless runner starring the Blobmoji turtle.
  * Art is Blobmoji (Apache 2.0, see public/blobmoji/NOTICE), pre-rasterized to offscreen canvases.
- * Follows the site theme (html.dark = night, otherwise day) and reacts to `themechange`.
- * Theme hooks on .w-run: --run-ink (text), --run-font (mono HUD font), --run-serif (card titles).
+ * Follows the site theme (html.dark = night, otherwise day) and its colors and fonts (--fg, --mono, --serif…).
  */
 ---
 <div class="w-run">
@@ -167,8 +166,8 @@
       const s = getComputedStyle(root);
       const v = (n: string, d: string) => s.getPropertyValue(n).trim() || d;
       css = {
-        fg: v('--run-ink', v('--fg', s.color)), muted: v('--muted', s.color), rule: v('--rule', '#d6d6d6'), bg: v('--bg', '#fdfcf9'),
-        green: v('--green', '#239a3b'), mono: v('--run-font', v('--mono', 'monospace')), serif: v('--run-serif', v('--serif', 'Georgia, serif')),
+        fg: v('--fg', s.color), muted: v('--muted', s.color), rule: v('--rule', '#d6d6d6'), bg: v('--bg', '#fdfcf9'),
+        green: v('--green', '#239a3b'), mono: v('--mono', 'monospace'), serif: v('--serif', 'Georgia, serif'),
       };
     }
 
@@ -705,19 +704,19 @@
 </script>
 
 <style>
+  .w-run { max-width: 560px; }
   .w-run__canvas {
     display: block;
     width: 100%;
     height: 190px; /* reserved, so nothing shifts while the art loads */
     border-radius: 12px;
-    background: var(--soft, transparent);
+    background: var(--soft);
     cursor: pointer;
     touch-action: manipulation;
     outline: none;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
-  :where(.w-run__help) { margin: 0.5em 0 0; font-size: 0.8em; opacity: 0.8; }
-  :where(.w-run__help kbd) { font: inherit; padding: 0 0.3em; border: 1px solid currentColor; border-radius: 3px; }
-  .w-run__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+  .w-run__help { margin: 0.5em 0 0; font-size: 0.8em; color: var(--muted); }
+  .w-run__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

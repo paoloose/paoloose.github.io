@@ -1,61 +1,44 @@
-// Projects come from the GitHub API at build time, curated by data/projects.config.json.
-// If the API is unreachable (offline, rate limit), data/repos.cache.json is used instead.
+// Projects come from the GitHub API at build time and are curated by the caller
+// (src/components/Projects.astro). If the API is unreachable (offline, rate limit),
+// data/repos.cache.json is used instead; languages are cached in data/languages.cache.json.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import config from '../../data/projects.config.json';
 
 export interface Project {
-  id: string;          // "maridbel" or "fisirc/elenadb"
+  id: string;          // "maridbel", or "fisirc/elenadb" for other owners
   name: string;
   owner: string;
   url: string;
   homepage: string | null;
   blurb: string;
-  language: string | null;
-  languages: string[]; // all languages GitHub detected, biggest first (cached in data/languages.cache.json)
+  languages: string[]; // biggest first
   stars: number;
-  pushed: string;      // YYYY-MM-DD
-  created: string;
-  category: string;
+  created: string;     // YYYY-MM-DD
+  pushed: string;
   pinned: boolean;
-  badge?: string;
+  badge?: string | undefined;
+}
+
+export interface Curation {
+  user: string;
+  extra: string[];     // repos of other owners, "owner/name"
+  exclude: string[];
+  pinned: string[];    // in this order, before everything else
+  hideLanguages: string[];
+  overrides: Record<string, { name?: string; blurb?: string; badge?: string }>;
 }
 
 interface RawRepo {
   name: string; full_name: string; owner: { login: string }; html_url: string; homepage: string | null;
   description: string | null; language: string | null; stargazers_count: number; pushed_at: string; created_at: string; fork: boolean;
 }
-type Cfg = typeof config & { overrides: Record<string, { blurb?: string; name?: string; badge?: string }> };
-const cfg = config as Cfg;
-const CACHE = new URL('data/repos.cache.json', pathToFileURL(process.cwd() + '/'));
-const LANG_CACHE = new URL('data/languages.cache.json', pathToFileURL(process.cwd() + '/'));
 type LangCache = Record<string, { pushed: string; langs: string[] }>;
 
-/** Languages per repo. Only re-fetched when a repo was pushed since the last build, and never more than the API budget allows. */
-async function fetchLanguages(repos: RawRepo[]): Promise<LangCache> {
-  let cache: LangCache = {};
-  try { cache = JSON.parse(await readFile(LANG_CACHE, 'utf8')); } catch {}
-  const stale = repos.filter((r) => cache[r.full_name]?.pushed !== r.pushed_at);
-  let budget = stale.length;
-  try {
-    const rl = await gh<{ resources: { core: { remaining: number } } }>('/rate_limit');
-    budget = Math.min(stale.length, Math.max(0, rl.resources.core.remaining - 5));
-  } catch { budget = 0; }
-  let changed = false;
-  await Promise.all(stale.slice(0, budget).map(async (r) => {
-    try {
-      const langs = await gh<Record<string, number>>(`/repos/${r.full_name}/languages`);
-      cache[r.full_name] = { pushed: r.pushed_at, langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([l]) => l) };
-      changed = true;
-    } catch {}
-  }));
-  if (stale.length > budget) console.warn(`[projects] ${stale.length - budget} repos still need languages (rate limit). set GH_TOKEN to fetch them all.`);
-  if (changed) {
-    const sorted = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a.localeCompare(b)));
-    await writeFile(LANG_CACHE, JSON.stringify(sorted, null, 2) + '\n').catch(() => {});
-  }
-  return cache;
-}
+const cacheFile = (name: string) => new URL(`data/${name}.cache.json`, pathToFileURL(process.cwd() + '/'));
+const readJson = async <T>(name: string, fallback: T): Promise<T> => {
+  try { return JSON.parse(await readFile(cacheFile(name), 'utf8')); } catch { return fallback; }
+};
+const writeJson = (name: string, v: unknown) => writeFile(cacheFile(name), JSON.stringify(v, null, 2) + '\n').catch(() => {});
 
 async function gh<T>(path: string): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'paoloose-site' };
@@ -66,59 +49,74 @@ async function gh<T>(path: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-async function fetchRaw(): Promise<RawRepo[]> {
-  try {
-    const own = await gh<RawRepo[]>(`/users/${cfg.user}/repos?per_page=100&sort=pushed`);
-    const extra = await Promise.all(cfg.extra.map((full) => gh<RawRepo>(`/repos/${full}`)));
-    const all = [...own, ...extra];
-    await writeFile(CACHE, JSON.stringify(all.map(slim), null, 2) + '\n').catch(() => {});
-    return all;
-  } catch (err) {
-    console.warn(`[projects] using data/repos.cache.json (${(err as Error).message})`);
-    return JSON.parse(await readFile(CACHE, 'utf8'));
-  }
-}
-
 const slim = (r: RawRepo): RawRepo => ({
   name: r.name, full_name: r.full_name, owner: { login: r.owner.login }, html_url: r.html_url, homepage: r.homepage,
   description: r.description, language: r.language, stargazers_count: r.stargazers_count,
   pushed_at: r.pushed_at, created_at: r.created_at, fork: r.fork,
 });
 
-const idOf = (r: RawRepo) => (r.owner.login.toLowerCase() === cfg.user.toLowerCase() ? r.name : r.full_name);
-
-let memo: Promise<Project[]> | undefined;
-
-/** All curated projects, pinned first (in config order), then most recently pushed. */
-export function getProjects(): Promise<Project[]> {
-  return (memo ??= (async () => {
-    const raw = (await fetchRaw())
-      .filter((r) => cfg.include_forks || !r.fork)
-      .filter((r) => !cfg.exclude.includes(idOf(r)));
-    const langs = await fetchLanguages(raw);
-    const categoryOf = new Map<string, string>();
-    for (const [cat, ids] of Object.entries(cfg.categories)) for (const id of ids) categoryOf.set(id, cat);
-    const projects = raw
-      .map((r): Project => {
-        const id = idOf(r);
-        const o = cfg.overrides[id] ?? {};
-        return {
-          id, name: o.name ?? r.name, owner: r.owner.login, url: r.html_url, homepage: r.homepage || null,
-          blurb: o.blurb ?? r.description ?? '', language: r.language,
-          languages: langs[r.full_name]?.langs ?? (r.language ? [r.language] : []), stars: r.stargazers_count,
-          pushed: r.pushed_at.slice(0, 10), created: r.created_at.slice(0, 10),
-          category: categoryOf.get(id) ?? cfg.default_category, pinned: cfg.pinned.includes(id),
-          ...(o.badge ? { badge: o.badge } : {}),
-        };
-      });
-    const pinRank = (p: Project) => (p.pinned ? cfg.pinned.indexOf(p.id) : Infinity);
-    return projects.sort((a, b) => pinRank(a) - pinRank(b) || b.pushed.localeCompare(a.pushed));
-  })());
+async function fetchRepos(user: string, extra: string[]): Promise<RawRepo[]> {
+  try {
+    const own = await gh<RawRepo[]>(`/users/${user}/repos?per_page=100&sort=pushed`);
+    const more = await Promise.all(extra.map((full) => gh<RawRepo>(`/repos/${full}`)));
+    const all = [...own, ...more].map(slim);
+    await writeJson('repos', all);
+    return all;
+  } catch (err) {
+    console.warn(`[projects] using data/repos.cache.json (${(err as Error).message})`);
+    return readJson('repos', []);
+  }
 }
 
-export const getPinned = async () => (await getProjects()).filter((p) => p.pinned);
-export const getCategories = async () => {
-  const groups = new Map<string, Project[]>();
-  for (const p of await getProjects()) groups.set(p.category, [...(groups.get(p.category) ?? []), p]);
-  return groups;
-};
+/** Languages per repo, re-fetched only for repos pushed since the last build and within the API budget. */
+async function fetchLanguages(repos: RawRepo[]): Promise<LangCache> {
+  const cache = await readJson<LangCache>('languages', {});
+  const stale = repos.filter((r) => cache[r.full_name]?.pushed !== r.pushed_at);
+  if (!stale.length) return cache;
+  let budget = 0;
+  try { budget = Math.min(stale.length, Math.max(0, (await gh<{ resources: { core: { remaining: number } } }>('/rate_limit')).resources.core.remaining - 5)); } catch {}
+  let changed = false;
+  await Promise.all(stale.slice(0, budget).map(async (r) => {
+    try {
+      const langs = await gh<Record<string, number>>(`/repos/${r.full_name}/languages`);
+      cache[r.full_name] = { pushed: r.pushed_at, langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).map(([l]) => l) };
+      changed = true;
+    } catch {}
+  }));
+  if (stale.length > budget) console.warn(`[projects] ${stale.length - budget} repos still need languages (rate limit). Set GH_TOKEN to fetch them all.`);
+  if (changed) await writeJson('languages', Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a.localeCompare(b))));
+  return cache;
+}
+
+// the network part is shared by every caller; only a change to the curation refetches it
+let raw: { key: string; p: Promise<{ repos: RawRepo[]; langs: LangCache }> } | undefined;
+function fetchAll(c: Curation) {
+  const key = JSON.stringify([c.user, c.extra, c.exclude]);
+  if (raw?.key !== key) raw = { key, p: (async () => {
+    const repos = (await fetchRepos(c.user, c.extra)).filter((r) => !r.fork && !c.exclude.includes(idOf(c, r)));
+    return { repos, langs: await fetchLanguages(repos) };
+  })() };
+  return raw.p;
+}
+
+const idOf = (c: Curation, r: RawRepo) => (r.owner.login.toLowerCase() === c.user.toLowerCase() ? r.name : r.full_name);
+
+/** Curated projects: pinned first (in the curation's order), then the most recently pushed. */
+export async function getProjects(c: Curation): Promise<Project[]> {
+  const { repos, langs } = await fetchAll(c);
+  const hidden = new Set(c.hideLanguages);
+  const rank = (p: Project) => (p.pinned ? c.pinned.indexOf(p.id) : Infinity);
+  return repos
+    .map((r): Project => {
+      const id = idOf(c, r);
+      const o = c.overrides[id] ?? {};
+      return {
+        id, name: o.name ?? r.name, owner: r.owner.login, url: r.html_url, homepage: r.homepage || null,
+        blurb: o.blurb ?? r.description ?? '',
+        languages: (langs[r.full_name]?.langs ?? (r.language ? [r.language] : [])).filter((l) => !hidden.has(l)),
+        stars: r.stargazers_count, created: r.created_at.slice(0, 10), pushed: r.pushed_at.slice(0, 10),
+        pinned: c.pinned.includes(id), badge: o.badge,
+      };
+    })
+    .sort((a, b) => rank(a) - rank(b) || b.pushed.localeCompare(a.pushed));
+}

@@ -4,10 +4,10 @@
 
 .post__head, .post__end { max-width: var(--col); }
 .post__head { margin-bottom: 2.2rem; }
-.post__head h1 { margin: 0 0 0.7rem; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.012em; font-variation-settings: 'opsz' 72; }
+.post__head h1 { margin: 0 0 0.7rem; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); line-height: 1.12; letter-spacing: -0.012em; }
 .post__summary { margin: 0 0 1rem; font-size: 1.15rem; color: var(--muted); line-height: 1.45; }
 .post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; margin: 0; }
-.post__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
+.post__head .tags { margin-top: 0.7rem; }
 
 .prose { font-size: 1.1rem; line-height: 1.65; overflow-wrap: break-word; }
 .prose > * { margin: 0 0 1.15em; }
@@ -70,8 +70,7 @@
 .post__end { clear: both; margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
 .like { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.35rem 0.95rem 0.35rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: none; cursor: pointer; font-size: 0.95rem; transition: border-color 0.2s, background-color 0.2s; }
 .like:hover { border-color: color-mix(in srgb, var(--green) 60%, var(--rule)); }
-.like__heart { display: inline-block; width: 1em; height: 1em; color: var(--muted); transition: color 0.2s, scale 0.3s cubic-bezier(.3, 1.8, .5, 1); }
-.like__heart svg { display: block; width: 100%; height: 100%; }
+.like__heart { display: block; flex: none; width: 1em; height: 1em; color: var(--muted); transition: color 0.2s, scale 0.3s cubic-bezier(.3, 1.8, .5, 1); }
 .like[aria-pressed='true'] { border-color: color-mix(in srgb, var(--green) 55%, var(--rule)); background: color-mix(in srgb, var(--green) 8%, transparent); cursor: default; }
 .like[aria-pressed='true'] .like__heart { color: var(--green); }
 .like.is-pop .like__heart { scale: 1.3; }
@@ -84,7 +83,7 @@
 .post__nav a:hover b { text-decoration-color: currentColor; }
 .post__nav .is-newer { grid-column: 2; text-align: right; }
 .post__back { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; font-size: 0.92rem; }
-.post__back .to-top { margin: 0; }
+.post__back a + a { color: var(--muted); }
 @media (max-width: 640px) { .prose h2, .prose h3 { scroll-margin-top: 6.5rem; } }
 @media (max-width: 560px) {
   .prose { font-size: 1.05rem; }

@@ -1,0 +1,60 @@
+---
+/**
+ * A live list (docs/LIVE.md): printed at build time from Supabase (or its cache), then refreshed in the
+ * browser with the same renderer (src/lib/render.ts), so a change made in /admin shows without a deploy.
+ * Slots: "head" before the list and the default one after it; both are hidden while the list is empty.
+ * After a refresh the root fires `live:render` with the new rows.
+ */
+import { load } from '../lib/live';
+import { query, type Source } from '../lib/sources';
+import { renderAll } from '../lib/render';
+import '../styles/live.css';
+
+interface Props {
+  source: Source;
+  empty?: string;      // shown when there are no rows
+  limit?: number;
+  compact?: boolean;   // short dates, no hairlines: for the home sidebar
+  as?: 'ol' | 'ul';
+  skeleton?: 'lines' | 'rows' | 'tiles';
+  class?: string;
+  [data: `data-${string}`]: string | undefined;
+}
+const { source, empty, limit, compact = false, as = 'ol', skeleton = compact ? 'lines' : 'rows', class: cls, ...rest } = Astro.props;
+const rows = (await load(source)).slice(0, limit);
+const html = renderAll(source, rows, compact);
+const bones = skeleton === 'tiles' ? 6 : 3;
+const widths = ['92%', '74%', '85%', '62%', '80%', '70%'];
+---
+<div
+  class:list={['live', cls, { 'live--compact': compact }]}
+  data-source={source}
+  data-src={query(source, 'list', limit)}
+  data-compact={compact ? '' : undefined}
+  data-empty={rows.length ? undefined : ''}
+  {...rest}
+>
+  <slot name="head" />
+  {as === 'ul' ? <ul class="live__list" set:html={html} /> : <ol class="live__list" set:html={html} />}
+  <div class={`skel skel--${skeleton}`} aria-hidden="true">
+    {widths.slice(0, bones).map((w) => <i style={`--w: ${w}`}></i>)}
+  </div>
+  {empty && <p class="live__empty">{empty}</p>}
+  <slot />
+</div>
+
+<script>
+  import { fresh, track } from '../lib/live-client';
+  import { renderAll } from '../lib/render';
+  import type { Source } from '../lib/sources';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.live[data-src]')) {
+    const source = root.dataset.source as Source;
+    track(root, fresh<never[]>(root.dataset.src!)).then((rows) => {
+      if (!rows) return;
+      root.querySelector('.live__list')!.innerHTML = renderAll(source, rows, root.hasAttribute('data-compact'));
+      root.toggleAttribute('data-empty', !rows.length);
+      root.dispatchEvent(new CustomEvent('live:render', { detail: rows }));
+    });
+  }
+</script>

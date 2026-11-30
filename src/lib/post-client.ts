@@ -1,15 +1,19 @@
 // Browser helpers for post pages: the like button and, for client-rendered posts, the same
 // polish the build applies (src/lib/prose.ts) minus the highlighting, which comes from highlight.js.
 import { act, fresh, store, fmtNum } from './live-client';
-import { slugify } from './format';
+import { slugify, fmtDay, readingTime } from './format';
+import { tags } from './render';
+import type { Post } from './supa';
 
 const LIKED = 'paoloose:liked';
 const likedSet = (): Set<string> => {
   try { return new Set(JSON.parse(store.get('local', LIKED) || '[]')); } catch { return new Set(); }
 };
 
-export function initLike(btn: HTMLButtonElement) {
-  const slug = btn.dataset.slug!;
+/** The like button of a `.post[data-slug]`: remembers this browser's likes and shows the shared count. */
+export function initLike(post: HTMLElement) {
+  const slug = post.dataset.slug!;
+  const btn = post.querySelector<HTMLButtonElement>('.like')!;
   const n = btn.querySelector<HTMLElement>('.like__n')!;
   const label = btn.querySelector<HTMLElement>('.like__label')!;
   const set = (pressed: boolean) => {
@@ -33,6 +37,28 @@ export function initLike(btn: HTMLButtonElement) {
     const s = likedSet(); s.add(slug);
     store.set('local', LIKED, JSON.stringify([...s]));
   });
+}
+
+/** Fill an empty <Post /> frame with a post fetched in the browser: same markup the build prints. */
+export function fillPost(post: HTMLElement, p: Post) {
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => post.querySelector<T>(s)!;
+  const date = p.published_at ?? p.created_at;
+  post.dataset.slug = p.slug;
+  $('h1').textContent = p.title;
+  const sum = $('.post__summary');
+  sum.textContent = p.summary;
+  sum.hidden = !p.summary;
+  const t = $<HTMLTimeElement>('.post__meta time');
+  t.dateTime = date;
+  t.textContent = fmtDay(date);
+  $('.post__time').textContent = `${readingTime(p.content_html ?? '')} min read`;
+  $('.post__meta').insertAdjacentHTML('afterend', tags(p.tags));
+  const body = $('.prose');
+  body.innerHTML = p.content_html ?? ''; // trusted: written by the admin editor
+  enhance(body);
+  highlightCode(body);
+  initLike(post);
+  post.hidden = false;
 }
 
 /** Ids on h2/h3, scrollable tables, lazy images. */

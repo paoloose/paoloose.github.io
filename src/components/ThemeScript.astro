@@ -1,11 +1,10 @@
 ---
-/** Inline, render-blocking: applies the saved theme before first paint. `fallback` is used on a first visit. */
-const { fallback = 'dark' } = Astro.props as { fallback?: 'dark' | 'light' | 'system' };
+/** Inline and render-blocking: applies the saved theme (dark on a first visit) before the first paint, and marks JS as on. */
 ---
-<script is:inline define:vars={{ fallback }}>
+<script is:inline>
   (() => {
-    let t = localStorage.getItem('theme');
-    if (t !== 'dark' && t !== 'light') t = fallback === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : fallback;
-    document.documentElement.classList.add(t, 'js');
+    let t = null;
+    try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.classList.add(t === 'light' ? 'light' : 'dark', 'js');
   })();
 </script>

@@ -1,0 +1,21 @@
+---
+/** My local time, ticking. */
+import { TZ } from '../lib/format';
+---
+<p class="clock" data-tz={TZ}><span>In Peru it's</span> <time>--:--</time></p>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.clock')) {
+    const t = root.querySelector('time')!;
+    const fmt = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: root.dataset.tz });
+    const tick = () => { t.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 15000);
+  }
+</script>
+
+<style>
+  .clock { margin: 0; }
+  span { color: var(--muted); }
+  time { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+</style>

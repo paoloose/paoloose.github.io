@@ -7,38 +7,35 @@
  * Too many pokes in a row and Tortu hides in its shell for a while (the server limits pokes too).
  * The visit count sits quietly in the "Site updated" line. Type "turtle" anywhere for a parade.
  */
-import Icon from './Icon.astro';
-import { site, gifs } from '../lib/data';
-import { getPet, getCounters } from '../lib/live';
+import SocialLinks from './SocialLinks.astro';
+import { getKv, getCounters } from '../lib/live';
 import { hunger } from '../lib/supa';
+import { fmtDay } from '../lib/format';
 
-const pet = await getPet();
-const counters = await getCounters();
-const mood = pet.last_fed ? hunger(pet) : 'ok';
+const { pet } = await getKv();
+const { visits } = await getCounters();
 const name = pet.name || 'Tortu';
-const visits = counters.visits;
-const built = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: site.timezone });
+const now = new Date().toISOString();
+const plural = (n: number) => `${n.toLocaleString('en-US')} visit${n === 1 ? '' : 's'}`;
 ---
-<footer class="foot" data-pet={name} data-last-fed={pet.last_fed} data-hunger={mood}>
+<footer class="foot" data-pet={name} data-last-fed={pet.last_fed} data-hunger={pet.last_fed ? hunger(pet) : 'ok'}>
   <div class="foot__lane">
     <button type="button" class="tortu" aria-label={`Poke ${name}, the turtle everyone shares`}>
-      <span class="tortu__body"><img src={site.mascot.src} width="26" height="26" alt="" /></span>
+      <span class="tortu__body"><img src="/mascot/turtle.svg" width="26" height="26" alt="" /></span>
     </button>
     <div class="tortu__say">
       <p class="tortu__line" role="status" aria-live="polite"></p>
       <button type="button" class="tortu__feed" hidden>Feed {name}</button>
     </div>
   </div>
+
   <div class="foot__in">
-    <img class="foot__cat" src={gifs.loading.src} width="90" height="90" alt={gifs.loading.alt} />
+    <img class="foot__cat" src="/images/loading.gif" width="90" height="90" alt="A pixel cat waiting patiently. This page is a work in progress." />
     <div class="foot__text">
       <p>This page is pretty much work in progress!</p>
-      <p class="foot__links">
-        {site.links.map((l) => <a href={l.href} rel="me noopener"><Icon name={l.label === 'GitHub' ? 'github' : 'linkedin'} size={14} /> {l.handle}</a>)}
-        <span>· {site.fullName}</span>
-      </p>
+      <p class="foot__links"><SocialLinks size={14} /> <span>· Paolo Flores</span></p>
       <p class="foot__built">
-        Site updated <time datetime={new Date().toISOString()}>{built}</time><span class="foot__visits" hidden={visits == null}> · <span data-visits>{visits == null ? '' : `${visits.toLocaleString('en-US')} visit${visits === 1 ? '' : 's'}`}</span></span>
+        Site updated <time datetime={now}>{fmtDay(now)}</time><span class="foot__visits" hidden={visits == null}> · <span data-visits>{visits != null && plural(visits)}</span></span>
       </p>
     </div>
   </div>
@@ -80,11 +77,10 @@ const built = new Date().toLocaleDateString('en-US', { month: 'short', day: 'num
   // ---- the bubble: next to the turtle, on whichever side has room; stays while hovered or focused ----
   let hideTimer = 0;
   const hide = () => { say.classList.remove('is-on'); turtle.classList.remove('is-stopped'); };
-  const holdOpen = () => say.matches(':hover, :focus-within');
   function arm(ms = 3200) {
     clearTimeout(hideTimer);
     hideTimer = window.setTimeout(function check() {
-      if (holdOpen()) hideTimer = window.setTimeout(check, 600); else hide();
+      if (say.matches(':hover, :focus-within')) hideTimer = window.setTimeout(check, 600); else hide();
     }, ms);
   }
   function speak(text: string, opts: { small?: string; feed?: boolean } = {}) {
@@ -139,13 +135,13 @@ const built = new Date().toLocaleDateString('en-US', { month: 'short', day: 'num
     visitsEl.querySelector('[data-visits]')!.textContent = `${fmtNum(n)} visit${n === 1 ? '' : 's'}`;
     visitsEl.hidden = false;
   };
-  const showVisits = (n: number) => { setVisits(n); online = true; };
   const seen = Number(store.get('session', KEY));
-  if (seen) showVisits(seen);
+  if (seen) { setVisits(seen); online = true; }
   else act<{ visits: number }>('hit').then((r) => {
     if (r?.visits == null) return;
     store.set('session', KEY, String(r.visits));
-    showVisits(r.visits);
+    setVisits(r.visits);
+    online = true;
   });
 
   // refresh hunger and the visit count from the shared state

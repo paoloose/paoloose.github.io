@@ -1,48 +1,7 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { getNotes } from '../../lib/live';
-import { fmtDay } from '../../lib/format';
-import Skeleton from '../../components/Skeleton.astro';
-const notes = await getNotes();
+import Page from '../../layouts/Page.astro';
+import Live from '../../components/Live.astro';
 ---
-<Layout title="Notes" description="Short notes, newest first.">
-  <section class="pg" data-live>
-    <header class="pg__head">
-      <h1>Notes</h1>
-      <p class="pg__lede">Small things, too short for a post. Newest first.</p>
-    </header>
-    <ol class="notes" data-all-notes>
-      {notes.map((n) => (
-        <li><time class="meta" datetime={n.created_at}>{fmtDay(n.created_at)}</time><p set:html={n.body_html} /></li>
-      ))}
-    </ol>
-    <Skeleton kind="rows" count={4} />
-    <p class="pg__empty live-empty" hidden={notes.length > 0}>Nothing here yet. The turtle is thinking.</p>
-    {notes.length > 12 && <a class="to-top" href="#main">Back to top ↑</a>}
-  </section>
-</Layout>
-<script>
-  import { fresh, track } from '../../lib/live-client';
-  import { fmtDay } from '../../lib/format';
-  type Note = { id: string; body_html: string; created_at: string };
-  track(document.querySelector('[data-live]'), fresh<Note[]>('notes?select=id,body_html,created_at&published=eq.true&order=created_at.desc')).then((notes) => {
-    if (!notes) return;
-    document.querySelector('[data-all-notes]')!.replaceChildren(...notes.map((n) => {
-      const li = document.createElement('li');
-      li.append(
-        Object.assign(document.createElement('time'), { className: 'meta', dateTime: n.created_at, textContent: fmtDay(n.created_at) }),
-        Object.assign(document.createElement('p'), { innerHTML: n.body_html }),
-      );
-      return li;
-    }));
-    document.querySelector<HTMLElement>('.pg__empty')!.hidden = notes.length > 0;
-  });
-</script>
-<style>
-  .notes { margin: 0; padding: 0; list-style: none; }
-  .notes li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.3rem 1.2rem; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
-  .notes li:last-child { border-bottom: 1px solid var(--rule); }
-  .notes time { padding-top: 0.35em; }
-  .notes p { margin: 0; overflow-wrap: anywhere; }
-  @media (max-width: 560px) { .notes li { grid-template-columns: 1fr; } .notes time { padding-top: 0; } }
-</style>
+<Page title="Notes" lede="Small things, too short for a post. Newest first." description="Short notes, newest first.">
+  <Live source="notes" empty="Nothing here yet. The turtle is thinking." />
+</Page>

@@ -105,7 +105,7 @@ export async function polish(html: string): Promise<string> {
   });
 
   const seen = new Map<string, number>();
-  out = out.replace(/<(h[23])(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (m, tag, attrs = '', inner) => {
+  out = out.replace(/<(h[23])(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (_m, tag, attrs = '', inner) => {
     const text = inner.replace(/<[^>]+>/g, '').trim();
     if (!/\sid="/.test(attrs)) {
       const base = slugify(decode(text));

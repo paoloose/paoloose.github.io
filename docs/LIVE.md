@@ -111,16 +111,21 @@ Behaviour details (as deployed):
 
 ## Pages and features
 
-- `/` homepage: "Right now" is deleted. Sidebar keeps Listening to (kv.now_playing), Local time,
-  Notes (microblog, `notes`), Writing (`posts`), Friends (still JSON), Blinkies.
+- Every live list (`posts`, `notes`, `gallery`, `guestbook`) is a `<Live source=…>` (src/components/Live.astro):
+  printed at build time and refreshed in the browser with the same renderer (src/lib/render.ts) and the
+  same query (src/lib/sources.ts). While a refresh runs on an empty list, a skeleton replaces the empty message.
+- `/` homepage: profile, GitHub chart, projects (curated in src/components/Projects.astro), turtle run.
+  Sidebar: Listening to (kv.now_playing), Local time, Notes (`notes`), Writing (`posts`).
 - Footer: a faint gray tint. The Blobmoji walking turtle lives on the footer's top edge and *is*
   Tortu, the shared pet: click = poke (counted, not shown), and the speech bubble carries a small
   "Feed" link, the Easter egg (the feed count shows only after feeding). Its lines and pace depend
   on hunger; a flurry of clicks makes it hide in its shell for a while. The visit count sits in
   the small "Site updated" line.
 - `/guestbook/` page: approved entries + sign form (pending until approved). Linked in the nav.
-- `/blog/` list, `/blog/<slug>/` posts (build time), `/blog/post/?s=<slug>` client-rendered
-  fallback for posts published after the last build. Like button on posts.
+- `/blog/` list, `/blog/<slug>/` posts (build time). A post published after the last build has no page
+  yet, so GitHub Pages answers with 404.html, which fetches the post and renders it in place
+  (src/pages/404.astro). Like button on posts.
+- `/notes/` all notes.
 - `/gallery/` from `gallery`. The admin computes each upload's palette in the browser and inserts it
   next to the photo with the closest palette (then `gallery.reorder`), so the gallery stays ordered by color.
   Gallery uploads are always re-encoded (WebP by default, 1800 px), which strips EXIF and GPS.

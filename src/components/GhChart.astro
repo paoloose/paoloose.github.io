@@ -1,33 +1,24 @@
 ---
 /**
- * The GitHub contribution chart from ghchart.rshah.org, like the old site.
- * It is rendered by the service on every visit (cached ~1 day), so it stays current without redeploying.
- * The colors are the classic GitHub greens (#c6e48b → #196127).
- * (src/components/widgets/Activity.astro is a self-drawn version, kept for later; it only updates on deploy.)
+ * My GitHub contribution chart from ghchart.rshah.org, like the old site. The service renders it on every
+ * visit (cached ~1 day), so it stays current without redeploying. Hidden if the service is down.
  */
-import { site } from '../lib/data';
-const src = `https://ghchart.rshah.org/${site.handle}`;
 ---
-<figure class="ghc">
-  <a class="ghc__scroll" href={`https://github.com/${site.handle}`} rel="noopener">
-    <img class="ghc__img" src={src} width="663" height="104" alt={`${site.handle}'s GitHub contributions over the last year`} />
-  </a>
-</figure>
+<a class="ghc" href="https://github.com/paoloose" rel="noopener">
+  <img src="https://ghchart.rshah.org/paoloose" width="663" height="104" alt="My GitHub contributions over the last year" />
+</a>
 
 <script>
-  for (const fig of document.querySelectorAll<HTMLElement>('.ghc')) {
-    const scroller = fig.querySelector<HTMLElement>('.ghc__scroll')!;
-    const img = fig.querySelector('img')!;
-    const toEnd = () => (scroller.scrollLeft = scroller.scrollWidth); // newest weeks first on small screens
+  for (const box of document.querySelectorAll<HTMLElement>('.ghc')) {
+    const img = box.querySelector('img')!;
+    const toEnd = () => (box.scrollLeft = box.scrollWidth); // newest weeks first on small screens
     img.complete ? toEnd() : img.addEventListener('load', toEnd);
-    img.addEventListener('error', () => fig.classList.add('is-broken'));
-    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { fig.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.3 }).observe(fig);
+    img.addEventListener('error', () => (box.hidden = true));
   }
 </script>
 
 <style>
-  :where(.ghc) { margin: 0; }
-  :where(.ghc__scroll) { display: block; overflow-x: auto; scrollbar-width: thin; }
-  :where(.ghc__img) { display: block; width: 100%; min-width: 560px; height: auto; }
-  :where(.ghc.is-broken) { display: none; }
+  .ghc { display: block; overflow-x: auto; scrollbar-width: thin; }
+  .ghc[hidden] { display: none; }
+  img { display: block; width: 100%; min-width: 560px; height: auto; }
 </style>

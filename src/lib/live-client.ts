@@ -2,8 +2,6 @@
 // Every helper resolves to null on any failure so callers can just leave the page as it is.
 import { rest, fn } from './supa';
 
-export const TZ = 'America/Lima';
-
 // Same rule as the build: an empty kv means the database isn't seeded yet,
 // so the static content is better than whatever the tables say.
 let kvMemo: Promise<Record<string, any> | null> | undefined;

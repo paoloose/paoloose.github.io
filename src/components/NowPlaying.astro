@@ -1,0 +1,50 @@
+---
+/** What I'm listening to, from kv.now_playing (build time, then refreshed in the browser). Set it in /admin. */
+import { getKv } from '../lib/live';
+import { safeUrl } from '../lib/render';
+const { now_playing: np } = await getKv();
+const IDLE = { title: 'Nothing right now', artist: 'bleh' };
+const playing = Boolean(np.title);
+---
+<div class:list={['np', { 'is-idle': !playing }]} data-idle-title={IDLE.title} data-idle-artist={IDLE.artist}>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <p>
+    <a class="title" href={(playing && safeUrl(np.url)) || undefined} rel="noopener">{playing ? np.title : IDLE.title}</a>
+    <span class="artist">{playing ? np.artist : IDLE.artist}</span>
+  </p>
+</div>
+
+<script>
+  import { kv } from '../lib/live-client';
+  import { safeUrl } from '../lib/render';
+  kv().then((v) => {
+    const np = v?.now_playing as { title?: string; artist?: string; url?: string } | undefined;
+    if (!np) return;
+    for (const root of document.querySelectorAll<HTMLElement>('.np')) {
+      const playing = Boolean(np.title);
+      const title = root.querySelector<HTMLAnchorElement>('.title')!;
+      const url = playing && safeUrl(np.url);
+      if (url) title.href = url; else title.removeAttribute('href');
+      title.textContent = playing ? np.title! : root.dataset.idleTitle!;
+      root.querySelector('.artist')!.textContent = playing ? np.artist ?? '' : root.dataset.idleArtist!;
+      root.classList.toggle('is-idle', !playing);
+    }
+  });
+</script>
+
+<style>
+  .np { display: flex; align-items: center; gap: 0.7em; }
+  p { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+  .title { font-weight: 500; overflow-wrap: anywhere; }
+  .title:not([href]) { text-decoration: none; }
+  .artist { color: var(--muted); font-size: 0.9em; }
+  .artist:empty { display: none; }
+  .eq { display: inline-flex; flex: none; align-items: flex-end; gap: 2px; height: 16px; color: var(--green); }
+  .eq i { width: 3px; background: currentColor; animation: eq 0.9s ease-in-out infinite alternate; }
+  .eq i:nth-child(2) { animation-delay: -0.3s; }
+  .eq i:nth-child(3) { animation-delay: -0.6s; }
+  .eq i:nth-child(4) { animation-delay: -0.15s; }
+  .is-idle .eq i { height: 3px; animation: none; }
+  @keyframes eq { from { height: 3px; } to { height: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .eq i { height: 8px; animation: none; } }
+</style>

@@ -1,37 +1,38 @@
 # paoloose.site
 
-My little home on the web. Built with [Astro](https://astro.build), Node 26 (`.node-version`).
+My little home on the web: a static [Astro](https://astro.build) site on GitHub Pages, with live bits
+(blog, notes, gallery, guestbook, the footer turtle) in Supabase. Node 26 (`.node-version`).
 
 ```sh
-npm ci && npm run dev     # http://localhost:4321
+npm ci && npm run dev     # http://localhost:4321, edits reload as you save
+npm run check             # types
 npm run build             # static site in dist/
 ```
 
-## Editing content (no code needed)
+## Where things live
 
-Everything lives in `data/` as JSON:
-
-| file | what |
+| what | where |
 | --- | --- |
-| `site.json` | name, tagline, short bio, links, nav, pet name |
-| `status.json` | mood, "currently", now playing |
-| `friends.json` | friends' 88x31 buttons (put images in `public/buttons/`) |
-| `neighbors.json` | sites I like |
-| `guestbook.json` | set `provider_url` (Atabook, guestbooks.meadow.cafe…) to open signing |
-| `updates.json` | site changelog |
-| `gallery.json` | photos (files in `public/gallery/`) |
-| `gifs.json` | my button, blinkies, decorative gifs (files in `public/gifs/`) |
-| `projects.config.json` | how GitHub repos are filtered, pinned, categorized, renamed |
+| bio, tagline, picture | `src/pages/index.astro` |
+| nav, page title, meta | `src/layouts/Layout.astro` |
+| GitHub and LinkedIn links | `src/components/SocialLinks.astro` |
+| which projects show, pinned order, blurbs, badges | `src/components/Projects.astro` |
+| inner page shell (title + lede) | `src/layouts/Page.astro` |
+| posts, notes, photos, guestbook, now playing | `/admin/` (Supabase, see `docs/LIVE.md`) |
 
-Blog posts are markdown files in `src/content/blog/` with `title` and `date` frontmatter.
+Content is written in the `.astro` files themselves, so the dev server reloads on every save.
+
+## Live data
+
+Pages are printed at build time from Supabase, then refreshed in the browser, so changes made in
+`/admin/` show up without a deploy. Lists go through `src/components/Live.astro`: one query
+(`src/lib/sources.ts`) and one renderer (`src/lib/render.ts`) for both the build and the browser.
+`data/*.cache.json` are the committed fallbacks the build uses when Supabase or GitHub are down;
+builds rewrite them only when something changed. The site redeploys on every push to `main` and once a day.
+
+Contract, tables, edge functions and admin details: `docs/LIVE.md` and `supabase/README.md`.
 
 ## Projects
 
-Fetched from the GitHub API at build time (`GH_TOKEN` optional, avoids rate limits).
-If the API fails, `data/repos.cache.json` (refreshed on every successful build) is used.
-Curate with `data/projects.config.json`: `exclude`, `pinned`, `categories`, `overrides`, `extra` (repos from other owners).
-
-## Art
-
-`npm run gifs` regenerates the pixel gifs (button, blinkies, turtle) from `scripts/art/make_gifs.py`.
-Silkscreen font is OFL (scripts/art/).
+Fetched from the GitHub API at build time (`GH_TOKEN` optional, avoids rate limits), with
+`data/repos.cache.json` and `data/languages.cache.json` as fallbacks.

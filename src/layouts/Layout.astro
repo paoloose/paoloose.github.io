@@ -1,58 +1,60 @@
 ---
-/** serif/same-house: the old homepage, refurnished. */
-import Head from '../components/Head.astro';
+/** Every public page: head, sticky header, main, footer. Inner pages use Page.astro on top of this. */
 import ThemeScript from '../components/ThemeScript.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../lib/data';
 import '../styles/fonts.css';
 import '../styles/theme.css';
-interface Props { title?: string; description?: string }
-const { title, description } = Astro.props;
+
+interface Props { title?: string | undefined; description?: string | undefined; noindex?: boolean | undefined }
+const { title, description = 'Software engineer & builder. Databases, real-time systems, compilers and clusters.', noindex = false } = Astro.props;
+
+const nav = [
+  { label: 'Gallery', href: '/gallery/' },
+  { label: 'Guestbook', href: '/guestbook/' },
+  { label: 'Blog', href: '/blog/' },
+];
+const fullTitle = title ? `${title} · Paolo Flores` : 'Paolo Flores · @paoloose';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/images/avatar-art.jpg', Astro.site);
 const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <ThemeScript fallback="dark" />
-    <Head title={title} description={description} />
-    <slot name="head" />
+    <ThemeScript />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Paolo Flores, blog" href="/blog/rss.xml" />
     <link rel="preload" href="/fonts/LiberationSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <div class="top__in">
-        <a class="top__handle" href="/">@{site.handle}</a>
-        <nav class="top__nav" aria-label="Main">
-          {site.nav.slice(1).map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        </nav>
-        <ThemeToggle />
-      </div>
+      <a class="top__handle" href="/">@paoloose</a>
+      <nav class="top__nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <ThemeToggle />
     </header>
 
     <main id="main"><slot /></main>
 
     <Footer />
+
     <script>
-      // Scoped styles (astro-* classes) don't reach elements that scripts create when they refresh live data.
-      // Give every added element the scope classes of its nearest scoped ancestor.
-      const scopeOf = (el: Element | null) => {
-        for (; el; el = el.parentElement) {
-          const cls = [...el.classList].filter((c) => c.startsWith('astro-'));
-          if (cls.length) return cls;
-        }
-        return [];
-      };
-      const adopt = (node: Element) => {
-        if (node.closest('canvas, svg')) return;
-        const cls = scopeOf(node.parentElement);
-        if (!cls.length) return;
-        for (const el of [node, ...node.querySelectorAll('*')]) {
-          if (![...el.classList].some((c) => c.startsWith('astro-'))) el.classList.add(...cls);
-        }
-      };
-      // links to other sites open in a new tab (also the ones live refresh adds: posts, notes, guestbook)
+      // links to other sites open in a new tab, including the ones a live refresh adds later
       const external = (root: Element) => {
         const links = root.matches('a[href]') ? [root] : root.querySelectorAll('a[href]');
         for (const a of links as Iterable<HTMLAnchorElement>) {
@@ -63,9 +65,8 @@ const path = Astro.url.pathname;
       };
       external(document.body);
       new MutationObserver((records) => {
-        for (const r of records) for (const n of r.addedNodes) if (n instanceof Element) { adopt(n); external(n); }
+        for (const r of records) for (const n of r.addedNodes) if (n instanceof Element) external(n);
       }).observe(document.body, { childList: true, subtree: true });
     </script>
-
   </body>
 </html>

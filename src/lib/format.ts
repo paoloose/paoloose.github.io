@@ -1,5 +1,5 @@
 // Formatting shared by the build and the browser, so both render the same text.
-const TZ = 'America/Lima';
+export const TZ = 'America/Lima';
 
 /** "Nov 28, 2026" in Lima time. */
 export const fmtDay = (iso: string) =>
