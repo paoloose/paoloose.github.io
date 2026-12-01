@@ -117,7 +117,7 @@ Behaviour details (as deployed):
 - `/blog/` list and `/blog/<slug>/` posts, built from `src/content/blog` (see "Blog"). Like button on posts.
 - `/notes/` all notes.
 - `/projects/` every curated project (src/components/Projects.astro); featured ones carry an
-  icon from `public/projects/` (muted colors, a touch dimmer in dark mode).
+  icon from `public/projects/` (crayon drawings, a touch dimmer in dark mode).
 - `/gallery/` from `gallery`. The admin computes each upload's palette in the browser and inserts it
   next to the photo with the closest palette (then `gallery.reorder`), so the gallery stays ordered by color.
   Gallery uploads are always re-encoded (WebP by default, 1800 px), which strips EXIF and GPS.
