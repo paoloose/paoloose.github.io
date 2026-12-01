@@ -8,6 +8,8 @@ import NowPlaying from '../components/NowPlaying.astro';
 import Clock from '../components/Clock.astro';
 import Live from '../components/Live.astro';
 import PostList from '../components/PostList.astro';
+// turtle run is hidden for now; flip this to bring it back
+const SHOW_TURTLE_RUN = false;
 ---
 <Layout>
   <div class="page">
@@ -36,10 +38,12 @@ import PostList from '../components/PostList.astro';
         <Projects />
       </section>
 
-      <section class="game" aria-label="Turtle run, a small game">
-        <TurtleRun />
-        <p class="game__label">turtle run</p>
-      </section>
+      {SHOW_TURTLE_RUN && (
+        <section class="game" aria-label="Turtle run, a small game">
+          <TurtleRun />
+          <p class="game__label">turtle run</p>
+        </section>
+      )}
     </div>
 
     <aside class="side n-heads" aria-label="Lately">
