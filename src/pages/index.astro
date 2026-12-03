@@ -8,8 +8,7 @@ import NowPlaying from '../components/NowPlaying.astro';
 import Clock from '../components/Clock.astro';
 import Live from '../components/Live.astro';
 import PostList from '../components/PostList.astro';
-// hidden for now; flip these to bring them back
-const SHOW_PROJECTS = false;
+// turtle run is hidden for now; flip this to bring it back
 const SHOW_TURTLE_RUN = false;
 ---
 <Layout>
@@ -34,12 +33,10 @@ const SHOW_TURTLE_RUN = false;
 
       <section class="chart" aria-label="GitHub activity"><GhChart /></section>
 
-      {SHOW_PROJECTS && (
-        <section class="block">
-          <h2 class="n-head">Some of my projects</h2>
-          <Projects />
-        </section>
-      )}
+      <section class="block">
+        <h2 class="n-head">Some of my projects</h2>
+        <Projects />
+      </section>
 
       {SHOW_TURTLE_RUN && (
         <section class="game" aria-label="Turtle run, a small game">
