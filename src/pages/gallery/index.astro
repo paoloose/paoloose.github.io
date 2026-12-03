@@ -43,7 +43,12 @@ const dates = gallery.show_dates ? undefined : 'off';
     const all = links();
     cur = (i + all.length) % all.length;
     const a = all[cur]!, thumb = a.querySelector('img')!, fig = a.closest('figure')!;
-    Object.assign(img, { src: a.href, alt: thumb.alt, width: thumb.width, height: thumb.height });
+    // the thumbnail is already loaded, so it shows right away (never the previous photo)
+    // and the full size takes its place once it has arrived
+    Object.assign(img, { src: thumb.currentSrc || thumb.src, alt: thumb.alt, width: thumb.width, height: thumb.height });
+    const full = new Image(), want = cur;
+    full.onload = () => { if (cur === want && dlg.open) img.src = full.src; };
+    full.src = a.href;
     dlg.style.setProperty('--r', String(thumb.width / thumb.height));
     dlg.querySelector('.lb__cap')!.textContent = fig.querySelector('.photo__cap')?.textContent ?? '';
     dlg.querySelector('.lb__date')!.textContent = fig.querySelector('.photo__date')?.textContent ?? '';
