@@ -1,26 +1,5 @@
 [
   {
-    "id": "bcd7cfed-bb9d-4b7c-9c62-0327bf5b9502",
-    "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/43ee2fa555b20dc9/20220610-140525.webp",
-    "storage_path": "43ee2fa555b20dc9/20220610-140525.webp",
-    "width": 1800,
-    "height": 1350,
-    "alt": "Two kittens on a red knitted blanket",
-    "caption": "",
-    "taken_on": "June 2022",
-    "sort": 0,
-    "published": true,
-    "created_at": "2026-11-29T10:31:14.852752+00:00",
-    "palette": [
-      "#682023",
-      "#210d11",
-      "#a13b41",
-      "#6d3232",
-      "#bbb1a7",
-      "#825957"
-    ]
-  },
-  {
     "id": "f6dafe50-8f68-46e5-bbaa-28c5f3d7aa86",
     "url": "https://oqfrpwwqyaczawlbmdbj.supabase.co/storage/v1/object/public/gallery/2cab1c8f9234a8bd/pasted-image-1.webp",
     "storage_path": "2cab1c8f9234a8bd/pasted-image-1.webp",

@@ -2,7 +2,7 @@
 /** My local time, ticking. */
 import { TZ } from '../lib/format';
 ---
-<p class="clock" data-tz={TZ}><span>In Peru it's</span> <time>--:--</time></p>
+<p class="clock" data-tz={TZ}><time>--:--</time><span>&nbsp;In Peru 🇵🇪</span></p>
 
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('.clock')) {
@@ -17,5 +17,5 @@ import { TZ } from '../lib/format';
 <style>
   .clock { margin: 0; }
   span { color: var(--muted); }
-  time { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+  time { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 </style>

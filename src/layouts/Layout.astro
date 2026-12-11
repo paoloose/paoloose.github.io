@@ -7,7 +7,7 @@ import '../styles/fonts.css';
 import '../styles/theme.css';
 
 interface Props { title?: string | undefined; description?: string | undefined; noindex?: boolean | undefined; image?: string | undefined }
-const { title, description = 'Software engineer & builder. Databases, real-time systems, compilers and clusters.', noindex = false, image: imagePath } = Astro.props;
+const { title, description, noindex = false, image: imagePath } = Astro.props;
 
 // Projects is hidden for now (its page still builds at /projects/); add it back here to show it
 const nav = [

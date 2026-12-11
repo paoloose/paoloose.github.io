@@ -89,10 +89,6 @@ code, kbd, .mono { font-family: var(--mono); }
 @keyframes walk { from { transform: translateX(calc(100cqw + 10px)); } to { transform: translateX(-40px); } }
 @keyframes waddle { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(3deg) translateY(-1.5px); } }
 
-/* "1/ Section": tiny counters on section headings */
-.n-heads { counter-reset: n-head; }
-.n-heads .n-head::before { counter-increment: n-head; content: counter(n-head) '/'; margin-right: 0.45em; font: 400 0.62em var(--mono); color: var(--muted); font-variant-numeric: lining-nums; vertical-align: 0.12em; }
-
 .to-top { display: block; width: max-content; margin: 3rem 0 0 auto; font-size: 0.9rem; color: var(--muted); }
 
 @media (max-width: 840px) { .top { padding: 0 1.5rem; } }

@@ -17,7 +17,7 @@ const REPO = 'https://github.com/paoloose/dotfiles';
 
 const stack = [
   ['Window manager', 'i3'],
-  ['OS', 'Debian trixie/sid'],
+  ['OS', 'Debian sid'],
   ['Terminal', 'kitty'],
   ['Shell', 'zsh + powerlevel10k'],
   ['Compositor', 'picom'],
@@ -45,11 +45,10 @@ dotfiles add .zshrc
 dotfiles commit -m 'add .zshrc'`;
 ---
 <Page title="Dotfiles" wide>
-  <Fragment slot="lede">The desktop I live in: i3 on Debian, kept minimal and comfortable. All of it is <a href={REPO} rel="noopener">on GitHub</a>.</Fragment>
+  <Fragment slot="lede">Keyboard-centralized, minimal and stable i3 desktop running on Debian. Fully managed on <a href={REPO} rel="noopener">GitHub</a>.</Fragment>
 
   <figure class="hero">
-    <a href={hero}><Image src={desktop} alt="My i3 desktop: Rust code in the editor, neofetch in a terminal and a dark anime wallpaper" widths={[720, 1080, 1440]} sizes="(max-width: 64rem) 100vw, 64rem" loading="eager" /></a>
-    <figcaption>Desktop, September 2023</figcaption>
+    <a href={hero}><Image src={desktop} alt="Current i3 setup" widths={[720, 1080, 1440]} sizes="(max-width: 64rem) 100vw, 64rem" loading="eager" /></a>
   </figure>
 
   <div class="cols">
@@ -61,14 +60,15 @@ dotfiles commit -m 'add .zshrc'`;
     </section>
 
     <section class="prose" aria-labelledby="things">
-      <h2 id="things">Small things I like</h2>
+      <h2 id="things">About the setup</h2>
       <ul>
-        <li><kbd>Super</kbd> <kbd>Shift</kbd> <kbd>M</kbd> opens a pets mode: pick a Tux, a cat or a neko and it sits on the desktop with a transparent background, keeping me company.</li>
-        <li><a href="https://github.com/rvaiya/keyd" rel="noopener">keyd</a> turns <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd> into arrows when Super or Alt+Ctrl is held, so window focus and word jumps never leave the home row.</li>
-        <li>rofi scripts for launching apps, picking emojis (<kbd>Super</kbd> <kbd>.</kbd>) and the clipboard history (<kbd>Super</kbd> <kbd>V</kbd>).</li>
-        <li>A window mode (<kbd>Super</kbd> <kbd>Ctrl</kbd> <kbd>M</kbd>) to make a window sticky, toggle its border, the gaps, or roll a new wallpaper.</li>
+        <li>i3-centralized. No complex menus, music players, notification centers, or control centers. All lives in the bar and is accesible via shortcuts.</li>
+        <li>Extremly opinionated. Shortcuts, utility programs, rendering, system configs, and color theme is already decided from day 1.</li>
+        <li><kbd>PrtScn</kbd> invokes flameshot for fast and flexible screenshots.</li>
+        <li>Super comfortable keyboard navigation thanks to keyboard mapping. <a href="https://github.com/rvaiya/keyd" rel="noopener">keyd</a> maps the keys <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd> into arrows when <kbd>Super</kbd> or <kbd>Alt</kbd>+<kbd>Ctrl</kbd> is held, so your fingers always stay in the center.</li>
+        <li>rofi scripts for launching apps (<kbd>Super</kbd>+<kbd>p</kbd>), picking emojis (<kbd>Super</kbd>+<kbd>.</kbd>) and the clipboard history (<kbd>Super</kbd>+<kbd>V</kbd>).</li>
         <li><a href="https://github.com/tsoding/boomer" rel="noopener">boomer</a> to zoom into the screen and xcolor to pick any color on it.</li>
-        <li>Every login greets me with "distractions are fleeting, but open source is forever".</li>
+        <li>Motivational ahh quotes on every login.</li>
       </ul>
     </section>
   </div>
@@ -86,9 +86,9 @@ dotfiles commit -m 'add .zshrc'`;
   </section>
 
   <section class="prose steal" aria-labelledby="steal">
-    <h2 id="steal">Take them</h2>
+    <h2 id="steal">Use my dotfiles</h2>
     <p>
-      The repo is my home folder, tracked as a bare git repo so there are no symlinks to manage.
+      The repo is actually my ~/home dir, tracked as a bare git repo so there are no symlinks to manage.
       The <a href={`${REPO}#setup`} rel="noopener">README</a> walks through a fresh Debian install,
       and a <a href={`${REPO}/blob/main/.scripts/setup.sh`} rel="noopener">setup script</a> clones it all in place.
       To start your own:

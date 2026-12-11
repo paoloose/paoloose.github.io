@@ -17,6 +17,7 @@ const playing = Boolean(np.title);
 <script>
   import { kv } from '../lib/live-client';
   import { safeUrl } from '../lib/render';
+
   kv().then((v) => {
     const np = v?.now_playing as { title?: string; artist?: string; url?: string } | undefined;
     if (!np) return;

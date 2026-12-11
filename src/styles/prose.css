@@ -62,7 +62,7 @@
 .prose aside p { margin: 0 0 0.5em; }
 @media (min-width: 1200px) {
   /* a second grid column for notes: each aside lands in the row of the block before it */
-  .prose { display: grid; grid-template-columns: minmax(0, var(--col)) var(--note); column-gap: var(--gap); align-items: start; }
+  .prose { display: grid; grid-template-columns: minmax(0, var(--col)) var(--note); grid-template-rows: auto; column-gap: var(--gap); align-items: start; }
   .prose > * { grid-column: 1; min-width: 0; }
   /* grid margins don't collapse, so drop the bottom margin where the next block brings its own */
   .prose > :is(:has(+ :is(h2, h3, h4, pre, figure, hr, .prose__table)), :has(+ aside + :is(h2, h3, h4, pre, figure, hr, .prose__table))) { margin-bottom: 0; }

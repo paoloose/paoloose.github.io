@@ -27,6 +27,7 @@ function memo<T>(f: () => Promise<T>) {
 async function readCache<T>(name: string, fallback: T): Promise<T> {
   try { return JSON.parse(await readFile(file(name), 'utf8')) as T; } catch { return fallback; }
 }
+
 async function writeCache(name: string, value: unknown) {
   const next = JSON.stringify(value, null, 2) + '\n';
   const prev = await readFile(file(name), 'utf8').catch(() => '');
