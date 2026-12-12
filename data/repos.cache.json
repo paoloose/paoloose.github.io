@@ -10,24 +10,69 @@
     "description": "Personal website",
     "language": "TypeScript",
     "stargazers_count": 0,
-    "pushed_at": "2026-12-02T06:10:57Z",
+    "pushed_at": "2026-12-11T23:54:52Z",
     "created_at": "2023-08-27T02:50:29Z",
     "fork": false
   },
   {
-    "name": "platanus-hack-26-chile-arcade",
-    "full_name": "paoloose/platanus-hack-26-chile-arcade",
+    "name": "mico-the-micophone",
+    "full_name": "paoloose/mico-the-micophone",
     "owner": {
       "login": "paoloose"
     },
-    "html_url": "https://github.com/paoloose/platanus-hack-26-chile-arcade",
+    "html_url": "https://github.com/paoloose/mico-the-micophone",
+    "homepage": null,
+    "description": "Mico allows you to reproduce audio clips through your microphone",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-10T19:15:40Z",
+    "created_at": "2026-12-03T06:46:18Z",
+    "fork": false
+  },
+  {
+    "name": "local-share",
+    "full_name": "paoloose/local-share",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/local-share",
+    "homepage": null,
+    "description": "Self hosted local cloud for file sharing and hosting",
+    "language": "Rust",
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-10T06:40:02Z",
+    "created_at": "2026-10-23T16:27:29Z",
+    "fork": false
+  },
+  {
+    "name": "jenkins-demo",
+    "full_name": "paoloose/jenkins-demo",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/jenkins-demo",
+    "homepage": null,
+    "description": null,
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-06T22:29:32Z",
+    "created_at": "2026-12-06T21:08:54Z",
+    "fork": false
+  },
+  {
+    "name": "five-nights-at-platanus",
+    "full_name": "paoloose/five-nights-at-platanus",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/five-nights-at-platanus",
     "homepage": null,
     "description": "Platanus Hack 26: Santiago Arcade Challenge starter - November 20–22, 2026",
-    "language": null,
+    "language": "JavaScript",
     "stargazers_count": 0,
-    "pushed_at": "2026-11-19T02:19:41Z",
+    "pushed_at": "2026-12-06T03:00:54Z",
     "created_at": "2026-11-14T01:21:34Z",
-    "fork": true
+    "fork": false
   },
   {
     "name": "platanus-hack-25-arcade",
@@ -72,21 +117,6 @@
     "stargazers_count": 0,
     "pushed_at": "2026-11-08T05:43:40Z",
     "created_at": "2026-11-08T05:13:02Z",
-    "fork": false
-  },
-  {
-    "name": "local-share",
-    "full_name": "paoloose/local-share",
-    "owner": {
-      "login": "paoloose"
-    },
-    "html_url": "https://github.com/paoloose/local-share",
-    "homepage": null,
-    "description": "Self hosted local cloud for file sharing and hosting",
-    "language": "Rust",
-    "stargazers_count": 0,
-    "pushed_at": "2026-10-23T17:14:19Z",
-    "created_at": "2026-10-23T16:27:29Z",
     "fork": false
   },
   {
