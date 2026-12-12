@@ -50,7 +50,7 @@ const dates = gallery.show_dates ? undefined : 'off';
     full.onload = () => { if (cur === want && dlg.open) img.src = full.src; };
     full.src = a.href;
     dlg.style.setProperty('--r', String(thumb.width / thumb.height));
-    dlg.querySelector('.lb__cap')!.textContent = fig.querySelector('.photo__cap')?.textContent ?? '';
+    dlg.querySelector('.lb__cap')!.textContent = fig.dataset.cap ?? '';
     dlg.querySelector('.lb__date')!.textContent = fig.querySelector('.photo__date')?.textContent ?? '';
     dlg.querySelector('.lb__pos')!.textContent = all.length > 1 ? `${cur + 1} / ${all.length}` : '';
     for (const b of dlg.querySelectorAll<HTMLElement>('.lb__prev, .lb__next')) b.hidden = all.length < 2;
@@ -96,14 +96,15 @@ const dates = gallery.show_dates ? undefined : 'off';
   .gal :global(.photo a:hover img) { scale: 1.02; }
   .gal :global(.photo figcaption) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.8rem; margin-top: 0.5rem; font-size: 0.95rem; }
   .gal :global(.photo__date) { padding-top: 0.2em; }
-  .gal[data-dates='off'] :global(.photo__date), .lb[data-dates='off'] .lb__date { display: none; }
-  .gal[data-dates='off'] :global(figcaption:not(:has(.photo__cap))) { display: none; }
+  .gal[data-dates='off'] :global(figcaption) { display: none; }
+  .lb[data-dates='off'] .lb__date { display: none; }
 
   .lb { width: min(92vw, calc(80vh * var(--r, 1.5)), 1400px); max-width: none; max-height: 94vh; padding: 0; border: 0; overflow: visible; background: transparent; color: #eee; }
   .lb::backdrop { background: rgb(10 10 10 / 0.95); }
   .lb figure { margin: 0; }
   .lb img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 2px; }
   .lb figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin-top: 0.7rem; }
+  .lb__cap { color: #b8b2aa; }
   .lb .meta { color: #b8b2aa; }
   .lb__pos { margin-left: auto; }
   .lb__btn { position: fixed; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 50%; background: rgb(20 20 20 / 0.6); color: #eee; font: 1.2rem/1 var(--serif); cursor: pointer; }

@@ -18,10 +18,11 @@ export const RENDER: { [S in Source]: Renderer<S> } = {
     `<li class="note">${time(n.created_at, compact ? fmtShort : fmtDay)}<div class="note__body">${n.body_html}</div></li>`,
 
   gallery: (p, i) => {
-    const cap = (p.caption ? `<span class="photo__cap">${esc(p.caption)}</span>` : '') + (p.taken_on ? `<span class="meta photo__date">${esc(p.taken_on)}</span>` : '');
-    return `<li class="photo" style="--r: ${p.width / p.height}"><figure>`
-      + `<a href="${esc(p.url)}"><img src="${esc(p.url)}" width="${p.width}" height="${p.height}" alt="${esc(p.alt)}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></a>`
-      + (cap ? `<figcaption>${cap}</figcaption>` : '')
+    // the caption lives on the figure as data: the grid only shows the date, /gallery's lightbox reads it
+    const date = p.taken_on ? `<span class="meta photo__date">${esc(p.taken_on)}</span>` : '';
+    return `<li class="photo" style="--r: ${p.width / p.height}"><figure${p.caption ? ` data-cap="${esc(p.caption)}"` : ''}>`
+      + `<a href="${esc(p.url)}"><img src="${esc(p.url)}" width="${p.width}" height="${p.height}" alt="${esc(p.alt)}" title="${esc(p.alt)}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></a>`
+      + (date ? `<figcaption>${date}</figcaption>` : '')
       + `</figure></li>`;
   },
 
