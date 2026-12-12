@@ -131,24 +131,41 @@ export function galleryView(): View {
     if (placed) toast(placed > 1 ? 'Photos added by color. Add alt text before publishing.' : 'Photo added by color. Add alt text before publishing.');
   }
 
+  // save a photo only after typing pauses (Ctrl+S / leaving the view flushes it right away)
+  const SAVE_MS = 2000;
+  const saving = new Set<string>();
+  const queued = new Set<string>();
+
   const persist = (p: Photo, card?: HTMLElement) => {
     let d = pending.get(p.id);
     if (!d) {
-      d = debounce(async () => {
-        inflight++;
-        card?.classList.add('is-saving');
-        try {
-          const r = await call<{ photo: Photo }>('gallery.save', { photo: p });
-          Object.assign(p, r.photo);
-          card?.classList.remove('is-saving');
-          card?.classList.add('is-saved');
-          setTimeout(() => card?.classList.remove('is-saved'), 1200);
-        } catch (e) { toast(`Could not save the photo. ${errMsg(e)}`, 'err'); }
-        finally { inflight--; pending.delete(p.id); }
-      }, 600);
+      d = debounce(() => save(p, card), SAVE_MS);
       pending.set(p.id, d);
     }
     d();
+  };
+
+  const save = async (p: Photo, card?: HTMLElement) => {
+    pending.delete(p.id); // edits from here on get a fresh debounce
+    if (saving.has(p.id)) { queued.add(p.id); return; } // one follow-up with the latest values
+    saving.add(p.id);
+    inflight++;
+    card?.classList.add('is-saving');
+    try {
+      const r = await call<{ photo: Photo }>('gallery.save', { photo: p });
+      Object.assign(p, r.photo);
+      card?.classList.remove('is-saving');
+      card?.classList.add('is-saved');
+      setTimeout(() => card?.classList.remove('is-saved'), 1200);
+    } catch (e) {
+      card?.classList.remove('is-saving');
+      toast(`Could not save the photo. ${errMsg(e)}`, 'err');
+      pending.set(p.id, debounce(() => save(p, card), SAVE_MS)); // still dirty: the next edit or Ctrl+S retries
+    } finally {
+      saving.delete(p.id);
+      inflight--;
+      if (queued.delete(p.id)) save(p, card);
+    }
   };
 
   const reorder = (from: number, to: number) => {
