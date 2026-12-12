@@ -1,13 +1,14 @@
 import { rest, type Photo } from '../../supa';
 import { call, upload } from '../api';
 import { prepareImage, isImage, type Format } from '../image';
-import { palette, placeFor } from '../palette';
+import { palette, paletteSignature, pixels, placeFor, signature, SIGNATURE_VERSION, type Signature } from '../palette';
 import { h, field, viewHead, toast, errMsg, confirmDialog, store, debounce } from '../ui';
 import type { View } from './types';
 
 const OPTS = 'admin:gallery:opts';
 interface Opts { downscale: boolean; format: Format; publish: boolean }
 const MAX_SIDE = 1800;
+const SIGS = `admin:gallery:signatures:${SIGNATURE_VERSION}`;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** "March 2026" from a camera filename (PXL_20260321_…, IMG_20260321…, 2026-03-21 …), else from the file's date. */
@@ -16,6 +17,32 @@ function takenOn(f: File) {
   if (m) return `${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
   const d = new Date(f.lastModified || Date.now());
   return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+async function readPixels(blob: Blob) {
+  const bmp = await createImageBitmap(blob);
+  try { return pixels(bmp); } finally { bmp.close(); }
+}
+
+/** The color signature of every photo, in order. Files are read once per browser, then remembered by url. */
+async function signatures(photos: Photo[]): Promise<Signature[]> {
+  const known = store.get<Record<string, Signature>>(SIGS) ?? {};
+  const out = photos.map((p) => known[p.url]);
+  const todo = photos.map((_, i) => i).filter((i) => !out[i]);
+  const work = async () => {
+    for (let i = todo.shift(); i !== undefined; i = todo.shift()) {
+      const p = photos[i]!;
+      try {
+        const r = await fetch(p.url);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        known[p.url] = out[i] = signature(await readPixels(await r.blob()));
+      } catch { out[i] = paletteSignature(p.palette ?? []); } // not remembered, so it is read again next time
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, work));
+  // forget deleted photos
+  store.set(SIGS, Object.fromEntries(photos.filter((p) => known[p.url]).map((p) => [p.url, known[p.url]])));
+  return out as Signature[];
 }
 
 export function galleryView(): View {
@@ -59,7 +86,7 @@ export function galleryView(): View {
   });
 
   el.append(viewHead('Gallery',
-    h('p', { class: 'vhead__note muted' }, 'New photos are placed next to the most similar colors. Drag or use the arrows to adjust.'),
+    h('p', { class: 'vhead__note muted' }, 'New photos are placed where their colors fit best. Drag or use the arrows to adjust.'),
     h('label', { class: 'switch-wrap' }, dates, h('span', { class: 'switch-text' }, 'Show dates on the gallery'))), drop, grid);
 
   const saveOpts = () => { opts.downscale = down.checked; opts.format = fmt.value as Format; opts.publish = pub.checked; store.set(OPTS, opts); };
@@ -79,12 +106,12 @@ export function galleryView(): View {
       progress.append(li);
       try {
         const p = await prepareImage(f, opts.downscale ? MAX_SIDE : 0, opts.format);
-        const bmp = await createImageBitmap(p.blob);
-        const colors = palette(bmp);
-        bmp.close();
+        const px = await readPixels(p.blob);
+        const colors = palette(px);
         li.textContent = `${f.name}: uploading ${(p.blob.size / 1024 / 1024).toFixed(1)} MB…`;
         const u = await upload('gallery', p.blob, p.filename);
-        const at = placeFor(colors, photos);
+        li.textContent = `${f.name}: finding its place by color…`;
+        const at = placeFor(signature(px), await signatures(photos));
         const r = await call<{ photo: Photo }>('gallery.save', {
           photo: { url: u.publicUrl, storage_path: u.path, width: p.width, height: p.height, alt: '', caption: '', taken_on: takenOn(f), sort: at, published: opts.publish, palette: colors },
         });

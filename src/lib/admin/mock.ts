@@ -42,6 +42,7 @@ function admin(b: Req, token: string | null) {
     case 'gallery.list': return json({ photos: db.gallery });
     case 'gallery.save': return json({ photo: save(db.gallery as any[], b.photo) });
     case 'gallery.delete': db.gallery = db.gallery.filter((p) => p.id !== b.id); return json({ ok: true });
+    case 'gallery.reorder': db.gallery.sort((x, y) => b.ids.indexOf(x.id) - b.ids.indexOf(y.id)); db.gallery.forEach((p, i) => { p.sort = i; }); return json({ ok: true });
     case 'guestbook.list': return json({ entries: [...db.guestbook].sort((a, c) => Number(a.approved) - Number(c.approved)) });
     case 'guestbook.moderate': { const e = db.guestbook.find((x) => x.id === b.id)!; e.approved = b.approved; return json({ entry: e }); }
     case 'guestbook.delete': db.guestbook = db.guestbook.filter((p) => p.id !== b.id); return json({ ok: true });
