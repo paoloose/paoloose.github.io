@@ -1,0 +1,10 @@
+# Read by `supabase functions deploy` (CI: .github/workflows/functions.yml).
+project_id = "oqfrpwwqyaczawlbmdbj"
+
+# Both functions authenticate on their own and are called without a Supabase JWT.
+# The CLI turns verify_jwt on by default, so a new function needs its own entry here.
+[functions.public]
+verify_jwt = false
+
+[functions.admin]
+verify_jwt = false

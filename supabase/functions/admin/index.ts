@@ -206,7 +206,7 @@ async function savePhoto(p: Record<string, unknown>) {
   if (has(p, 'sort')) row.sort = int(p.sort, 'sort', -1_000_000, 1_000_000);
   if (has(p, 'published')) row.published = bool(p.published, 'published');
   if (has(p, 'palette')) {
-    // a few #rrggbb colors, most common first; the admin uses them to place new photos by color
+    // a few #rrggbb colors, most common first; the admin falls back to them when placing photos by color
     if (!Array.isArray(p.palette) || p.palette.length > 8 || !p.palette.every((c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))) {
       throw bad('palette must be up to 8 #rrggbb colors');
     }

@@ -6,6 +6,7 @@ Project `oqfrpwwqyaczawlbmdbj`. The contract every page codes against is `docs/L
 
 ```
 supabase/
+  config.toml                          verify_jwt per function, read on deploy
   migrations/
     20261128000100_live_schema.sql     tables, select-only RLS policies, grants, guestbook_public view
     20261128000200_live_storage.sql    public buckets `gallery` and `media` (no storage policies; `media` is legacy)
@@ -31,15 +32,19 @@ resets the "1 like per ip" history and the running rate-limit windows. Nothing e
 
 ## Redeploy
 
-The functions are single files with no local imports, so they can be deployed from the Supabase
-dashboard, the Supabase MCP `deploy_edge_function` tool, or the CLI:
+Pushing to `main` deploys both functions when something under `supabase/functions/` (or
+`supabase/config.toml`) changed: `.github/workflows/functions.yml` type checks them, deploys, and
+calls each one. It can also be run by hand from the Actions tab. It uses the repo variable
+`SUPABASE_PROJECT_ID` and the secret `SUPABASE_ACCESS_TOKEN`. Migrations are never applied by CI.
+
+By hand, with the CLI (v3):
 
 ```sh
-supabase functions deploy public --project-ref oqfrpwwqyaczawlbmdbj --no-verify-jwt
-supabase functions deploy admin  --project-ref oqfrpwwqyaczawlbmdbj --no-verify-jwt
+supabase functions deploy --remote=oqfrpwwqyaczawlbmdbj --use-api
 ```
 
-Both must keep `verify_jwt` off: they authenticate on their own (`admin` with `x-admin-token`).
+Both must keep `verify_jwt` off (set in `config.toml`): they authenticate on their own (`admin`
+with `x-admin-token`).
 `public` and `admin` duplicate a small block of HTTP helpers (CORS, body parsing, ip hashing);
 keep the two copies in sync.
 
