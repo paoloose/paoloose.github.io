@@ -187,9 +187,14 @@ export function galleryView(): View {
     const c = h('article', { class: `ph${p.published ? '' : ' is-hidden'}`, dataset: { i: String(i) } });
     // only the photo is a drag handle, so text in the fields stays selectable
     c.addEventListener('pointerdown', (e) => { c.draggable = Boolean((e.target as HTMLElement).closest('.ph__img')); });
+    const img = h('img', { src: p.url, alt: p.alt, title: p.alt, loading: 'lazy', width: p.width, height: p.height });
     const input = (label: string, key: 'alt' | 'caption' | 'taken_on', ph: string) => {
       const inp = h('input', { class: 'input input--small', value: p[key] ?? '', placeholder: ph, 'aria-label': label });
-      inp.addEventListener('input', () => { p[key] = inp.value; if (key === 'alt') c.classList.toggle('no-alt', !inp.value.trim()); persist(p, c); });
+      inp.addEventListener('input', () => {
+        p[key] = inp.value;
+        if (key === 'alt') { c.classList.toggle('no-alt', !inp.value.trim()); img.alt = img.title = inp.value; }
+        persist(p, c);
+      });
       return field(label, inp, { mod: 'tight' });
     };
     const pubBox = h('input', { type: 'checkbox', class: 'switch', checked: p.published });
@@ -205,7 +210,7 @@ export function galleryView(): View {
     });
     c.classList.toggle('no-alt', !p.alt?.trim());
     c.append(
-      h('div', { class: 'ph__img' }, h('img', { src: p.url, alt: p.alt, loading: 'lazy', width: p.width, height: p.height }),
+      h('div', { class: 'ph__img' }, img,
         h('span', { class: 'ph__dims mono' }, `${p.width}×${p.height}`)),
       h('div', { class: 'ph__body' },
         input('Alt text', 'alt', 'What’s in the photo'),
