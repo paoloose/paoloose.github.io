@@ -118,8 +118,10 @@ Behaviour details (as deployed):
 - `/notes/` all notes.
 - `/projects/` every curated project (src/components/Projects.astro); featured ones carry an
   icon from `public/projects/` (crayon drawings, a touch dimmer in dark mode).
-- `/gallery/` from `gallery`. The admin computes each upload's palette in the browser and inserts it
-  next to the photo with the closest palette (then `gallery.reorder`), so the gallery stays ordered by color.
+- `/gallery/` from `gallery`. The admin compares each upload's pixels with those of every photo, in the
+  browser (`src/lib/admin/palette.ts`), and inserts it in the gap whose two neighbors look most like it (then
+  `gallery.reorder`), so the gallery stays ordered by color. Signatures are cached in localStorage; the stored
+  `palette` is only the fallback for a file that can't be read.
   Gallery uploads are always re-encoded (WebP by default, 1800 px), which strips EXIF and GPS.
 - `/admin/`: master password → token in `sessionStorage`. Notes (small Tiptap editor), gallery
   manager, guestbook moderation, now playing, password change. `noindex`.
