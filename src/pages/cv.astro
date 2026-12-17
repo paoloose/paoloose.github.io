@@ -154,7 +154,7 @@ import SocialLinks from '../components/SocialLinks.astro';
   @media print {
     @page { margin: 12mm 15mm; }
     :global(html.light) { background: white; color: black; font-size: 10.2pt; --muted: #444; }
-    :global(.top), :global(.foot), button { display: none; }
+    :global(body > .top), :global(body > .foot), button { display: none; }
     :global(html.light body) { display: block; }
     :global(#main) { padding: 0; }
     article { max-width: none; margin: 0; line-height: 1.3; }
