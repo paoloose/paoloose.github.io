@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+<Layout title="CV" description="Paolo Flores, software engineer in Lima, Peru. Experience, education, hackathons and technical skills.">
+  <article>
+    <header>
+      <div class="title">
+        <h1>Paolo Flores</h1>
+        <button id="print-cv">Print / Save PDF</button>
+      </div>
+      <address>
+        <a href="mailto:pflores.fisi22@gmail.com">pflores.fisi22@gmail.com</a>
+        <a href="/">paoloose.site</a>
+        <SocialLinks />
+      </address>
+      <p class="intro">I’m a software engineer based in Lima, Peru. I work on everything from mobile banking to cloud infrastructure. I’m especially interested in building software for social good, from wildfire response to helping families search for missing relatives.</p>
+    </header>
+
+    <section>
+      <h2>Professional experience</h2>
+      <div>
+        <h3>Senior Software Engineer @ <a href="https://www.nttdata.com/">NTT Data</a></h3>
+        <span class="meta">Jul 2026 – Dec 2026</span>
+        <p class="detail">Banco de Crédito del Perú · Lima, Peru</p>
+        <ul>
+          <li>Integrated services into Banca Móvil BCP, working with a cross-functional Scrum team to turn banking requirements into mobile features.</li>
+          <li>Managed production releases, reviewed code and mentored engineers on the team.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Full-stack Developer @ <a href="https://probaar.co/">Probaar</a></h3>
+        <span class="meta">Sep 2023 – Mar 2026</span>
+        <p class="detail">B2B marketplace for bars and restaurants · Lima, Peru</p>
+        <ul>
+          <li>Built REST APIs, microservices and web features with TypeScript, Node.js, NestJS, FastAPI and React.</li>
+          <li>Led the migration from a virtual private server to a highly available Azure Kubernetes Service cluster, improving uptime and making it easier to scale.</li>
+          <li>Set up the ELK Stack, Azure Application Insights and Firebase Analytics to help the team detect and resolve issues faster.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Software Developer @ <a href="https://www.linkedin.com/company/cleanupweb">Cleanup</a></h3>
+        <span class="meta">Sep 2025 – Feb 2026</span>
+        <p class="detail">Cleaning operations in Montevideo, Uruguay · Remote</p>
+        <ul>
+          <li>Redesigned scheduling, notifications and reminders using Clean Architecture, reducing operating costs and improving the customer experience.</li>
+          <li>Maintained the platform with Next.js, Node.js, MongoDB and AWS. Built a real-time feedback system and tested it with Jest.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div>
+        <h3>National University of San Marcos</h3>
+        <span class="meta">2022 – 2026</span>
+        <p>BSc in Software Engineering · Top 1% · Lima, Peru</p>
+      </div>
+      <div>
+        <h3>National Autonomous University of Mexico</h3>
+        <span class="meta">Spring 2026</span>
+        <p>Academic exchange in computer science and research · Mexico City, Mexico</p>
+      </div>
+    </section>
+
+    <section class="competitions">
+      <h2>Hackathons &amp; game jams</h2>
+      <div>
+        <h3><a href="https://hack.platan.us/">Platanus Hack Mexico</a> · Track winner</h3>
+        <span class="meta">Jun 19–21, 2026</span>
+        <p class="detail">🇲🇽 Mexico City, Mexico</p>
+        <p>We built <strong>VigIA</strong> to help <em lang="es">madres buscadoras</em> coordinate anonymously as they search for missing relatives. The app looks for leads in news stories, social media and reports.</p>
+      </div>
+      <div>
+        <h3><a href="https://www.peru.ai-hackathon.co/">AI Hackathon Perú</a> · Finalist</h3>
+        <span class="meta">Nov 29–30, 2025</span>
+        <p class="detail">🇵🇪 Lima, Peru</p>
+        <p>We built <strong>NegocIA</strong>, an AI plugin that analyzes shopping behavior and cart abandonment in real time to help online stores reach undecided shoppers.</p>
+      </div>
+      <div>
+        <h3><a href="https://hack.platan.us/">Platanus Hack</a> · Invited participant</h3>
+        <span class="meta">Nov 21–23, 2025</span>
+        <p class="detail">🇨🇱 Buk · Santiago, Chile</p>
+        <p>We built <strong>Cuenti</strong>, a modular game engine that turns stories into interactive role-playing games. AI models generate the audio, images and text as you play.</p>
+      </div>
+      <div>
+        <h3><a href="https://www.um.edu.uy/quantum_hackathon">Quantum Hackathon LATAM</a> · Sustainability winner</h3>
+        <span class="meta">Oct 1–3, 2025</span>
+        <p class="detail">🇺🇾 University of Montevideo · Uruguay</p>
+        <p>With teammates from Uruguay, Chile, Argentina and Brazil, I built <strong><a href="https://github.com/qbrigade/hackathon_LATAM">QBrigade</a></strong>. It combines AI prediction models with quantum optimization (QUBO and GAS) to detect wildfires and plan a response across a continent.</p>
+      </div>
+      <div>
+        <h3>Game Jam FISI &amp; FISITECH · Winner of both events</h3>
+        <span class="meta">2023</span>
+        <p class="detail">🇵🇪 National University of San Marcos · Lima, Peru</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical skills</h2>
+      <dl>
+        <dt>Backend</dt>
+        <dd>TypeScript (NestJS, Express), Python (FastAPI, Django), C# (.NET), REST and GraphQL APIs, microservices, SOLID and Clean Architecture.</dd>
+        <dt>Databases</dt>
+        <dd>PostgreSQL, MySQL, MongoDB and Redis. Query optimization, indexing, partitioning, full-text search, sharding, caching and aggregation.</dd>
+        <dt>Infrastructure</dt>
+        <dd>Azure, AWS, Docker, AKS, EC2, S3, infrastructure as code and GitOps. CI/CD with GitHub Actions and Azure DevOps.</dd>
+        <dt>Frontend</dt>
+        <dd>React, Next.js, React Native, Angular and Flutter. State management, real-time synchronization, error reporting, integration and end-to-end testing.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>Spanish (native) · English (C1) · French (basic)</p>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  document.querySelector('#print-cv')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  article { max-width: 48rem; margin: 3rem auto 0; line-height: 1.45; }
+  .title, section div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 1rem; }
+  h1, h2 { font-variant: small-caps; }
+  h1 { margin: 0; font-size: 2.5rem; }
+  button { background: none; padding: 0; border: none; cursor: pointer; color: var(--muted); font-size: 0.9rem; text-decoration: underline; text-underline-offset: 0.18em; }
+  button:hover { color: var(--fg); }
+  address { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0.45rem 0 1rem; font: normal 0.92rem var(--serif); }
+  address :global(a) { display: inline-flex; align-items: center; gap: 0.35em; }
+  p { margin: 0; flex-basis: 100%; }
+  .intro { font-size: 1.08rem; }
+  section { margin-top: 2rem; }
+  h2 { margin: 0 0 0.8rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--muted); font-size: 1.35rem; letter-spacing: 0.035em; font-weight: 400; }
+  h3 { margin: 0; font-size: 1.12rem; }
+  section div + div { margin-top: 1.25rem; }
+  .detail { color: var(--muted); margin: 0.1rem 0 0.25rem; font-style: italic; }
+  ul { margin: 0; padding-left: 1.15rem; }
+  li + li { margin-top: 0.2rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1.5rem; margin: 0; }
+  dt { font-weight: bold; }
+  dd { margin: 0; }
+
+  @media screen and (max-width: 640px) {
+    article { margin-top: 1.6rem; }
+    h1 { font-size: 2rem; }
+    .meta { flex-basis: 100%; margin-top: 0.25rem; }
+    dl { display: block; }
+    dd + dt { margin-top: 0.6rem; }
+  }
+
+  @media print {
+    @page { margin: 15mm; }
+    :global(html) { background: white; color: black; font-size: 11pt; --muted: #444; }
+    :global(.top), :global(.foot), button { display: none; }
+    :global(body) { display: block; }
+    :global(main) { padding: 0; }
+    article { max-width: none; margin: 0; line-height: 1.3; }
+    section { margin-top: 1.2rem; }
+    section div + div { margin-top: 0.9rem; }
+    section div { break-inside: avoid; }
+    .competitions { break-before: page; }
+    a { text-decoration: none; }
+  }
+</style>
