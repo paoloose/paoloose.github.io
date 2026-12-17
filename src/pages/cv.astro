@@ -62,18 +62,12 @@ import SocialLinks from '../components/SocialLinks.astro';
     <section>
       <h2>Education</h2>
       <div>
-        <h3 class="position">
-          <span class="logos"><img src="/cv/unmsm.png" alt="" /></span>
-          <span>National University of San Marcos</span>
-        </h3>
+        <h3>National University of San Marcos</h3>
         <span class="meta">2022 – 2026</span>
         <p>BSc in Software Engineering · Top 1% · Lima, Peru</p>
       </div>
       <div>
-        <h3 class="position">
-          <span class="logos"><img src="/cv/unam.png" alt="" /></span>
-          <span>National Autonomous University of Mexico</span>
-        </h3>
+        <h3>National Autonomous University of Mexico</h3>
         <span class="meta">Spring 2026</span>
         <p>Academic exchange in computer science and research · Mexico City, Mexico</p>
       </div>
@@ -163,6 +157,9 @@ import SocialLinks from '../components/SocialLinks.astro';
   .position, .logos { display: flex; align-items: center; gap: 0.5rem; }
   .logos { flex: none; gap: 0.25rem; }
   .logos img { width: 1.65rem; height: 1.65rem; object-fit: contain; }
+  /* Compensate for transparent padding while keeping the marks proportional. */
+  .logos img[src="/cv/probaar.png"] { width: 3.34rem; object-fit: cover; }
+  .logos img[src="/cv/operia.png"] { scale: 1.084; }
   /* Show the symbol at the left of the white NTT DATA wordmark in blue. */
   .logos img[src="/cv/ntt-data.png"] {
     width: 1.8rem;
