@@ -14,13 +14,16 @@ import SocialLinks from '../components/SocialLinks.astro';
         <a href="/">paoloose.site</a>
         <SocialLinks />
       </address>
-      <p class="intro">I’m a software engineer based in Lima, Peru. I work on everything from mobile banking to cloud infrastructure. I’m especially interested in building software for social good, from wildfire response to helping families search for missing relatives.</p>
+      <p class="intro">A passionate software developer with a proven track record of building scalable, customer-focused solutions that address real-world challenges. I thrive in collaborative environments, combining creativity with technical expertise to tackle complex problems and bring out the best in teams.</p>
     </header>
 
     <section>
       <h2>Professional experience</h2>
       <div>
-        <h3>Senior Software Engineer @ <a href="https://www.nttdata.com/">NTT Data</a></h3>
+        <h3 class="position">
+          <span class="logos"><img src="/cv/ntt-data.png" alt="" /><img src="/cv/bcp.png" alt="" /></span>
+          <span>Senior Software Engineer @ <a href="https://www.nttdata.com/">NTT DATA</a></span>
+        </h3>
         <span class="meta">Jul 2026 – Dec 2026</span>
         <p class="detail">Banco de Crédito del Perú · Lima, Peru</p>
         <ul>
@@ -29,22 +32,29 @@ import SocialLinks from '../components/SocialLinks.astro';
         </ul>
       </div>
       <div>
-        <h3>Full-stack Developer @ <a href="https://probaar.co/">Probaar</a></h3>
+        <h3 class="position">
+          <span class="logos"><img src="/cv/probaar.png" alt="" /></span>
+          <span>Full-stack Developer @ <a href="https://www.probaar.co/">Probaar</a></span>
+        </h3>
         <span class="meta">Sep 2023 – Mar 2026</span>
         <p class="detail">B2B marketplace for bars and restaurants · Lima, Peru</p>
         <ul>
           <li>Designed and maintained REST APIs and microservices in TypeScript, Node.js (NestJS) and FastAPI. Worked with cross-functional Scrum teams to deliver React features for the marketplace.</li>
+          <li>Integrated SimpliRoute with the backend and ERP for route optimization and real-time order tracking. Implemented credit and debit card payments, invoicing and reconciliation with the ERP.</li>
           <li>Led the migration from VPS infrastructure to a highly available Azure Kubernetes Service (AKS) cluster, improving uptime and making it more cost-effective to scale the platform.</li>
           <li>Built an observability system with the ELK Stack, Azure Application Insights and Firebase Analytics that shortened the time to detect and resolve production issues.</li>
         </ul>
       </div>
       <div>
-        <h3>Software Developer @ <a href="https://www.linkedin.com/company/cleanupweb">Cleanup</a></h3>
+        <h3 class="position">
+          <span class="logos"><img src="/cv/operia.png" alt="" /></span>
+          <span>Software Developer @ <a href="https://cleanupsolutions.lat/">CleanUp</a> (now Operia)</span>
+        </h3>
         <span class="meta">Sep 2025 – Feb 2026</span>
         <p class="detail">Cleaning operations in Montevideo, Uruguay · Remote</p>
         <ul>
           <li>Rebuilt the scheduling, notification and reminder systems around Clean Architecture principles. The redesign lowered operating costs, simplified the customer experience and increased customer satisfaction.</li>
-          <li>Developed and maintained the web platform and its services using Next.js, Node.js, MongoDB and AWS. Built a real-time feedback system with an extensive suite of Jest unit tests to catch regressions.</li>
+          <li>Developed and maintained the web platform and its services using Next.js, Node.js, MongoDB and AWS. Built a real-time feedback system connecting residents with cleaning teams and covered it with Jest unit tests.</li>
         </ul>
       </div>
     </section>
@@ -52,12 +62,18 @@ import SocialLinks from '../components/SocialLinks.astro';
     <section>
       <h2>Education</h2>
       <div>
-        <h3>National University of San Marcos</h3>
+        <h3 class="position">
+          <span class="logos"><img src="/cv/unmsm.png" alt="" /></span>
+          <span>National University of San Marcos</span>
+        </h3>
         <span class="meta">2022 – 2026</span>
         <p>BSc in Software Engineering · Top 1% · Lima, Peru</p>
       </div>
       <div>
-        <h3>National Autonomous University of Mexico</h3>
+        <h3 class="position">
+          <span class="logos"><img src="/cv/unam.png" alt="" /></span>
+          <span>National Autonomous University of Mexico</span>
+        </h3>
         <span class="meta">Spring 2026</span>
         <p>Academic exchange in computer science and research · Mexico City, Mexico</p>
       </div>
@@ -100,13 +116,21 @@ import SocialLinks from '../components/SocialLinks.astro';
       <h2>Technical skills</h2>
       <dl>
         <dt>Backend</dt>
-        <dd>TypeScript (NestJS, Express), Python (FastAPI, Django), C# (.NET), REST and GraphQL APIs, microservices, SOLID and Clean Architecture.</dd>
-        <dt>Databases</dt>
-        <dd>PostgreSQL, MySQL, MongoDB and Redis. Query optimization, indexing, partitioning, full-text search, sharding, caching and aggregation.</dd>
-        <dt>Infrastructure</dt>
-        <dd>Azure, AWS, Docker, AKS, EC2, S3, infrastructure as code and GitOps. CI/CD with GitHub Actions and Azure DevOps.</dd>
-        <dt>Frontend</dt>
-        <dd>React, Next.js, React Native, Angular and Flutter. State management, real-time synchronization, error reporting, integration and end-to-end testing.</dd>
+        <dd>Node.js, NestJS, Express, FastAPI, Django, .NET and Axum. REST, GraphQL, gRPC, microservices, data pipelines and Clean Architecture.</dd>
+        <dt>Data</dt>
+        <dd>PostgreSQL, MySQL, MongoDB, Redis and Apache Kafka. Indexing, query optimization, partitioning, sharding, full-text search, aggregation and caching.</dd>
+        <dt>Cloud &amp; infrastructure</dt>
+        <dd>AWS (Lambda, EC2, RDS, S3), Azure, Docker, Kubernetes (AKS, K3s), Istio service mesh, Traefik, KEDA autoscaling and infrastructure as code.</dd>
+        <dt>Delivery &amp; security</dt>
+        <dd>GitOps with Argo CD, GitHub Actions, Azure DevOps, Tekton, BuildKit, Kyverno, External Secrets, mutual TLS and image signing.</dd>
+        <dt>Observability</dt>
+        <dd>OpenTelemetry, Prometheus, Grafana, Loki, Tempo, ELK Stack, Azure Application Insights and Firebase Analytics.</dd>
+        <dt>Web &amp; mobile</dt>
+        <dd>React, Next.js, Angular, Astro, Nuxt, React Native and Flutter. State management, real-time synchronization, Jest, integration and end-to-end testing.</dd>
+        <dt>Research</dt>
+        <dd><a href="/blog/order-independent-quality-modules-kubernetes/">Kubernetes reliability experiments</a> with fault injection and load testing. <a href="https://github.com/paoloose/llm-text-evaluation">Cross-lingual evaluation of LLM reasoning</a> with adversarial tests and transfer metrics.</dd>
+        <dt>Product design</dt>
+        <dd>UI and UX design, workflow simplification and usability improvements based on direct customer feedback.</dd>
       </dl>
     </section>
 
@@ -135,6 +159,17 @@ import SocialLinks from '../components/SocialLinks.astro';
   section { margin-top: 2rem; }
   h2 { margin: 0 0 0.8rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--muted); font-size: 1.35rem; letter-spacing: 0.035em; font-weight: 400; }
   h3 { margin: 0; font-size: 1.12rem; }
+  section div:has(.position) { align-items: center; }
+  .position, .logos { display: flex; align-items: center; gap: 0.5rem; }
+  .logos { flex: none; gap: 0.25rem; }
+  .logos img { width: 1.65rem; height: 1.65rem; object-fit: contain; }
+  /* Show the symbol at the left of the white NTT DATA wordmark in blue. */
+  .logos img[src="/cv/ntt-data.png"] {
+    width: 1.8rem;
+    object-fit: cover;
+    object-position: left;
+    filter: brightness(0) saturate(100%) invert(30%) sepia(98%) saturate(1431%) hue-rotate(177deg);
+  }
   section div + div { margin-top: 1.25rem; }
   .detail { color: var(--muted); margin: 0.1rem 0 0.25rem; font-style: italic; }
   ul { margin: 0; padding-left: 1.15rem; }
