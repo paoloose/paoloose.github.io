@@ -3,8 +3,11 @@
 ---
 <script is:inline>
   (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    if (root.classList.contains('light')) return;
     let t = null;
     try { t = localStorage.getItem('theme'); } catch {}
-    document.documentElement.classList.add(t === 'light' ? 'light' : 'dark', 'js');
+    root.classList.add(t === 'light' ? 'light' : 'dark');
   })();
 </script>

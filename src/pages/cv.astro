@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 ---
-<Layout title="CV" description="Paolo Flores, software engineer in Lima, Peru. Experience, education, hackathons and technical skills.">
+<Layout forceLight title="CV" description="Paolo Flores, software engineer in Lima, Peru. Experience, education, hackathons and technical skills.">
   <article>
     <header>
       <div class="title">
@@ -24,8 +24,8 @@ import SocialLinks from '../components/SocialLinks.astro';
         <span class="meta">Jul 2026 – Dec 2026</span>
         <p class="detail">Banco de Crédito del Perú · Lima, Peru</p>
         <ul>
-          <li>Integrated services into Banca Móvil BCP, working with a cross-functional Scrum team to turn banking requirements into mobile features.</li>
-          <li>Managed production releases, reviewed code and mentored engineers on the team.</li>
+          <li>Integrated banking services into the large-scale Banca Móvil BCP codebase. Worked with cross-functional Scrum teams to design and deliver mobile features that met the bank’s business requirements.</li>
+          <li>Managed production releases for Banca Móvil BCP. Reviewed code for reliability and mentored teammates on engineering practices that helped keep releases stable.</li>
         </ul>
       </div>
       <div>
@@ -33,9 +33,9 @@ import SocialLinks from '../components/SocialLinks.astro';
         <span class="meta">Sep 2023 – Mar 2026</span>
         <p class="detail">B2B marketplace for bars and restaurants · Lima, Peru</p>
         <ul>
-          <li>Built REST APIs, microservices and web features with TypeScript, Node.js, NestJS, FastAPI and React.</li>
-          <li>Led the migration from a virtual private server to a highly available Azure Kubernetes Service cluster, improving uptime and making it easier to scale.</li>
-          <li>Set up the ELK Stack, Azure Application Insights and Firebase Analytics to help the team detect and resolve issues faster.</li>
+          <li>Designed and maintained REST APIs and microservices in TypeScript, Node.js (NestJS) and FastAPI. Worked with cross-functional Scrum teams to deliver React features for the marketplace.</li>
+          <li>Led the migration from VPS infrastructure to a highly available Azure Kubernetes Service (AKS) cluster, improving uptime and making it more cost-effective to scale the platform.</li>
+          <li>Built an observability system with the ELK Stack, Azure Application Insights and Firebase Analytics that shortened the time to detect and resolve production issues.</li>
         </ul>
       </div>
       <div>
@@ -43,8 +43,8 @@ import SocialLinks from '../components/SocialLinks.astro';
         <span class="meta">Sep 2025 – Feb 2026</span>
         <p class="detail">Cleaning operations in Montevideo, Uruguay · Remote</p>
         <ul>
-          <li>Redesigned scheduling, notifications and reminders using Clean Architecture, reducing operating costs and improving the customer experience.</li>
-          <li>Maintained the platform with Next.js, Node.js, MongoDB and AWS. Built a real-time feedback system and tested it with Jest.</li>
+          <li>Rebuilt the scheduling, notification and reminder systems around Clean Architecture principles. The redesign lowered operating costs, simplified the customer experience and increased customer satisfaction.</li>
+          <li>Developed and maintained the web platform and its services using Next.js, Node.js, MongoDB and AWS. Built a real-time feedback system with an extensive suite of Jest unit tests to catch regressions.</li>
         </ul>
       </div>
     </section>
@@ -78,13 +78,13 @@ import SocialLinks from '../components/SocialLinks.astro';
         <p>We built <strong>NegocIA</strong>, an AI plugin that analyzes shopping behavior and cart abandonment in real time to help online stores reach undecided shoppers.</p>
       </div>
       <div>
-        <h3><a href="https://hack.platan.us/">Platanus Hack</a> · Invited participant</h3>
+        <h3><a href="https://hack.platan.us/">Platanus Hack</a> · Finalist</h3>
         <span class="meta">Nov 21–23, 2025</span>
         <p class="detail">🇨🇱 Buk · Santiago, Chile</p>
         <p>We built <strong>Cuenti</strong>, a modular game engine that turns stories into interactive role-playing games. AI models generate the audio, images and text as you play.</p>
       </div>
       <div>
-        <h3><a href="https://www.um.edu.uy/quantum_hackathon">Quantum Hackathon LATAM</a> · Sustainability winner</h3>
+        <h3><a href="https://www.um.edu.uy/quantum_hackathon">Quantum Hackathon LATAM</a> · Sustainability Award winner</h3>
         <span class="meta">Oct 1–3, 2025</span>
         <p class="detail">🇺🇾 University of Montevideo · Uruguay</p>
         <p>With teammates from Uruguay, Chile, Argentina and Brazil, I built <strong><a href="https://github.com/qbrigade/hackathon_LATAM">QBrigade</a></strong>. It combines AI prediction models with quantum optimization (QUBO and GAS) to detect wildfires and plan a response across a continent.</p>
@@ -152,11 +152,11 @@ import SocialLinks from '../components/SocialLinks.astro';
   }
 
   @media print {
-    @page { margin: 15mm; }
-    :global(html) { background: white; color: black; font-size: 11pt; --muted: #444; }
+    @page { margin: 12mm 15mm; }
+    :global(html.light) { background: white; color: black; font-size: 10.2pt; --muted: #444; }
     :global(.top), :global(.foot), button { display: none; }
-    :global(body) { display: block; }
-    :global(main) { padding: 0; }
+    :global(html.light body) { display: block; }
+    :global(#main) { padding: 0; }
     article { max-width: none; margin: 0; line-height: 1.3; }
     section { margin-top: 1.2rem; }
     section div + div { margin-top: 0.9rem; }

@@ -6,8 +6,8 @@ import Footer from '../components/Footer.astro';
 import '../styles/fonts.css';
 import '../styles/theme.css';
 
-interface Props { title?: string | undefined; description?: string | undefined; noindex?: boolean | undefined; image?: string | undefined }
-const { title, description, noindex = false, image: imagePath } = Astro.props;
+interface Props { forceLight?: boolean; title?: string | undefined; description?: string | undefined; noindex?: boolean | undefined; image?: string | undefined }
+const { forceLight = false, title, description, noindex = false, image: imagePath } = Astro.props;
 
 // Projects is hidden for now (its page still builds at /projects/); add it back here to show it
 const nav = [
@@ -22,7 +22,7 @@ const image = new URL(imagePath ?? '/images/avatar-art.jpg', Astro.site);
 const path = Astro.url.pathname;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class={forceLight ? 'light' : undefined}>
   <head>
     <ThemeScript />
     <meta charset="utf-8" />
@@ -48,7 +48,7 @@ const path = Astro.url.pathname;
       <nav class="top__nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
       </nav>
-      <ThemeToggle />
+      {!forceLight && <ThemeToggle />}
     </header>
 
     <main id="main"><slot /></main>
