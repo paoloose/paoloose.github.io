@@ -15,12 +15,12 @@
     "fork": false
   },
   {
-    "name": "mico-the-micophone",
-    "full_name": "paoloose/mico-the-micophone",
+    "name": "mico",
+    "full_name": "paoloose/mico",
     "owner": {
       "login": "paoloose"
     },
-    "html_url": "https://github.com/paoloose/mico-the-micophone",
+    "html_url": "https://github.com/paoloose/mico",
     "homepage": null,
     "description": "Mico allows you to reproduce audio clips through your microphone",
     "language": "Rust",
