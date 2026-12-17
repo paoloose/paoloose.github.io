@@ -59,3 +59,5 @@ Contract, tables, edge functions and admin details: `docs/LIVE.md` and `supabase
 
 Fetched from the GitHub API at build time (`GH_TOKEN` optional, avoids rate limits), with
 `data/repos.cache.json` and `data/languages.cache.json` as fallbacks.
+
+See the [crayon icon guide](docs/PROJECT-ICONS.md) for visual references, a reusable image prompt and export instructions.
