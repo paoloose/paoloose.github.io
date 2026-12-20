@@ -327,15 +327,16 @@
     ]
   },
   "paoloose/mico": {
-    "pushed": "2026-12-10T19:15:40Z",
+    "pushed": "2026-12-19T17:01:10Z",
     "langs": [
       "Rust",
       "Astro",
-      "TypeScript",
       "Shell",
       "PowerShell",
-      "Swift",
       "JavaScript",
+      "Swift",
+      "TypeScript",
+      "Python",
       "CSS",
       "Inno Setup"
     ]
@@ -459,6 +460,16 @@
       "JavaScript",
       "HTML",
       "Shell"
+    ]
+  },
+  "paoloose/tuxzoom": {
+    "pushed": "2026-12-20T18:21:24Z",
+    "langs": [
+      "C",
+      "Python",
+      "Makefile",
+      "Shell",
+      "Modula-3"
     ]
   },
   "paoloose/unam-compilers": {

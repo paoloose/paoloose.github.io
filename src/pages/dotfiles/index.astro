@@ -88,12 +88,9 @@ dotfiles commit -m 'add .zshrc'`;
   <section class="prose steal" aria-labelledby="steal">
     <h2 id="steal">Use my dotfiles</h2>
     <p>
-      The repo is actually my ~/home dir, tracked as a bare git repo so there are no symlinks to manage.
-      The <a href={`${REPO}#setup`} rel="noopener">README</a> walks through a fresh Debian install,
-      and a <a href={`${REPO}/blob/main/.scripts/setup.sh`} rel="noopener">setup script</a> clones it all in place.
-      To start your own:
+      See the paoloose/dotfiles <a href={`${REPO}#setup`} rel="noopener">README.md</a> to learn more about this setup.
+      There is no easy way of migrating from "whatever you may have" to this, so a fresh debian install is highly recommended!
     </p>
-    <Code code={bare} lang="sh" theme="css-variables" />
   </section>
 </Page>
 
@@ -120,5 +117,5 @@ dotfiles commit -m 'add .zshrc'`;
   .past { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.6rem 1.4rem; max-width: 64rem; margin: 0; padding: 0; list-style: none; }
   .past li { display: flex; flex-direction: column; }
 
-  .steal { max-width: 42rem; }
+  .steal { max-width: var(--col); }
 </style>
