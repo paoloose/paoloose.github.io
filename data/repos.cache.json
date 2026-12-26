@@ -1,35 +1,5 @@
 [
   {
-    "name": "dotfiles",
-    "full_name": "paoloose/dotfiles",
-    "owner": {
-      "login": "paoloose"
-    },
-    "html_url": "https://github.com/paoloose/dotfiles",
-    "homepage": "",
-    "description": "Personal dotfiles for posterity",
-    "language": "Shell",
-    "stargazers_count": 6,
-    "pushed_at": "2026-12-20T18:21:41Z",
-    "created_at": "2023-01-20T08:19:48Z",
-    "fork": false
-  },
-  {
-    "name": "tuxzoom",
-    "full_name": "paoloose/tuxzoom",
-    "owner": {
-      "login": "paoloose"
-    },
-    "html_url": "https://github.com/paoloose/tuxzoom",
-    "homepage": null,
-    "description": "Live X11 desktop zoom for Linux. Zoom in, keep clicking.",
-    "language": "C",
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-20T18:21:24Z",
-    "created_at": "2026-12-20T15:49:25Z",
-    "fork": false
-  },
-  {
     "name": "paoloose.github.io",
     "full_name": "paoloose/paoloose.github.io",
     "owner": {
@@ -40,7 +10,7 @@
     "description": "Personal website",
     "language": "TypeScript",
     "stargazers_count": 0,
-    "pushed_at": "2026-12-20T15:51:06Z",
+    "pushed_at": "2026-12-17T02:41:00Z",
     "created_at": "2023-08-27T02:50:29Z",
     "fork": false
   },
@@ -55,7 +25,7 @@
     "description": "Mico allows you to reproduce audio clips through your microphone",
     "language": "Rust",
     "stargazers_count": 0,
-    "pushed_at": "2026-12-19T17:01:10Z",
+    "pushed_at": "2026-12-17T01:46:55Z",
     "created_at": "2026-12-03T06:46:18Z",
     "fork": false
   },
@@ -144,7 +114,7 @@
     "homepage": null,
     "description": "CLI utility for lossless media compression (image+video)",
     "language": "TypeScript",
-    "stargazers_count": 1,
+    "stargazers_count": 0,
     "pushed_at": "2026-11-08T05:43:40Z",
     "created_at": "2026-11-08T05:13:02Z",
     "fork": false
@@ -508,6 +478,21 @@
     "pushed_at": "2026-01-18T22:57:04Z",
     "created_at": "2022-09-09T06:09:32Z",
     "fork": true
+  },
+  {
+    "name": "dotfiles",
+    "full_name": "paoloose/dotfiles",
+    "owner": {
+      "login": "paoloose"
+    },
+    "html_url": "https://github.com/paoloose/dotfiles",
+    "homepage": "",
+    "description": "Personal dotfiles for posterity",
+    "language": "Shell",
+    "stargazers_count": 6,
+    "pushed_at": "2026-01-03T21:16:34Z",
+    "created_at": "2023-01-20T08:19:48Z",
+    "fork": false
   },
   {
     "name": "chrome-extension-template",
